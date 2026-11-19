@@ -13,7 +13,7 @@ import {
   Team,
   stubs,
 } from './duo/slides'
-import { Biblioteca, Hook } from './duo/story'
+import { Biblioteca, Hook, Streak } from './duo/story'
 import { DECK_NAME, type DeckName } from '../deck/whichDeck'
 
 export type SlideDef = {
@@ -65,6 +65,7 @@ const story: SlideDef[] = [
   { id: 'cover', title: 'Duolingo Connect', Component: Cover },
   { id: 'hook', title: 'Language learning sucks', serious: true, Component: Hook },
   { id: 'biblioteca', title: '¿Dónde está la biblioteca?', Component: Biblioteca },
+  { id: 'streak', title: 'A 1,000-day streak', Component: Streak },
 
   { id: 'keep', title: 'What Duolingo gets right', Component: Keep },
   { id: 'problem', title: 'The problem', serious: true, Component: Problem },

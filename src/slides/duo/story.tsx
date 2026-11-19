@@ -1,5 +1,5 @@
 import { PeerAvatar } from './avatars'
-import { Appear, Bubble, Field, Head, hue } from './primitives'
+import { Appear, Bubble, Field, Glyph, Head, hue } from './primitives'
 import { useSteps } from './useSteps'
 import './story.css'
 
@@ -64,6 +64,25 @@ export function Biblioteca() {
           high school Spanish
         </Appear>
       </div>
+    </Field>
+  )
+}
+
+/** Duo's streak screen, then the thing a thousand days didn't buy. */
+export function Streak() {
+  const step = useSteps('streak', 2)
+  return (
+    <Field className="streak">
+      <div className="streak-flame">
+        <Glyph name="flame" size={300} />
+      </div>
+      <p className="streak-count">
+        <span>1,000</span>
+        day streak
+      </p>
+      <Appear on={step > 0} as="p" className="streak-but">
+        Still can’t order a coffee.
+      </Appear>
     </Field>
   )
 }

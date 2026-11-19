@@ -82,3 +82,42 @@
   letter-spacing: -0.01em;
   color: var(--eel);
 }
+
+/* ---------- streak ---------- */
+
+/* The glyph's flame starts 10/48 into its box: pull it back so its edge sits on the 120 margin. */
+.streak-flame {
+  left: 58px;
+  top: 150px;
+}
+
+/* Duo's streak screen: the number big and orange, the label under it. */
+.streak-count {
+  left: 470px;
+  top: 200px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-size: 52px;
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--fox);
+}
+
+.streak-count span {
+  font-size: 148px;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.streak-but {
+  left: 120px;
+  top: 660px;
+  margin: 0;
+  font-size: 120px;
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: var(--eel);
+  white-space: nowrap;
+}
