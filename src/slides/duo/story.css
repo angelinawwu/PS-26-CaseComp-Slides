@@ -245,6 +245,11 @@
   transition-delay: 2400ms;
 }
 
+/* Stills (`?final`): the scene as it ends, with nothing left to play. */
+.freeze.is-final .freeze-uh span {
+  transition: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .freeze-word {
     translate: 0 0;
@@ -285,11 +290,13 @@
   font-size: 76px;
   font-weight: 900;
   translate: 0 100%;
-  transition: translate 360ms var(--motion-ease-out);
+  /* Going back, it gets out of the way faster than it came. */
+  transition: translate 200ms var(--motion-ease-out);
 }
 
 .tones-banner.is-up {
   translate: 0 0;
+  transition-duration: 360ms;
 }
 
 .tones-tick {
@@ -313,6 +320,8 @@
 .tones-huh {
   left: 1555px;
   top: 250px;
+  /* Pops out of its tail, toward the person saying it. */
+  transform-origin: 50% 100%;
 }
 
 .tones-huh .bubble {
@@ -331,6 +340,7 @@
 
   .tones-banner.is-up {
     opacity: 1;
+    transition-duration: 200ms;
   }
 }
 
@@ -386,7 +396,7 @@
   border-radius: 7px;
   background: var(--eel);
   clip-path: inset(0 100% 0 0);
-  transition: clip-path 480ms var(--motion-ease-in-out);
+  transition: clip-path 240ms var(--motion-ease-out);
 }
 
 .talk-struck.is-struck {
@@ -395,6 +405,7 @@
 
 .talk-struck.is-struck::after {
   clip-path: inset(0 0 0 0);
+  transition: clip-path 480ms var(--motion-ease-in-out);
 }
 
 .talk-back {
@@ -411,5 +422,6 @@
 
   .talk-struck.is-struck::after {
     opacity: 1;
+    transition: opacity 200ms ease;
   }
 }

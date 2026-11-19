@@ -1,6 +1,6 @@
 import { PeerAvatar } from './avatars'
 import { Appear, Bubble, Chip, cx, Field, Glyph, Head, hue } from './primitives'
-import { useShown, useSteps } from './useSteps'
+import { FINAL, useShown, useSteps } from './useSteps'
 import './story.css'
 
 /*
@@ -120,7 +120,7 @@ export function Game() {
 export function Freeze() {
   const on = useShown(true, true)
   return (
-    <Field className={cx('freeze', on && 'is-on')}>
+    <Field className={cx('freeze', on && 'is-on', FINAL && 'is-final')}>
       <div className="story-tile freeze-them">
         <PeerAvatar preset={1} />
       </div>
