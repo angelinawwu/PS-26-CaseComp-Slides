@@ -13,6 +13,7 @@ import {
   Team,
   stubs,
 } from './duo/slides'
+import { Hook } from './duo/story'
 import { DECK_NAME, type DeckName } from '../deck/whichDeck'
 
 export type SlideDef = {
@@ -62,6 +63,7 @@ const pitch: SlideDef[] = [
  */
 const story: SlideDef[] = [
   { id: 'cover', title: 'Duolingo Connect', Component: Cover },
+  { id: 'hook', title: 'Language learning sucks', serious: true, Component: Hook },
 
   { id: 'keep', title: 'What Duolingo gets right', Component: Keep },
   { id: 'problem', title: 'The problem', serious: true, Component: Problem },

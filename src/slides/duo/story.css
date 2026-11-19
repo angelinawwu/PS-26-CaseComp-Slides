@@ -1,0 +1,21 @@
+/* The story cut's slides (story.tsx). Shared pieces live in duo.css. */
+
+/*
+ * Statement slides: one sentence at 120px, left on the title's margin, no
+ * kicker. Between the title (76) and the cover (148), so it reads as the
+ * point of the slide, not its label.
+ */
+.say .t-title,
+.hook .t-title {
+  font-size: 120px;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  text-wrap: nowrap;
+}
+
+/* ---------- hook (serious) ---------- */
+
+.field.is-serious.hook .t-title {
+  font-size: 140px;
+  font-weight: 300;
+}

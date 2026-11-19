@@ -16,7 +16,7 @@ const BY_DECK: Record<DeckName, { label: string; from: string; to: string; color
     { label: 'Close', from: 'ending', to: 'ending', color: 'feather' },
   ],
   story: [
-    { label: 'Hook', from: 'cover', to: 'cover', color: 'feather' },
+    { label: 'Hook', from: 'cover', to: 'hook', color: 'feather' },
     { label: 'Problem', from: 'keep', to: 'problem', color: 'beetle' },
     { label: 'Solution', from: 'solution', to: 'safety', color: 'macaw' },
     { label: 'Demo', from: 'demo', to: 'demo', color: 'cardinal' },
