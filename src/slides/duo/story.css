@@ -401,6 +401,8 @@
 
 .talk-struck.is-struck {
   color: var(--hare);
+  /* Greys on the strike's own curve, so the words fade as the line crosses them. */
+  transition: color 480ms var(--motion-ease-in-out);
 }
 
 .talk-struck.is-struck::after {

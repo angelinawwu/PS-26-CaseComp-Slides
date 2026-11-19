@@ -158,7 +158,7 @@ export function Tones() {
       <Appear on={step > 1} className="story-tile tones-family">
         <PeerAvatar preset={2} />
       </Appear>
-      <Appear on={step > 1} draw className="tones-huh">
+      <Appear on={step > 1} draw delay={150} className="tones-huh">
         <Bubble toward="down">啊？</Bubble>
       </Appear>
       <Appear draw className="stub-sticker">
