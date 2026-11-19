@@ -74,10 +74,17 @@ function DeckInner() {
     go(nextInPlay(index, -1))
   }, [go, index, nextInPlay])
 
-  /** Into the other deck, on this slide if it has it, else from the top. */
+  /**
+   * Into the other deck, on this slide if it has it. A slide only this deck has
+   * lands on the nearest one before it that both share, so you keep your place.
+   */
   const switchDeck = useCallback(() => {
     const to = otherDeck(DECK_NAME)
-    openDeck(to, Math.max(0, decks[to].findIndex((def) => def.id === slides[index]?.id)))
+    for (let i = index; i >= 0; i--) {
+      const there = decks[to].findIndex((def) => def.id === slides[i]!.id)
+      if (there >= 0) return openDeck(to, there)
+    }
+    openDeck(to, 0)
   }, [index])
 
   /** The plain page turn, for a slide that has finished its own exit. */
