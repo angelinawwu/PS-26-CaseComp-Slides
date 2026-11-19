@@ -1,5 +1,5 @@
 import { PeerAvatar } from './avatars'
-import { Appear, Bubble, Field, Glyph, Head, hue } from './primitives'
+import { Appear, Bubble, cx, Field, Glyph, Head, hue } from './primitives'
 import { useSteps } from './useSteps'
 import './story.css'
 
@@ -82,6 +82,31 @@ export function Streak() {
       </p>
       <Appear on={step > 0} as="p" className="streak-but">
         Still can’t order a coffee.
+      </Appear>
+    </Field>
+  )
+}
+
+// ---------------------------------------------------------------- Problem
+
+/** Duo's word bank: what a lesson actually asks you to do. */
+const TILES = ['Un', 'café', 'por', 'favor', 'leche', 'té']
+
+/** Fills the (Uno)lingo stub for this cut: the game is great, at the wrong skill. On the click the tiles go quiet. */
+export function Game() {
+  const step = useSteps('game', 2)
+  return (
+    <Field className="say game">
+      <Head y={170} width={1680} title="A great game." />
+      <ul className={cx('tiles', step > 0 && 'is-spent')}>
+        {TILES.map((word, i) => (
+          <li key={word} style={{ transitionDelay: step > 0 ? `${40 * i}ms` : '0ms' }}>
+            {word}
+          </li>
+        ))}
+      </ul>
+      <Appear on={step > 0} delay={200} as="p" className="say-line" style={hue('beetle')}>
+        …for a <em>different</em> skill.
       </Appear>
     </Field>
   )

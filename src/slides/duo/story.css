@@ -13,6 +13,23 @@
   text-wrap: nowrap;
 }
 
+/* A second statement under the first, arriving on the click. */
+.say-line {
+  left: 120px;
+  margin: 0;
+  font-size: 120px;
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: var(--eel);
+  white-space: nowrap;
+}
+
+.say-line em {
+  font-style: normal;
+  color: var(--hue);
+}
+
 /* ---------- hook (serious) ---------- */
 
 .field.is-serious.hook .t-title {
@@ -120,4 +137,39 @@
   letter-spacing: -0.03em;
   color: var(--eel);
   white-space: nowrap;
+}
+
+/* ---------- game: the word bank ---------- */
+
+.tiles {
+  left: 120px;
+  top: 430px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  gap: 22px;
+}
+
+/* A Duo word tile: white, a Swan border, a Swan lip. */
+.tiles li {
+  padding: 18px 34px 22px;
+  border: 3px solid var(--swan);
+  border-bottom-width: 8px;
+  border-radius: 22px;
+  background: var(--snow);
+  font-size: 52px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--eel);
+  transition: color 300ms ease;
+}
+
+/* Once the point is made, the tiles step back so the line can speak. */
+.tiles.is-spent li {
+  color: var(--hare);
+}
+
+.game .say-line {
+  top: 700px;
 }
