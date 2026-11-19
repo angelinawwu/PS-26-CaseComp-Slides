@@ -186,3 +186,27 @@ export function Fear() {
     </Field>
   )
 }
+
+// ---------------------------------------------------------------- Close
+
+/**
+ * The callback. The hook comes back in its own plain type, gets struck through,
+ * and Duo's voice finishes the sentence.
+ */
+export function TalksBack() {
+  const step = useSteps('talks-back', 2)
+  return (
+    <Field className="talks-back">
+      <p className="talk-quote">
+        Language learning
+        <br />
+        <span className={cx('talk-struck', step > 0 && 'is-struck')}>
+          f*cking <b>sucks.</b>
+        </span>
+      </p>
+      <Appear on={step > 0} delay={380} as="p" className="say-line talk-back" style={hue('feather')}>
+        <em>talks back.</em>
+      </Appear>
+    </Field>
+  )
+}

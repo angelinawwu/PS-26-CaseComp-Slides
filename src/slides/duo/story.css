@@ -348,3 +348,68 @@
 .fear-second {
   top: 560px;
 }
+
+/* ---------- talks back ---------- */
+
+/* The hook, quoted in its own type: the one place plain Helvetica sits on a Duo slide. */
+.talk-quote {
+  left: 120px;
+  top: 310px;
+  margin: 0;
+  font-family: var(--plain);
+  font-size: 140px;
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: #111;
+  white-space: nowrap;
+}
+
+.talk-quote b {
+  font-weight: 500;
+}
+
+.talk-struck {
+  position: relative;
+  display: inline-block;
+  transition: color 300ms ease;
+}
+
+/* The strike draws left to right, through the middle of the x-height. */
+.talk-struck::after {
+  content: "";
+  position: absolute;
+  left: -10px;
+  right: -10px;
+  top: 52%;
+  height: 14px;
+  border-radius: 7px;
+  background: var(--eel);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 480ms var(--motion-ease-in-out);
+}
+
+.talk-struck.is-struck {
+  color: var(--hare);
+}
+
+.talk-struck.is-struck::after {
+  clip-path: inset(0 0 0 0);
+}
+
+.talk-back {
+  top: 620px;
+  font-size: 140px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .talk-struck::after {
+    clip-path: inset(0 0 0 0);
+    opacity: 0;
+    transition: opacity 200ms ease;
+  }
+
+  .talk-struck.is-struck::after {
+    opacity: 1;
+  }
+}

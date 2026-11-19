@@ -13,7 +13,7 @@ import {
   Team,
   stubs,
 } from './duo/slides'
-import { Biblioteca, Fear, Freeze, Game, Hook, Streak, Tones } from './duo/story'
+import { Biblioteca, Fear, Freeze, Game, Hook, Streak, TalksBack, Tones } from './duo/story'
 import { DECK_NAME, type DeckName } from '../deck/whichDeck'
 
 export type SlideDef = {
@@ -84,6 +84,7 @@ const story: SlideDef[] = [
   { id: 'measure', title: 'How we’d know it works', Component: stubs.Measure },
 
   { id: 'team', title: 'Who we are', Component: Team },
+  { id: 'talks-back', title: 'Language learning talks back', Component: TalksBack },
   { id: 'ending', title: 'Thank you', Component: Ending },
 ]
 
