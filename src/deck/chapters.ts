@@ -1,18 +1,31 @@
 import { slides, type SlideDef } from '../slides/registry'
+import { DECK_NAME, type DeckName } from './whichDeck'
 
 /**
  * Inclusive slices of `slides`, in deck order. `to` is the last id of the
  * chapter. On the path (SlideRoute) each chapter is a unit with its own colour,
  * the way Duolingo colours the units of a course.
  */
-export const CHAPTERS: { label: string; from: string; to: string; color: Unit }[] = [
-  { label: 'Intro', from: 'cover', to: 'agenda', color: 'feather' },
-  { label: 'Problem', from: 'heard', to: 'problem', color: 'beetle' },
-  { label: 'Solution', from: 'solution', to: 'safety', color: 'macaw' },
-  { label: 'Demo', from: 'demo', to: 'demo', color: 'cardinal' },
-  { label: 'Growth', from: 'growth', to: 'measure', color: 'fox' },
-  { label: 'Close', from: 'ending', to: 'ending', color: 'feather' },
-]
+const BY_DECK: Record<DeckName, { label: string; from: string; to: string; color: Unit }[]> = {
+  pitch: [
+    { label: 'Intro', from: 'cover', to: 'agenda', color: 'feather' },
+    { label: 'Problem', from: 'heard', to: 'problem', color: 'beetle' },
+    { label: 'Solution', from: 'solution', to: 'safety', color: 'macaw' },
+    { label: 'Demo', from: 'demo', to: 'demo', color: 'cardinal' },
+    { label: 'Growth', from: 'growth', to: 'measure', color: 'fox' },
+    { label: 'Close', from: 'ending', to: 'ending', color: 'feather' },
+  ],
+  story: [
+    { label: 'Hook', from: 'cover', to: 'cover', color: 'feather' },
+    { label: 'Problem', from: 'keep', to: 'problem', color: 'beetle' },
+    { label: 'Solution', from: 'solution', to: 'safety', color: 'macaw' },
+    { label: 'Demo', from: 'demo', to: 'demo', color: 'cardinal' },
+    { label: 'Growth', from: 'growth', to: 'measure', color: 'fox' },
+    { label: 'Close', from: 'team', to: 'ending', color: 'feather' },
+  ],
+}
+
+export const CHAPTERS = BY_DECK[DECK_NAME]
 
 /** A palette name from index.css; the path reads `--{name}` and `--{name}-lip`. */
 export type Unit = 'feather' | 'beetle' | 'macaw' | 'fox' | 'cardinal' | 'bee'

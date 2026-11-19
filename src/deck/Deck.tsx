@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { slides } from '../slides/registry'
+import { decks, slides } from '../slides/registry'
 import { ClipTags } from './ClipTags'
 import { EditProvider, useEdit } from './EditContext'
 import { useFullscreen } from './fullscreen'
@@ -12,6 +12,7 @@ import { SlideRoute } from './SlideRoute'
 import { SlideAdvance, SlideInert, SlideStepsProvider, useSlideSteps } from './SlideStepsContext'
 import { Stage } from './Stage'
 import { releaseVideos, toggleVideos } from './videoHold'
+import { DECK_LABEL, DECK_NAME, openDeck, otherDeck } from './whichDeck'
 import './Deck.css'
 
 function DeckInner() {
@@ -72,6 +73,12 @@ function DeckInner() {
     if (stepsRef.current?.tryPrev()) return
     go(nextInPlay(index, -1))
   }, [go, index, nextInPlay])
+
+  /** Into the other deck, on this slide if it has it, else from the top. */
+  const switchDeck = useCallback(() => {
+    const to = otherDeck(DECK_NAME)
+    openDeck(to, Math.max(0, decks[to].findIndex((def) => def.id === slides[index]?.id)))
+  }, [index])
 
   /** The plain page turn, for a slide that has finished its own exit. */
   const advance = useCallback(() => go(nextInPlay(index, 1)), [go, index, nextInPlay])
@@ -135,12 +142,15 @@ function DeckInner() {
       } else if (event.key === 'f' || event.key === 'F') {
         event.preventDefault()
         toggleFullscreen()
+      } else if (event.key === 'd' || event.key === 'D') {
+        event.preventDefault()
+        switchDeck()
       }
     }
 
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [busy, go, goNext, goPrev, last, toggleFullscreen])
+  }, [busy, go, goNext, goPrev, last, switchDeck, toggleFullscreen])
 
   if (!slide) return null
 
@@ -209,10 +219,30 @@ function DeckInner() {
         </button>
       )}
 
+      {/* Which running order is on stage. As quiet as the other handles; the label says which. */}
+      <button
+        type="button"
+        className="deck-handle"
+        aria-label={`${DECK_LABEL[DECK_NAME]} deck. Switch to ${DECK_LABEL[otherDeck(DECK_NAME)]} (D)`}
+        title={`Switch to ${DECK_LABEL[otherDeck(DECK_NAME)]} (D)`}
+        onClick={switchDeck}
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path
+            d="M7 7V5.5A1.5 1.5 0 0 1 8.5 4h10A1.5 1.5 0 0 1 20 5.5v10a1.5 1.5 0 0 1-1.5 1.5H17M5.5 7h10A1.5 1.5 0 0 1 17 8.5v10a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 4 18.5v-10A1.5 1.5 0 0 1 5.5 7Z"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinejoin="round"
+          />
+        </svg>
+        <span>{DECK_LABEL[DECK_NAME]}</span>
+      </button>
+
       {editing ? (
         <NotesPanel
           slide={slide}
-          position={hidden.has(slide.id) ? `Slide ${index + 1} · hidden` : `Slide ${place} of ${kept}`}
+          position={`${DECK_LABEL[DECK_NAME]} · ${hidden.has(slide.id) ? `slide ${index + 1}, hidden` : `slide ${place} of ${kept}`}`}
         />
       ) : (
         // Presenting: the way into edit mode is as quiet as the keep handle.

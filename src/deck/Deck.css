@@ -88,7 +88,8 @@
  * finds them as a soft Duo-grey tile.
  */
 .edit-handle,
-.fullscreen-handle {
+.fullscreen-handle,
+.deck-handle {
   position: absolute;
   top: 18px;
   z-index: 41;
@@ -119,7 +120,8 @@
 }
 
 .edit-handle svg,
-.fullscreen-handle svg {
+.fullscreen-handle svg,
+.deck-handle svg {
   width: 20px;
   height: 20px;
   display: block;
@@ -128,17 +130,35 @@
 .edit-handle:hover,
 .edit-handle:focus-visible,
 .fullscreen-handle:hover,
-.fullscreen-handle:focus-visible {
+.fullscreen-handle:focus-visible,
+.deck-handle:hover,
+.deck-handle:focus-visible {
   opacity: 1;
   border-color: var(--swan);
   background: var(--snow);
 }
 
 .fullscreen-handle:active,
-.edit-handle:active {
+.edit-handle:active,
+.deck-handle:active {
   transform: translateY(1px);
 }
 
 .deck.is-edit .fullscreen-handle {
   right: calc(var(--notes-width) + 68px);
+}
+
+/* The deck switch: beside the pencil, wide enough to name the deck it's on. */
+.deck-handle {
+  left: 68px;
+  display: flex;
+  gap: 8px;
+  width: auto;
+  padding: 0 12px 0 9px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.deck.is-edit .deck-handle {
+  left: 20px;
 }

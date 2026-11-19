@@ -13,6 +13,7 @@ import {
   Team,
   stubs,
 } from './duo/slides'
+import { DECK_NAME, type DeckName } from '../deck/whichDeck'
 
 export type SlideDef = {
   id: string
@@ -32,7 +33,7 @@ export type SlideDef = {
  * Deck order. A stepped slide counts as one entry. Chapters (deck/chapters.ts)
  * are slices of this list, so a new slide goes in here and nowhere else.
  */
-export const slides: SlideDef[] = [
+const pitch: SlideDef[] = [
   { id: 'cover', title: 'Duolingo Connect', Component: Cover },
   { id: 'team', title: 'Who we are', Component: Team },
   { id: 'agenda', title: 'Today’s lesson', Component: Agenda },
@@ -53,6 +54,35 @@ export const slides: SlideDef[] = [
 
   { id: 'ending', title: 'Thank you', Component: Ending },
 ]
+
+/**
+ * The story cut (SCRIPT.md): opens on the hook, earns the problem statement,
+ * and closes on a callback to the first line. Slides it shares with the pitch
+ * keep their ids, so they keep their notes too.
+ */
+const story: SlideDef[] = [
+  { id: 'cover', title: 'Duolingo Connect', Component: Cover },
+
+  { id: 'keep', title: 'What Duolingo gets right', Component: Keep },
+  { id: 'problem', title: 'The problem', serious: true, Component: Problem },
+
+  { id: 'solution', title: 'Talk with Lily or a real learner', Component: Solution },
+  { id: 'how', title: 'How a call works', Component: How },
+  { id: 'safety', title: 'Safe by design', Component: Safety },
+
+  { id: 'demo', title: 'Live demo', Component: Demo },
+
+  { id: 'growth', title: 'Getting it in front of learners', Component: stubs.Growth },
+  { id: 'measure', title: 'How we’d know it works', Component: stubs.Measure },
+
+  { id: 'team', title: 'Who we are', Component: Team },
+  { id: 'ending', title: 'Thank you', Component: Ending },
+]
+
+export const decks: Record<DeckName, SlideDef[]> = { pitch, story }
+
+/** The running order on stage (deck/whichDeck.ts). */
+export const slides: SlideDef[] = decks[DECK_NAME]
 
 /** The slide after `id` in deck order, or null at the end. */
 export function nextOf(id: string): string | null {
