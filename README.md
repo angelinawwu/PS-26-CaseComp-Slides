@@ -23,10 +23,25 @@ same one as svsd-deck and the DESMA 141 deck, re-skinned for Duolingo.
 | `G` | the path: every slide as a lesson node, by unit (also: rest the pointer on the dots at the bottom) |
 | `1`–`9` | jump to a unit |
 | `F` | fullscreen (`Esc` leaves) |
+| `D` | switch deck: Original ⇄ Story (also: the faint handle top left) |
 | `E` | edit mode |
 
 The screen edges also turn the page. `#N` in the address is the slide number. `?final` opens every
 stepped slide already finished.
+
+## Two decks
+
+The repo holds two running orders over one set of slides, both in `src/slides/registry.ts`:
+
+- **Original** (`pitch`): the deck as first built, team and agenda up front.
+- **Story** (`story`): the cut in [SCRIPT.md](SCRIPT.md). It opens on the hook ("Language learning
+  f\*cking sucks."), earns the problem statement through short statement slides, and closes on a
+  callback to the first line. Its own slides live in `src/slides/duo/story.tsx`.
+
+`D` switches, staying on the same slide when both decks have it (or the nearest one before it that
+they share). The browser remembers the choice, and `?deck=story` or `?deck=pitch` in the address
+overrides it, so a link always opens the deck it names. Each deck has its own cut, and slides they
+share keep one set of notes. `DECK_NAME=story npm run export` photographs the story deck.
 
 ## Edit mode: the run sheet
 

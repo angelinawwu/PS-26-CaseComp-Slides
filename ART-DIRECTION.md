@@ -23,12 +23,20 @@ not a deck about them.
 - **The product:** always show it as the real prototype in its phone, either a photographed
   `<Phone>` or the live `<LiveConnect>`, never a redrawn mock. The phone is the one thing on a slide
   that gets a soft drop shadow, because it's an object in the room and not a piece of the page.
+- **Statement slides** (the story deck): one sentence at 120px, weight 900, left on the 120px
+  margin, with no kicker. A second sentence can arrive on a click; the first then steps back to
+  Hare, so there is only ever one thing to read. The only sizes past that are the cover's 148 (also
+  the streak count and the tones) and the freeze's 400px "Uh…", which is the picture, not text.
 - **Serious slides:** these drop all of the above for plain Helvetica, light weight, black on white,
   with no colour. Use one or two, at the turn where we stop being playful (the problem
-  statement). The contrast does the work, so don't dilute it.
+  statement). The contrast does the work, so don't dilute it. The story deck uses both: the hook
+  ("Language learning f\*cking sucks.") and the problem statement. When the hook comes back as the
+  closing callback, it is quoted in its own Helvetica on a Duo slide, the one time the two meet.
 - **Stubs:** placeholder slides use dashed cards and a yellow "To build" sticker. Nothing dashed
   should reach the final deck.
 - **Motion:** slides drift. Things that arrive on a click fade up. Stickers and bubbles pop with a
-  slight overshoot (`--motion-pop`), which is Duo's springiness. Reduced motion only fades.
+  slight overshoot (`--motion-pop`), which is Duo's springiness, out of their tail. Exits are faster
+  than entrances. The cover cuts to the hook with no turn at all (`cut` in `turn.ts`): a punchline
+  doesn't travel. Reduced motion only fades.
 - **Avoid:** gradients, drop shadows (except under the phone), more than one unit colour on a slide (except the agenda and
   the team), centred text-heavy layouts, and emoji (use `<Glyph>`).
