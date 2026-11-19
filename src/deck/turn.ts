@@ -252,17 +252,21 @@ export function blend(inEl: HTMLElement, outEl: HTMLElement, start: Vec, v: Vec)
 /**
  * Turns that aren't a push. Each is named by the pair it joins (either way round):
  *
+ * - `cut`: no turn at all. The next slide is simply there, on the frame the key goes down. For a
+ *   punchline, where any travel would soften it.
  * - `iris`: the second slide opens out of a dot (`data-iris`) on the first, in a growing circle.
  *   Going back, the page closes down into the dot again.
  * - `morph`: the two slides share pieces under one `data-morph` name, and each glides and scales
  *   from where it sat on the old slide to where it sits on the new one (Keynote's magic move).
  *   Everything else fades out, then in. Both slides must share a field colour.
  */
-export type TurnKind = 'push' | 'drift' | 'iris' | 'morph'
+export type TurnKind = 'push' | 'drift' | 'iris' | 'morph' | 'cut'
 
 /** `'from>to': kind`, by slide id. Anything not listed takes TURN_STYLE. */
 const KINDS: Record<string, TurnKind> = {
   'agenda>heard': 'iris',
+  // The story cut's hook: the costume is gone between one frame and the next.
+  'cover>hook': 'cut',
 }
 
 export function kindOf(a: string, b: string): TurnKind {
@@ -275,7 +279,7 @@ export function irisTop(a: string, b: string) {
 }
 
 /** When draw-on details may start, by kind: an iris has to open far enough to show them. */
-export const LAND_BY_KIND: Record<TurnKind, number> = { push: LAND_MS, drift: 380, iris: 640, morph: 520 }
+export const LAND_BY_KIND: Record<TurnKind, number> = { push: LAND_MS, drift: 380, iris: 640, morph: 520, cut: 0 }
 
 const MORPH = { ms: 900, ease: 'cubic-bezier(0.65, 0, 0.35, 1)' } as const
 const IRIS = { ms: 1050, ease: 'cubic-bezier(0.65, 0, 0.35, 1)' } as const

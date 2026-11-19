@@ -53,7 +53,11 @@ export function SlidePresence({ slide }: SlidePresenceProps) {
 
     const kind = kindOf(outgoing.slide.id, incoming.slide.id)
     let animations: Animation[]
-    if (calm()) {
+    if (kind === 'cut') {
+      // Nothing to play: an empty animation, so the old slide is let go the usual way.
+      animations = [inEl.animate([], { duration: 0 })]
+      run.current = { start: ZERO, animations }
+    } else if (calm()) {
       // Nothing travels: the new slide fades in on top of the old one, which
       // stays fully opaque underneath, so the field never dips to black.
       animations = [
