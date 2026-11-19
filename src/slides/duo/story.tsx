@@ -168,7 +168,7 @@ export function Tones() {
   )
 }
 
-/** Why nobody practises the freeze. The first fear steps back when the worse one arrives. */
+/** Why nobody practices the freeze. The first fear steps back when the worse one arrives. */
 export function Fear() {
   const step = useSteps('fear', 2)
   return (
