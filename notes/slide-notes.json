@@ -1,4 +1,61 @@
 {
   "version": 1,
-  "slides": {}
+  "slides": {
+    "hook": {
+      "narrator": "",
+      "time": "0:10",
+      "footage": [],
+      "prototype": [],
+      "notes": "Hard cut from the cover. Let it sit; don't read it out. \"Sorry. But everyone in this room has felt it.\""
+    },
+    "biblioteca": {
+      "narrator": "",
+      "time": "0:10",
+      "footage": [],
+      "prototype": [],
+      "notes": "\"Raise your hand if you took a language in school.\" Click: the four years. \"We can find the library. We just can't talk to anyone once we're there.\""
+    },
+    "streak": {
+      "narrator": "",
+      "time": "0:15",
+      "footage": [],
+      "prototype": [],
+      "notes": "\"Some of us kept a streak going for years.\" Click: \"Put us in a café in Madrid and we freeze at the counter.\""
+    },
+    "game": {
+      "narrator": "",
+      "time": "0:10",
+      "footage": [],
+      "prototype": [],
+      "notes": "\"Tapping word tiles, matching pairs, keeping the streak alive.\" Click: \"It trains you to recognize a language, not to speak it.\""
+    },
+    "freeze": {
+      "narrator": "",
+      "time": "0:10",
+      "footage": [],
+      "prototype": [],
+      "notes": "Plays by itself (~2.5s): wait for the last dot. \"The one moment Duolingo never lets you practice.\" The answer is \"Me pones un café, porfa\": the slang Connect teaches."
+    },
+    "tones": {
+      "narrator": "",
+      "time": "0:10",
+      "footage": [],
+      "prototype": [],
+      "notes": "Placeholder: Elisa tells it in her own words, or set this slide aside in the cut. Two clicks: the banner, then the family."
+    },
+    "fear": {
+      "narrator": "",
+      "time": "0:15",
+      "footage": [],
+      "prototype": [],
+      "notes": "\"Apps like HelloTalk exist, but you sound like a five-year-old.\" Click: \"And it can be unsafe.\" (Verify the kids'-accounts claim.)"
+    },
+    "talks-back": {
+      "narrator": "",
+      "time": "0:10",
+      "footage": [],
+      "prototype": [],
+      "notes": "\"We started by saying language learning sucks.\" Click: \"It doesn't have to. With Connect, language learning finally talks back.\""
+    }
+  }
 }
