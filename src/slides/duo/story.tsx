@@ -167,3 +167,22 @@ export function Tones() {
     </Field>
   )
 }
+
+/** Why nobody practises the freeze. The first fear steps back when the worse one arrives. */
+export function Fear() {
+  const step = useSteps('fear', 2)
+  return (
+    <Field className="fear">
+      <p className={cx('say-line fear-first', step > 0 && 'is-past')}>
+        Talking to strangers
+        <br />
+        is scary.
+      </p>
+      <Appear on={step > 0} as="p" className="say-line fear-second" style={hue('beetle')}>
+        Talking <em>badly</em> to strangers
+        <br />
+        is scarier.
+      </Appear>
+    </Field>
+  )
+}

@@ -13,7 +13,7 @@ import {
   Team,
   stubs,
 } from './duo/slides'
-import { Biblioteca, Freeze, Game, Hook, Streak, Tones } from './duo/story'
+import { Biblioteca, Fear, Freeze, Game, Hook, Streak, Tones } from './duo/story'
 import { DECK_NAME, type DeckName } from '../deck/whichDeck'
 
 export type SlideDef = {
@@ -71,6 +71,7 @@ const story: SlideDef[] = [
   { id: 'game', title: 'A great game, for a different skill', Component: Game },
   { id: 'freeze', title: 'Uh…', Component: Freeze },
   { id: 'tones', title: 'mā má mǎ mà', Component: Tones },
+  { id: 'fear', title: 'Talking to strangers is scary', Component: Fear },
   { id: 'problem', title: 'The problem', serious: true, Component: Problem },
 
   { id: 'solution', title: 'Talk with Lily or a real learner', Component: Solution },

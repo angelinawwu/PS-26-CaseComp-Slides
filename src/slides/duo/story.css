@@ -333,3 +333,18 @@
     opacity: 1;
   }
 }
+
+/* ---------- fear ---------- */
+
+.fear-first {
+  top: 190px;
+  transition: color 300ms ease;
+}
+
+.fear-first.is-past {
+  color: var(--hare);
+}
+
+.fear-second {
+  top: 560px;
+}
