@@ -173,3 +173,80 @@
 .game .say-line {
   top: 700px;
 }
+
+/* ---------- freeze ---------- */
+
+.freeze-them {
+  left: 1560px;
+  top: 110px;
+  width: 240px;
+  height: 270px;
+  rotate: 4deg;
+}
+
+.freeze-ask {
+  right: 430px;
+  top: 190px;
+  transform-origin: right center;
+}
+
+.freeze-ask .bubble {
+  font-size: 52px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.freeze-uh {
+  left: 104px;
+  top: 520px;
+  margin: 0;
+  font-size: 400px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--eel);
+}
+
+.freeze-uh span {
+  display: inline-block;
+  opacity: 0;
+}
+
+/* After the question has popped: the word, then each dot on its own beat. */
+.freeze-word {
+  translate: 0 12px;
+  transition:
+    opacity 320ms var(--motion-ease-out),
+    translate 320ms var(--motion-ease-out);
+}
+
+.freeze-dot {
+  transition: opacity 90ms ease-out;
+}
+
+.freeze.is-on .freeze-uh span {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.freeze.is-on .freeze-word {
+  transition-delay: 650ms;
+}
+
+.freeze.is-on .freeze-dot:nth-child(2) {
+  transition-delay: 1150ms;
+}
+
+.freeze.is-on .freeze-dot:nth-child(3) {
+  transition-delay: 1650ms;
+}
+
+.freeze.is-on .freeze-dot:nth-child(4) {
+  transition-delay: 2400ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .freeze-word {
+    translate: 0 0;
+  }
+}

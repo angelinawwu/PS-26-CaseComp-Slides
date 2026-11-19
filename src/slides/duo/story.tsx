@@ -1,6 +1,6 @@
 import { PeerAvatar } from './avatars'
 import { Appear, Bubble, cx, Field, Glyph, Head, hue } from './primitives'
-import { useSteps } from './useSteps'
+import { useShown, useSteps } from './useSteps'
 import './story.css'
 
 /*
@@ -108,6 +108,31 @@ export function Game() {
       <Appear on={step > 0} delay={200} as="p" className="say-line" style={hue('beetle')}>
         …for a <em>different</em> skill.
       </Appear>
+    </Field>
+  )
+}
+
+/**
+ * The freeze: a barista asks at full speed, and you've got "Uh". It plays by
+ * itself once the page lands: the question, then the "Uh", then the dots one at
+ * a time, on an uneven beat, the way you actually stall.
+ */
+export function Freeze() {
+  const on = useShown(true, true)
+  return (
+    <Field className={cx('freeze', on && 'is-on')}>
+      <div className="story-tile freeze-them">
+        <PeerAvatar preset={1} />
+      </div>
+      <Appear draw className="freeze-ask">
+        <Bubble toward="right">¡Buenas! ¿Qué te pongo?</Bubble>
+      </Appear>
+      <p className="freeze-uh">
+        <span className="freeze-word">Uh</span>
+        <span className="freeze-dot">.</span>
+        <span className="freeze-dot">.</span>
+        <span className="freeze-dot">.</span>
+      </p>
     </Field>
   )
 }
