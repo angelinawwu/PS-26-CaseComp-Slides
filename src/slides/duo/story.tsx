@@ -1,5 +1,5 @@
 import { PeerAvatar } from './avatars'
-import { Appear, Bubble, cx, Field, Glyph, Head, hue } from './primitives'
+import { Appear, Bubble, Chip, cx, Field, Glyph, Head, hue } from './primitives'
 import { useShown, useSteps } from './useSteps'
 import './story.css'
 
@@ -133,6 +133,37 @@ export function Freeze() {
         <span className="freeze-dot">.</span>
         <span className="freeze-dot">.</span>
       </p>
+    </Field>
+  )
+}
+
+/**
+ * Elisa's tones: Duo passes her, her family doesn't follow. A placeholder until
+ * she tells it in her own words (SCRIPT.md ⚠), so it carries the stub sticker.
+ */
+export function Tones() {
+  const step = useSteps('tones', 3)
+  return (
+    <Field className="tones">
+      <p className="tones-marks">
+        mā <i>·</i> má <i>·</i> mǎ <i>·</i> mà
+      </p>
+      {/* Duo's answer banner comes up from the bottom edge, as it does in a lesson. */}
+      <div className={cx('tones-banner', step > 0 && 'is-up')}>
+        <span className="tones-tick">
+          <Tick />
+        </span>
+        Excellent!
+      </div>
+      <Appear on={step > 1} className="story-tile tones-family">
+        <PeerAvatar preset={2} />
+      </Appear>
+      <Appear on={step > 1} draw className="tones-huh">
+        <Bubble toward="down">啊？</Bubble>
+      </Appear>
+      <Appear draw className="stub-sticker">
+        <Chip color="bee">Elisa to confirm</Chip>
+      </Appear>
     </Field>
   )
 }
