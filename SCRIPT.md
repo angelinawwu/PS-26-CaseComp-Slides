@@ -12,8 +12,8 @@ everything else is spoken from here. Same conventions as the svsd and DESMA 141 
 
 **The shape:** start blunt, make the room nod, give Duolingo its due, find the one moment it
 never practices (the freeze), explain why nobody practices it (fear), then state the problem. The
-product, demo and growth slides are shared with the Original deck. The team comes at the close,
-and the last line answers the first.
+product, demo and growth slides are shared with the Original deck. The team comes right after the
+hook, and the last line answers the first.
 
 ---
 
@@ -22,7 +22,7 @@ and the last line answers the first.
 ### 1 · Cover · 0:00
 **On the slide:** the cover (Duolingo Duos, the owl, Lily and a learner).
 
-> Hi, we're [team]. Before we show you anything, we want to say something about language learning.
+> Hi. Before we show you anything, we want to say something about language learning.
 
 **[CLICK]** *(a hard cut: no page turn, the Duo colours are simply gone)*
 
@@ -35,7 +35,14 @@ and the last line answers the first.
 
 **[CLICK]** *(the colour rises back up from below)*
 
-### 3 · ¿Dónde está la biblioteca? · 0:15
+### 3 · Who we are *(shared slide, `team`)*
+**On the slide:** the four of us, drawn as Duolingo avatars.
+
+> We're [names and one line each]. And we've all been there.
+
+**[CLICK]**
+
+### 4 · ¿Dónde está la biblioteca? · 0:15
 **On the slide:** a learner, saying "¿Dónde está la biblioteca?"
 Step 2: four finished lesson nodes, "4 years of high school Spanish"
 
@@ -48,7 +55,7 @@ Step 2: four finished lesson nodes, "4 years of high school Spanish"
 
 **[CLICK]**
 
-### 4 · The streak · 0:25
+### 5 · The streak · 0:25
 **On the slide:** Duo's flame, "1,000 day streak"
 Step 2: "Still can't order a coffee."
 
@@ -60,7 +67,7 @@ Step 2: "Still can't order a coffee."
 
 **[CLICK]** *(new unit: the page rises from below)*
 
-### 5 · What Duolingo gets right · 0:40 *(shared slide, `keep`)*
+### 6 · What Duolingo gets right · 0:40 *(shared slide, `keep`)*
 **On the slide:** "What Duolingo gets right": instant rewards, a clear reason to come back, the owl.
 
 > To be clear, the owl isn't the problem. Duolingo did what no textbook ever did: it made people
@@ -68,7 +75,7 @@ Step 2: "Still can't order a coffee."
 
 **[CLICK]**
 
-### 6 · A great game · 0:50
+### 7 · A great game · 0:50
 **On the slide:** "A great game." over a Duo word bank (Un · café · por · favor · leche · té)
 Step 2: the tiles go grey, "…for a *different* skill."
 
@@ -80,7 +87,7 @@ Step 2: the tiles go grey, "…for a *different* skill."
 
 **[CLICK]**
 
-### 7 · The freeze · 1:00
+### 8 · The freeze · 1:00
 **On the slide:** a barista: "¡Buenas! ¿Qué te pongo?" Then, by itself, a giant "Uh", and the
 dots one at a time.
 
@@ -93,7 +100,7 @@ suggestions teach. If the demo shows it, call back to this slide.)*
 
 **[CLICK]**
 
-### 8 · Elisa's tones (optional) · 1:10
+### 9 · Elisa's tones (optional) · 1:10
 **On the slide:** "mā · má · mǎ · mà"
 Step 2: Duo's green banner slides up: "Excellent!"
 Step 3: a family member: "啊？"
@@ -104,7 +111,7 @@ Step 3: a family member: "啊？"
 
 **[CLICK]** *(banner)* **[CLICK]** *(family)* **[CLICK]**
 
-### 9 · Why nobody practices it · 1:20
+### 10 · Why nobody practices it · 1:20
 **On the slide:** "Talking to strangers is scary."
 Step 2: the first line steps back; "Talking *badly* to strangers is scarier."
 
@@ -118,7 +125,7 @@ Step 2: the first line steps back; "Talking *badly* to strangers is scarier."
 
 **[CLICK]** *(drops in from above: the serious page)*
 
-### 10 · The problem (serious) · 1:35 *(shared slide, `problem`)*
+### 11 · The problem (serious) · 1:35 *(shared slide, `problem`)*
 **On the slide:** the problem statement.
 
 > So here's the problem we set out to solve: real speaking skill, meaning natural conversation,
@@ -130,13 +137,13 @@ Step 2: the first line steps back; "Talking *badly* to strangers is scarier."
 
 ---
 
-## Product, demo, growth · slides 11–19 *(shared with the Original deck)*
+## Product, demo, growth · slides 12–20 *(shared with the Original deck)*
 
-Solution (11), How a call works (13), Safe by design (14), Live demo (15) and Measure (18)
+Solution (12), How a call works (14), Safe by design (15), Live demo (16) and Measure (19)
 are still to be scripted; the slides and the run sheet have the content. The four slides
 below came out of the Nov 19 meeting, and their lines are drafts.
 
-### 12 · Why a real person
+### 13 · Why a real person
 **On the slide:** Lily (AI), the warm-up, beside a real learner, the point. The real learner
 arrives on a click.
 
@@ -148,7 +155,7 @@ arrives on a click.
 > A real person brings slang, humour and the culture behind them. Every call is a new voice.
 > And someone is counting on you to show up. Lily gets you talking. People get you fluent.
 
-### 16 · Duos booths at the airport
+### 17 · Duos booths at the airport
 **On the slide:** a green Duos booth ("Learn better in Duos") and four steps.
 
 > We launch where people need a language most: international airports. Step into a green
@@ -156,14 +163,14 @@ arrives on a click.
 > Every booth is linked, so you're matched with a traveller at another airport. With about
 > twenty booths worldwide, someone is always on. You leave with Duos on your phone.
 
-### 17 · Then, wherever travellers are
+### 18 · Then, wherever travellers are
 **On the slide:** campus pop-ups, airlines, travel creators, inside the app.
 
 > From there, we go wherever travellers are: study-abroad pop-ups on campus ("Going to Spain?
 > Going to Italy?"), a pre-flight email from airlines, travel creators filming at the booths
 > before launch, and inside the app, a nudge after a Lily chat to try a real person.
 
-### 19 · One on one first, then groups
+### 20 · One on one first, then groups
 **On the slide:** a three-stop path: Duos, Dynamic duo, Group rooms (locked).
 
 > We launch with one-on-one calls only, because a room full of strangers is a lot on day one.
@@ -173,11 +180,6 @@ arrives on a click.
 ---
 
 ## Close
-
-### 20 · Who we are *(shared slide, `team`; its unit label reads "Close" in this deck)*
-> That's us. [Names and one line each.]
-
-**[CLICK]**
 
 ### 21 · The callback
 **On the slide:** the hook again, in its own Helvetica: "Language learning f\*cking sucks."
@@ -206,11 +208,11 @@ Step 2: a line strikes through "f\*cking sucks.", and Duo's green answers: "talk
   happens on current Duolingo, with a screenshot, before saying it on stage.
 - **The 1,000-day streak** is a figure of speech, not a real user's data. If anyone asks, say so.
   If a teammate has a real long streak, use theirs. It lands harder.
-- **Elisa's slide** (8) is a placeholder and carries a yellow "Elisa to confirm" sticker. Use her
+- **Elisa's slide** (9) is a placeholder and carries a yellow "Elisa to confirm" sticker. Use her
   real story and remove the sticker, or set the slide aside in the cut (the eye, top right).
 - **"18–24-year-olds are 31% of users"** (Ansu's framing) isn't in the deck because it has no
-  source. It would fit on slide 9 once it's sourced.
-- **The airport booth** on slide 16 is drawn from deck pieces. Swap in the team's mockup when
+  source. It would fit on slide 10 once it's sourced.
+- **The airport booth** on slide 17 is drawn from deck pieces. Swap in the team's mockup when
   it's ready.
 - **The Duolingo Café.** Hannah says Duolingo ran a real-life language café about ten years ago
   and shut it down. Find out why before the booths go on stage; a judge may know.

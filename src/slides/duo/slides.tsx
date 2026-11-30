@@ -2,7 +2,6 @@ import { LilyAvatar, PeerAvatar } from './avatars'
 import { LiveConnect, Phone, type Screen } from './connect'
 import { Appear, Bubble, Card, Chip, cx, Field, Glyph, Head, hue, Owl, type Hue } from './primitives'
 import { useSteps } from './useSteps'
-import { DECK_NAME } from '../../deck/whichDeck'
 import './slides.css'
 
 /*
@@ -61,8 +60,7 @@ export function Cover() {
 export function Team() {
   return (
     <Field>
-      {/* The story cut introduces the team at the close, so the unit label follows it there. */}
-      <Head kicker={DECK_NAME === 'story' ? 'Close' : 'Intro'} title="Who we are" />
+      <Head kicker="Intro" title="Who we are" />
       <div className="team">
         {TEAM.map((person, i) => (
           <Appear key={person.name} delay={60 * i}>

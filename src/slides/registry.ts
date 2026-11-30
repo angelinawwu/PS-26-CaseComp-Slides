@@ -71,6 +71,7 @@ const pitch: SlideDef[] = [
 const story: SlideDef[] = [
   { id: 'cover', title: 'Duolingo Duos', Component: Cover },
   { id: 'hook', title: 'Language learning sucks', serious: true, Component: Hook },
+  { id: 'team', title: 'Who we are', Component: Team },
   { id: 'biblioteca', title: '¿Dónde está la biblioteca?', Component: Biblioteca },
   { id: 'streak', title: 'A 1,000-day streak', Component: Streak },
 
@@ -93,7 +94,6 @@ const story: SlideDef[] = [
   { id: 'measure', title: 'How we’d know it works', Component: stubs.Measure },
   { id: 'next', title: 'One on one first, then groups', Component: Next },
 
-  { id: 'team', title: 'Who we are', Component: Team },
   { id: 'talks-back', title: 'Language learning talks back', Component: TalksBack },
   { id: 'ending', title: 'Thank you', Component: Ending },
 ]

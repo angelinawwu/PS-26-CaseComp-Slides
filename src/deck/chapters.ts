@@ -21,7 +21,7 @@ const BY_DECK: Record<DeckName, { label: string; from: string; to: string; color
     { label: 'Solution', from: 'solution', to: 'safety', color: 'macaw' },
     { label: 'Demo', from: 'demo', to: 'demo', color: 'cardinal' },
     { label: 'Growth', from: 'growth', to: 'next', color: 'fox' },
-    { label: 'Close', from: 'team', to: 'ending', color: 'feather' },
+    { label: 'Close', from: 'talks-back', to: 'ending', color: 'feather' },
   ],
 }
 
