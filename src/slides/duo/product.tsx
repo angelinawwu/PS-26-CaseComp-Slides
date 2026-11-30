@@ -251,26 +251,26 @@ export function Native() {
  */
 const AI_WORK: { area: string; tool: string; body: string; shot: string; alt: string; fit?: 'contain'; focus?: string }[] = [
   {
-    area: 'Research',
-    tool: 'Granola',
-    body: 'Our Nov 19 call became the decisions: the name, 1:1 first, rooms later.',
-    shot: '/assets/ai/granola.jpg',
-    alt: 'Granola’s AI notes from the Nov 19 meeting on Duos feature design and go-to-market',
+    area: 'Engineering',
+    tool: 'Codex and Claude Code',
+    body: 'In Cursor: two working prototypes on day one, and a robot call test with 19 checks.',
+    shot: '/assets/ai/cursor.jpg',
+    alt: 'The prototype open in Cursor on browser-check.mjs, its agent panel beside it',
   },
   {
     area: 'Design',
     tool: 'Our own design tool',
-    body: 'We designed in code, not Figma: click any element, restyle it, and it saves.',
+    body: 'Built with Claude Code: click anything, restyle it, and it saves to the code.',
     shot: '/assets/ai/design-tool.jpg',
     alt: 'The prototype with the team’s design panel open, editing a card’s classes',
     focus: 'right center',
   },
   {
-    area: 'Engineering',
-    tool: 'Cursor',
-    body: 'Its agent built the prototype with us, down to the robot call test.',
-    shot: '/assets/ai/cursor.jpg',
-    alt: 'Cursor with the prototype open on browser-check.mjs, its agent panel beside it',
+    area: 'Research',
+    tool: 'Granola',
+    body: 'Our Nov 19 call became the decisions: the name, 1:1 first, rooms later.',
+    shot: '/assets/ai/granola.jpg',
+    alt: 'Granola’s AI notes from the Nov 19 meeting on Duos feature design and go-to-market',
   },
   {
     area: 'Art',
