@@ -129,12 +129,12 @@ const AT_LAUNCH: Point[] = [
 export function SafeByDesign() {
   return (
     <Field>
-      <Head kicker="Design · Safety" color="humpback" title="Safe by design" width={900}>
-        <p>The biggest barrier, so it came first.</p>
+      <Head kicker="Product · Safety" color="cardinal" title="Safe by design" width={900}>
+        <p>The biggest barrier, so we built it first.</p>
       </Head>
       <div className="safe-cols">
         <div>
-          <p className="safe-label" style={hue('humpback')}>
+          <p className="safe-label" style={hue('cardinal')}>
             In the prototype
           </p>
           <Points items={BUILT} top={0} className="safe-list" />
@@ -145,40 +145,6 @@ export function SafeByDesign() {
         </div>
       </div>
       <Phone screen="safety" width={380} className="feature-phone" />
-    </Field>
-  )
-}
-
-/**
- * The flow as a climb: each rung adds one new kind of pressure, so nobody goes
- * from tapping tiles to a room of strangers in one step.
- */
-const LADDER: { title: string; body: string; color: 'beetle' | 'feather' | 'macaw' }[] = [
-  { title: 'Lily', body: 'Nobody is listening', color: 'beetle' },
-  { title: 'Duos', body: 'One person, in character', color: 'feather' },
-  { title: 'Rooms', body: 'A crowd, when you’re ready', color: 'macaw' },
-]
-
-export function Ladder() {
-  const step = useSteps('ladder', LADDER.length)
-  return (
-    <Field>
-      <Head kicker="Design · The flow" color="humpback" title={<>A ladder, not a <em>leap</em></>} width={1100}>
-        <p>Each step adds one new kind of pressure.</p>
-      </Head>
-      <div className="ladder">
-        {LADDER.map((rung, i) => (
-          <Appear key={rung.title} on={step >= i} className="rung" style={{ ...hue(rung.color), left: 420 * i, top: 300 - 150 * i }}>
-            <span className="lesson-node">{i + 1}</span>
-            <span className="lesson-label">{rung.title}</span>
-            <p className="rung-body">{rung.body}</p>
-          </Appear>
-        ))}
-      </div>
-      {/* Duolingo's own art: whoever reaches the top rung. */}
-      <Appear on={step >= LADDER.length - 1} delay={160} className="art ladder-art">
-        <img src="/assets/art/hiker.png" alt="" />
-      </Appear>
     </Field>
   )
 }
@@ -220,25 +186,6 @@ export function Stakes() {
           </Appear>
         ))}
       </div>
-    </Field>
-  )
-}
-
-export function Native() {
-  return (
-    <Field>
-      <Head kicker="Design · Fit" color="humpback" title={<>Feels like Duolingo, <em>because it is</em></>} width={900} />
-      <Points
-        top={420}
-        items={[
-          { title: 'A tab next to Learn, not a new app', glyph: 'chat' },
-          { title: 'Duo’s buttons, colours, type and sounds', glyph: 'heart' },
-          { title: 'Ends like a lesson: XP and a phrase', glyph: 'bolt' },
-          { title: 'Streak, gems and hearts stay in view', glyph: 'flame' },
-        ]}
-      />
-      <Phone screen="duos-recap" width={330} className="native-back" />
-      <Phone screen="home" width={370} className="native-front" />
     </Field>
   )
 }
@@ -291,7 +238,6 @@ export function UnderTheHood() {
     </Field>
   )
 }
-
 
 /**
  * Where AI did real work, one tool per click, each with a screenshot of it in

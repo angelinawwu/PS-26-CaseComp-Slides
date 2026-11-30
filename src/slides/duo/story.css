@@ -50,57 +50,6 @@
   height: 100%;
 }
 
-/* ---------- biblioteca ---------- */
-
-.bib-you {
-  --tile-lip: #ead46c;
-  left: 120px;
-  top: 250px;
-  width: 280px;
-  height: 314px;
-  rotate: -4deg;
-}
-
-.bib-bubble {
-  left: 470px;
-  top: 330px;
-  padding: 34px 48px 40px;
-  font-size: 76px;
-  font-weight: 900;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
-}
-
-/* A bubble this big needs a tail to match. */
-.bib-bubble::after {
-  width: 40px;
-  height: 40px;
-  left: -24px;
-}
-
-.bib-years {
-  left: 470px;
-  top: 680px;
-  display: flex;
-  align-items: center;
-  gap: 32px;
-}
-
-.bib-years .lesson-node {
-  width: 120px;
-  height: 120px;
-  box-shadow: 0 10px 0 var(--hue-lip);
-}
-
-.bib-caption {
-  margin: 0 0 0 24px;
-  font-size: 52px;
-  font-weight: 900;
-  line-height: 1.1;
-  letter-spacing: -0.01em;
-  color: var(--eel);
-}
-
 /* ---------- streak ---------- */
 
 /* The glyph's flame starts 10/48 into its box: pull it back so its edge sits on the 120 margin. */

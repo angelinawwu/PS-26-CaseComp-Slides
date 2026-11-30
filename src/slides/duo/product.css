@@ -48,7 +48,7 @@
   rotate: -6deg;
 }
 
-/* ---------- design: safety, built and at launch ---------- */
+/* ---------- product: safety, built and at launch ---------- */
 
 .safe-cols {
   left: 120px;
@@ -87,40 +87,7 @@
   color: var(--wolf);
 }
 
-/* ---------- design: the ladder ---------- */
-
-.ladder {
-  left: 200px;
-  top: 360px;
-  width: 1500px;
-  height: 600px;
-}
-
-.rung {
-  position: absolute;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 22px;
-  width: 340px;
-}
-
-.rung-body {
-  margin: 0;
-  font-size: var(--text);
-  font-weight: 600;
-  text-align: center;
-  color: var(--wolf);
-}
-
-/* The climber at the top, on the bottom edge where the drawing is cut off. */
-.ladder-art {
-  left: 1380px;
-  top: 648px;
-  width: 500px;
-}
-
-/* ---------- design: the call, annotated ---------- */
+/* ---------- product: the call, annotated ---------- */
 
 .stakes {
   left: 120px;
@@ -175,19 +142,6 @@
   height: 56px;
   font-size: 26px;
   outline: 5px solid #fff;
-}
-
-/* ---------- design: fit ---------- */
-
-.native-front {
-  left: 1420px;
-  top: 140px;
-}
-
-.native-back {
-  left: 1130px;
-  top: 220px;
-  rotate: -6deg;
 }
 
 /* ---------- built with AI ---------- */
