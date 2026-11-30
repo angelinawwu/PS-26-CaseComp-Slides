@@ -431,10 +431,11 @@ export function Launch() {
   )
 }
 
-/** One headline target per stage, a click each; the rest of the doc's KPIs are spoken. */
+/** One headline target per stage, a click each; the rest of the doc's KPIs are spoken. Learn is ours: fewer hints means more speaking on your own. */
 const TARGETS: { stage: string; target: string; body: string }[] = [
   { stage: 'Activate', target: '7 days', body: 'to a first call' },
   { stage: 'Retain', target: '3+', body: 'calls in the first month' },
+  { stage: 'Learn', target: '½', body: 'the hints by your fifth call' },
   { stage: 'Stay safe', target: '<1%', body: 'of calls reported' },
 ]
 
@@ -443,7 +444,7 @@ export function Measure() {
   return (
     <Field>
       <Head kicker="Growth · Success" color="fox" title={<>How we’d know it <em>works</em></>} width={1200} />
-      <div className="targets">
+      <div className="targets" style={{ gridTemplateColumns: `repeat(${TARGETS.length}, 1fr)` }}>
         {TARGETS.map((item, i) => (
           <Appear key={item.stage} on={step >= i} className="target" style={hue('fox')}>
             <Chip color="fox" outline>
