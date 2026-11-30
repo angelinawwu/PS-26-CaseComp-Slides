@@ -185,27 +185,31 @@
 
 /* ---------- built with AI ---------- */
 
-.ai-grid {
+/* The tools run down the left; the one being talked about is full strength. */
+.ai-list {
   left: 120px;
-  right: 120px;
-  top: 320px;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 32px;
+  top: 300px;
+  width: 620px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
 }
 
-.ai-card {
-  height: 100%;
-  min-height: 300px;
+.ai-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
-.ai-card .glyph {
-  display: block;
-  margin-bottom: 18px;
+.ai-list li.is-on:not(.is-current) {
+  opacity: 0.4;
 }
 
 .ai-area {
-  margin: 0 0 6px;
+  margin: 0;
   font-size: var(--text-small);
   font-weight: 900;
   letter-spacing: 0.08em;
@@ -213,20 +217,52 @@
   color: var(--hue-lip);
 }
 
-.ai-card h3 {
-  margin: 0 0 10px;
-  font-size: 34px;
+.ai-list b {
+  font-size: 38px;
   font-weight: 900;
   line-height: 1.15;
   color: var(--eel);
 }
 
-.ai-card p:last-child {
-  margin: 0;
+.ai-list span {
   font-size: var(--text-small);
   font-weight: 600;
   line-height: 1.35;
   color: var(--wolf);
+}
+
+/* The screenshot, framed like a card; each tool's shot fades in over the last. */
+.ai-shot {
+  left: 800px;
+  top: 300px;
+  width: 1000px;
+  height: 680px;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 3px solid var(--swan);
+  border-bottom-width: 7px;
+  border-radius: 28px;
+  background: var(--polar);
+}
+
+.ai-shot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+  opacity: 0;
+  transition: opacity 300ms var(--motion-ease-out);
+}
+
+.ai-shot img.is-contain {
+  object-fit: contain;
+  object-position: center;
+}
+
+.ai-shot img.is-on {
+  opacity: 1;
 }
 
 /* The pipeline rides Duo's progress bar, as Launch does, with four stops. */

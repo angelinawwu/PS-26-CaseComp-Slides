@@ -1,5 +1,5 @@
 import { Phone, type Screen } from './connect'
-import { Appear, Card, Chip, cx, Field, Glyph, Head, hue } from './primitives'
+import { Appear, Chip, cx, Field, Glyph, Head, hue } from './primitives'
 import { useSteps } from './useSteps'
 import source from '../../../public/assets/connect/source.json'
 import './product.css'
@@ -240,32 +240,66 @@ export function Native() {
 
 // ---------------------------------------------------------------- Built with AI
 
-/** Where AI did real work, across every part of the case. Each card names its discipline. */
-const AI_WORK: { area: string; title: string; body: string; glyph: GlyphName }[] = [
-  { area: 'Research', title: 'Meetings into decisions', body: 'AI notes turned our calls into a brief.', glyph: 'chat' },
-  { area: 'Engineering', title: 'An agent built the live call', body: 'Codex wrote the voice filter and matching.', glyph: 'mic' },
-  { area: 'Design', title: 'Characters on demand', body: 'Image models drew Lily and Zari.', glyph: 'mask' },
-  { area: 'Marketing', title: 'A booth before a budget', body: 'The airport booth is an AI mockup.', glyph: 'plane' },
-  { area: 'Testing', title: 'Robots test every call', body: 'Two browsers, fake mics, pitch measured.', glyph: 'shield' },
-  { area: 'Story', title: 'This deck', body: 'Claude Code built it in Duo’s style.', glyph: 'spark' },
+/**
+ * Where AI did real work, one tool per click, each with a screenshot of it in
+ * use. The list names the tool and the job; the screenshot is the proof.
+ */
+const AI_WORK: { area: string; tool: string; body: string; shot: string; alt: string; fit?: 'contain'; focus?: string }[] = [
+  {
+    area: 'Research',
+    tool: 'Granola',
+    body: 'Our Nov 19 call became the decisions: the name, 1:1 first, rooms later.',
+    shot: '/assets/ai/granola.jpg',
+    alt: 'Granola’s AI notes from the Nov 19 meeting on Duos feature design and go-to-market',
+  },
+  {
+    area: 'Design',
+    tool: 'Our own design tool',
+    body: 'We designed in code, not Figma: click any element, restyle it, and it saves.',
+    shot: '/assets/ai/design-tool.jpg',
+    alt: 'The prototype with the team’s design panel open, editing a card’s classes',
+    focus: 'right center',
+  },
+  {
+    area: 'Engineering',
+    tool: 'Cursor',
+    body: 'Its agent built the prototype with us, down to the robot call test.',
+    shot: '/assets/ai/cursor.jpg',
+    alt: 'Cursor with the prototype open on browser-check.mjs, its agent panel beside it',
+  },
+  {
+    area: 'Art',
+    tool: 'Nano Banana',
+    body: 'Generated the airport booth you just saw.',
+    shot: '/assets/growth/booth.jpg',
+    alt: 'The AI-generated Duolingo call booth in an airport',
+    fit: 'contain',
+  },
 ]
 
 export function AiTeam() {
+  const step = useSteps('ai-team', AI_WORK.length)
   return (
     <Field>
       <Head kicker="Built with AI" color="beetle" title={<>AI was our <em>fifth teammate</em></>} width={1400} />
-      <div className="ai-grid">
+      <ol className="ai-list" style={hue('beetle')}>
         {AI_WORK.map((item, i) => (
-          <Appear key={item.title} delay={60 * i}>
-            <Card className="ai-card">
-              <Glyph name={item.glyph} size={52} />
-              <p className="ai-area" style={hue('beetle')}>
-                {item.area}
-              </p>
-              <h3>{item.title}</h3>
-              <p>{item.body}</p>
-            </Card>
+          <Appear as="li" key={item.tool} on={step >= i} className={cx(step === i && 'is-current')}>
+            <p className="ai-area">{item.area}</p>
+            <b>{item.tool}</b>
+            <span>{item.body}</span>
           </Appear>
+        ))}
+      </ol>
+      <div className="ai-shot">
+        {AI_WORK.map((item, i) => (
+          <img
+            key={item.tool}
+            src={item.shot}
+            alt={item.alt}
+            className={cx(step === i && 'is-on', item.fit === 'contain' && 'is-contain')}
+            style={{ objectPosition: item.focus }}
+          />
         ))}
       </div>
     </Field>
