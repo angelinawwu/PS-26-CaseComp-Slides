@@ -1,0 +1,253 @@
+/* The story deck's features, design and AI slides (product.tsx). */
+
+/* ---------- shared: glyph lines, the demo chip, a phone on the right ---------- */
+
+.points {
+  left: 120px;
+  width: 900px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.points li {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.points b {
+  font-size: var(--text);
+  font-weight: 900;
+  color: var(--eel);
+}
+
+.in-demo {
+  left: 120px;
+  top: 900px;
+}
+
+.feature-phone {
+  left: 1320px;
+  top: 120px;
+}
+
+/* ---------- features: rooms ---------- */
+
+.rooms-front {
+  left: 1420px;
+  top: 150px;
+}
+
+.rooms-back {
+  left: 1120px;
+  top: 210px;
+  rotate: -6deg;
+}
+
+/* ---------- design: safety, built and at launch ---------- */
+
+.safe-cols {
+  left: 120px;
+  top: 400px;
+  width: 1080px;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 48px;
+}
+
+.safe-label {
+  margin: 0 0 26px;
+  font-size: var(--text-small);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hue);
+}
+
+.safe-label.is-later {
+  color: var(--hare);
+}
+
+/* In flow inside its column, not on the stage. */
+.safe-list {
+  position: relative;
+  left: 0;
+  width: auto;
+}
+
+.safe-list b {
+  font-size: var(--text-small);
+}
+
+.safe-list.is-later b {
+  color: var(--wolf);
+}
+
+/* ---------- design: the ladder ---------- */
+
+.ladder {
+  left: 200px;
+  top: 360px;
+  width: 1500px;
+  height: 600px;
+}
+
+.rung {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  width: 340px;
+}
+
+.rung-body {
+  margin: 0;
+  font-size: var(--text);
+  font-weight: 600;
+  text-align: center;
+  color: var(--wolf);
+}
+
+/* ---------- design: the call, annotated ---------- */
+
+.stakes {
+  left: 120px;
+  top: 330px;
+  width: 1000px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.stakes li {
+  display: flex;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+.stakes li > span:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 6px;
+}
+
+.stakes b {
+  font-size: 34px;
+  font-weight: 900;
+  color: var(--eel);
+}
+
+.stakes b + span {
+  font-size: var(--text);
+  font-weight: 600;
+  color: var(--wolf);
+}
+
+.stakes-phone {
+  left: 1360px;
+  top: 90px;
+}
+
+.stakes-pin {
+  position: absolute;
+  translate: -50% -50%;
+}
+
+/* A white ring lifts the pin off the screen it sits on. */
+.stakes-pin .how-n {
+  width: 56px;
+  height: 56px;
+  font-size: 26px;
+  outline: 5px solid #fff;
+}
+
+/* ---------- design: fit ---------- */
+
+.native-front {
+  left: 1420px;
+  top: 140px;
+}
+
+.native-back {
+  left: 1130px;
+  top: 220px;
+  rotate: -6deg;
+}
+
+/* ---------- built with AI ---------- */
+
+.ai-grid {
+  left: 120px;
+  right: 120px;
+  top: 320px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.ai-card {
+  height: 100%;
+  min-height: 300px;
+}
+
+.ai-card .glyph {
+  display: block;
+  margin-bottom: 18px;
+}
+
+.ai-area {
+  margin: 0 0 6px;
+  font-size: var(--text-small);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hue-lip);
+}
+
+.ai-card h3 {
+  margin: 0 0 10px;
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--eel);
+}
+
+.ai-card p:last-child {
+  margin: 0;
+  font-size: var(--text-small);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--wolf);
+}
+
+/* The pipeline rides Duo's progress bar, as Launch does, with four stops. */
+.loop {
+  left: 120px;
+  right: 120px;
+  top: 440px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.loop-source {
+  left: 120px;
+  top: 900px;
+  margin: 0;
+  font-size: var(--text-small);
+  font-weight: 700;
+  color: var(--hare);
+}
+
+.loop-source code {
+  font-family: var(--sans);
+  color: var(--wolf);
+}

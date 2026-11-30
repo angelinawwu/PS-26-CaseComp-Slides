@@ -3,13 +3,30 @@ import { useSlidePreview } from '../../deck/SlideStepsContext'
 import { cx } from './primitives'
 
 /*
- * Ansu's Duolingo Connect prototype, on the slides. `npm run connect` copies
- * the prototype into public/assets/connect/ and photographs its screens;
- * these show them.
+ * The Duos prototype, on the slides. `npm run connect` pulls its latest push
+ * and photographs its screens into public/assets/connect/; these show them.
  */
 
-/** Screens photographed by tools/connect.mjs. */
-export type Screen = 'home' | 'precall' | 'matching' | 'call' | 'guardian' | 'recap' | 'lily' | 'safety'
+/**
+ * Screens photographed by tools/connect.mjs. precall, matching, call, guardian
+ * and recap are from the earlier, simulated build (the pitch deck's How a call
+ * works); the rest are the current one.
+ */
+export type Screen =
+  | 'home'
+  | 'lily'
+  | 'safety'
+  | 'duos-lobby'
+  | 'duos-call'
+  | 'duos-recap'
+  | 'paywall'
+  | 'room-setup'
+  | 'room'
+  | 'precall'
+  | 'matching'
+  | 'call'
+  | 'guardian'
+  | 'recap'
 
 /** The photographs are 390 x 844 phones at 2x. */
 const RATIO = 1688 / 780
