@@ -354,6 +354,10 @@ export function Position() {
         Now <em>use</em> them.
       </Appear>
       <Marks items={PILLARS} on={step > 0} className="position-pillars" />
+      {/* Duolingo's own art: Duo, packed and reading the map. */}
+      <Appear on={step > 0} delay={120} className="art position-art">
+        <img src="/assets/art/duo-traveller.png" alt="" />
+      </Appear>
     </Field>
   )
 }

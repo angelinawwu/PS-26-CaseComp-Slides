@@ -151,6 +151,13 @@
 
 /* ---------- marks: big glyphs with a word or two, no cards ---------- */
 
+/* Duolingo's own illustrations: no frame, no lip, just the drawing on the field. */
+.art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .marks {
   left: 120px;
   right: 120px;
@@ -421,6 +428,12 @@
 
 .position-pillars {
   top: 600px;
+}
+
+.position-art {
+  left: 1400px;
+  top: 110px;
+  width: 420px;
 }
 
 /* ---------- growth: the airport booth ---------- */
