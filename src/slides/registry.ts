@@ -20,7 +20,7 @@ import {
   Why,
   stubs,
 } from './duo/slides'
-import { Fear, Freeze, Game, Hook, Streak, TalksBack } from './duo/story'
+import { Biblioteca, Fear, Freeze, Game, Hook, Streak, TalksBack } from './duo/story'
 import { AiLoop, AiTeam, FeatureDuos, FeatureLily, FeatureRooms, SafeByDesign, Stakes, UnderTheHood } from './duo/product'
 import { Ask, Edge, Landscape } from './duo/market'
 import { DECK_NAME, type DeckName } from '../deck/whichDeck'
@@ -79,6 +79,7 @@ const story: SlideDef[] = [
   { id: 'cover', title: 'Duolingo Duos', Component: Cover },
   { id: 'hook', title: 'Language learning sucks', serious: true, Component: Hook },
   { id: 'team', title: 'Who we are', Component: Team },
+  { id: 'biblioteca', title: '¿Dónde está la biblioteca?', Component: Biblioteca },
   { id: 'streak', title: 'A 1,000-day streak', Component: Streak },
 
   { id: 'keep', title: 'What Duolingo gets right', Component: Keep },
