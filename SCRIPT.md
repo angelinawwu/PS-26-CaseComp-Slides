@@ -126,11 +126,13 @@ Step 2: the first line steps back; "Talking *badly* to strangers is scarier."
 
 ---
 
-## Product, demo, growth · slides 11–19 *(shared with the Original deck)*
+## Product, demo, growth · slides 11–21 *(shared with the Original deck)*
 
-Solution (11), How a call works (13), Safe by design (14), Live demo (15) and Measure (18)
-are still to be scripted; the slides and the run sheet have the content. The four slides
-below came out of the Nov 19 meeting, and their lines are drafts.
+Solution (11), How a call works (13), Safe by design (14) and Live demo (15) are still to be
+scripted; the slides and the run sheet have the content. Why a real person (12) and One on one
+first (20) came out of the Nov 19 meeting. The rest of the growth unit (16–19, 21) follows the
+team's go-to-market doc (`Duolingo Product Marketing Overview.pdf`). All of these lines are
+drafts.
 
 ### 12 · Why a real person
 **On the slide:** Lily (AI), the warm-up, beside a real learner, the point. The real learner
@@ -144,33 +146,99 @@ arrives on a click.
 > A real person brings slang, humour and the culture behind them. Every call is a new voice.
 > And someone is counting on you to show up. Lily gets you talking. People get you fluent.
 
-### 16 · Duos booths at the airport
-**On the slide:** a green Duos booth ("Learn better in Duos") and four steps.
+### 16 · Who it's for
+**On the slide:** "Learners who know the words, but have never *used* them." Three pillars:
+Speak your streak, Safety first, From the app to the airport.
 
-> We launch where people need a language most: international airports. Step into a green
-> booth, design your avatar or scan in to earn XP, and pick the language you're flying to.
-> Every booth is linked, so you're matched with a traveller at another airport. With about
-> twenty booths worldwide, someone is always on. You leave with Duos on your phone.
+> So who is Duos for? Remember the 1,000-day streak and the freeze at the counter. That's our
+> first audience: Duolingo's own active learners. They have the foundation, and they've never
+> had anyone to use it with. After them come travellers, students going abroad and people
+> travelling for work.
+>
+> Everything we say to them comes back to three things. Speak your streak: take what you
+> learned and use it with real people. Safety first: verified accounts and age guardrails.
+> And from the app to the airport: practice for the trip you're actually taking.
+>
+> HelloTalk gives you strangers with no structure. Duolingo's AI chat has no human in it.
+> Duos sits in between: it's built into the routine you already have, and it matches you by
+> level and interests.
 
-### 17 · Then, wherever travellers are
-**On the slide:** campus pop-ups, airlines, travel creators, inside the app.
+**[CLICK]**
 
-> From there, we go wherever travellers are: study-abroad pop-ups on campus ("Going to Spain?
-> Going to Italy?"), a pre-flight email from airlines, travel creators filming at the booths
-> before launch, and inside the app, a nudge after a Lily chat to try a real person.
+### 17 · Duos booths at the airport
+**On the slide:** the team's booth mockup, and four steps: Scan, Choose, Call, Practice.
 
-### 19 · One on one first, then groups
+> We launch where people need a language most: international airports. Picture a green
+> Duolingo phone booth at your gate. Scan the QR code to log in, or make an account on the
+> spot. Choose the language you're flying to. Pick up the phone, and you're talking to a
+> traveller at another airport, with both of your avatars on the screen. Every booth is
+> linked, so with about twenty worldwide, someone is always on. Hang up with bonus XP and
+> Duos on your phone. Turn your layover into a conversation.
+
+**[CLICK]**
+
+### 18 · Then, wherever travellers are
+**On the slide:** inside the app, creators, airlines, campus and culture.
+
+> The booths get attention. These get reach. Inside the app, a nudge right after a lesson or a
+> Lily chat, and double XP on your first three calls. Travel and language creators test their
+> Duolingo live on a Duos call, under #SpeakYourStreak. Airlines send a pre-flight email and
+> put Duos in the in-flight entertainment. And we partner with study-abroad programs,
+> language departments, tourism boards and cultural festivals.
+
+**[CLICK]**
+
+### 19 · Launch in three phases
+**On the slide:** three phase cards, one per click. Launch week is picked out.
+
+> We roll out in three phases. First, pre-launch: "Learn better in Duos" teasers on TikTok,
+> Instagram and X, and a beta for learners on a 30-day streak or longer, who can invite
+> friends. Their feedback tunes the matching and the call quality.
+
+**[CLICK]**
+
+> Then launch week: a countdown in the app, the airport booths open with creators
+> livestreaming them, and a push that uses your own number: "You know 1,200 words. Now use
+> them."
+
+**[CLICK]**
+
+> After launch, we give people a reason to keep calling: conversation streaks on top of the
+> daily one, weekly speaking quests and friend challenges. We also add more airlines and keep
+> tuning.
+
+**[CLICK]**
+
+### 20 · One on one first, then groups
 **On the slide:** a three-stop path: Duos, Dynamic duo, Group rooms (locked).
 
-> We launch with one-on-one calls only, because a room full of strangers is a lot on day one.
-> Next, you can challenge a friend to a duo, within their age pool. Group rooms unlock after
-> five duos.
+> Those friend challenges are the next stop on the path. We launch with one-on-one calls
+> only, because a room full of strangers is a lot on day one. Next, you can challenge a friend
+> to a duo, within their age pool. Group rooms unlock after five duos.
+
+**[CLICK]**
+
+### 21 · How we'd know it works
+**On the slide:** three cards: Acquire, Activate, Retain, with targets.
+
+> And here's how we'd know it works. Do people try it? We track opt-in among daily learners in
+> launch month, the new and returning learners who come in through invites and booth scans, and
+> reach on the campaign.
+>
+> Does the first call land? A first call within seven days, a match in under thirty seconds,
+> and calls of three to five minutes that both people rate four stars or more.
+>
+> Do they come back? Three or more calls in the first month, and better 30-day retention than
+> learners who don't use Duos. And because safety comes first, fewer than one percent of calls
+> get reported or blocked.
+
+**[CLICK]**
 
 ---
 
 ## Close
 
-### 20 · The callback
+### 22 · The callback
 **On the slide:** the hook again, in its own Helvetica: "Language learning f\*cking sucks."
 Step 2: a line strikes through "f\*cking sucks.", and Duo's green answers: "talks back."
 
@@ -182,7 +250,7 @@ Step 2: a line strikes through "f\*cking sucks.", and Duo's green answers: "talk
 
 **[CLICK]**
 
-### 21 · Thank you *(shared slide, `ending`)*
+### 23 · Thank you *(shared slide, `ending`)*
 > Thank you. We'd love your questions.
 
 ---
@@ -199,8 +267,14 @@ Step 2: a line strikes through "f\*cking sucks.", and Duo's green answers: "talk
   If a teammate has a real long streak, use theirs. It lands harder.
 - **"18–24-year-olds are 31% of users"** (Ansu's framing) isn't in the deck because it has no
   source. It would fit on slide 9 once it's sourced.
-- **The airport booth** on slide 16 is drawn from deck pieces. Swap in the team's mockup when
-  it's ready.
+- **The airport booth** on slide 17 is the team's AI-generated mockup, and it shows Duolingo's
+  real logo and owl. Say it's a concept if anyone asks.
+- **"You know 1,200 words"** on slide 19 is an example. The real push would use each learner's
+  own count.
+- **The early-user badge.** The GTM doc calls it the "DuoConnect" badge, the product's old name.
+  It's left off the slides; if it comes up, call it the Duos badge.
+- **The targets on slide 21** (7 days, 30 seconds, 3–5 minutes, 4 stars, 3 calls, 1%) are the
+  team's goals, not Duolingo's data. Say so if asked.
 - **The Duolingo Café.** Hannah says Duolingo ran a real-life language café about ten years ago
   and shut it down. Find out why before the booths go on stage; a judge may know.
 - **The phone screens** still say "Duolingo Connect" (the home screen's header and the tab bar),
