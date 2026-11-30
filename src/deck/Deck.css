@@ -32,6 +32,20 @@
   height: 100%;
 }
 
+/* Slide pixels, bottom left, on the same 120px margin as every title. */
+.chapter-tag {
+  position: absolute;
+  left: 120px;
+  bottom: 52px;
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
 .slide-shell-leave {
   z-index: 0;
   pointer-events: none;

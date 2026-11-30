@@ -118,7 +118,7 @@
 /* Where a number came from: small, quiet, bottom left. */
 .source-line {
   left: 120px;
-  top: 960px;
+  top: 920px;
   margin: 0;
   font-size: var(--text-small);
   font-weight: 700;

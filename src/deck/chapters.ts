@@ -20,6 +20,17 @@ export type Unit = 'feather' | 'beetle' | 'macaw' | 'fox' | 'cardinal' | 'bee' |
 
 export type Chapter = { label: string; color: Unit; slides: { def: SlideDef; index: number }[] }
 
+/** The chapter a slide sits in, or null if none claims it. */
+export function chapterOf(id: string): { label: string; color: Unit } | null {
+  const at = slides.findIndex((slide) => slide.id === id)
+  const found = CHAPTERS.find(({ from, to }) => {
+    const start = slides.findIndex((slide) => slide.id === from)
+    const end = slides.findIndex((slide) => slide.id === to)
+    return at >= start && at <= end
+  })
+  return found ? { label: found.label, color: found.color } : null
+}
+
 /** Chapters as slices of the registry; anything unclaimed lands under "Elsewhere". */
 export function chapters(): Chapter[] {
   const claimed = new Set<number>()

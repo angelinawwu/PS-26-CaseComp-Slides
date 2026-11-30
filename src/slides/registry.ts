@@ -25,6 +25,8 @@ export type SlideDef = {
    * every slide around it does the work. Turns into one come down from above.
    */
   serious?: boolean
+  /** A story beat (or the cover): it stands alone, so it carries no chapter tag. */
+  bare?: boolean
   /** Something on the slide takes clicks anywhere, so the edges don't turn the page. (The live demo's phone sits clear of them.) */
   handsOn?: boolean
   Component: ComponentType
@@ -37,19 +39,19 @@ export type SlideDef = {
  * here and nowhere else.
  */
 export const slides: SlideDef[] = [
-  { id: 'cover', title: 'Duolingo Duos', Component: Cover },
-  { id: 'hook', title: 'Language learning sucks', serious: true, Component: Hook },
-  { id: 'biblioteca', title: '¿Dónde está la biblioteca?', Component: Biblioteca },
-  { id: 'streak', title: 'A 1,000-day streak', Component: Streak },
+  { id: 'cover', bare: true, title: 'Duolingo Duos', Component: Cover },
+  { id: 'hook', bare: true, title: 'Language learning sucks', serious: true, Component: Hook },
+  { id: 'biblioteca', bare: true, title: '¿Dónde está la biblioteca?', Component: Biblioteca },
+  { id: 'streak', bare: true, title: 'A 1,000-day streak', Component: Streak },
   { id: 'team', title: 'Who we are', Component: Team },
 
   { id: 'keep', title: 'What Duolingo gets right', Component: Keep },
-  { id: 'game', title: 'A great game, for a different skill', Component: Game },
-  { id: 'freeze', title: 'Uh…', Component: Freeze },
-  { id: 'fear', title: 'Talking to strangers is scary', Component: Fear },
-  { id: 'problem', title: 'The problem', serious: true, Component: Problem },
+  { id: 'game', bare: true, title: 'A great game, for a different skill', Component: Game },
+  { id: 'freeze', bare: true, title: 'Uh…', Component: Freeze },
+  { id: 'fear', bare: true, title: 'Talking to strangers is scary', Component: Fear },
+  { id: 'problem', bare: true, title: 'The problem', serious: true, Component: Problem },
 
-  { id: 'enter', title: 'Enter: Duolingo Duos', Component: Enter },
+  { id: 'enter', bare: true, title: 'Enter: Duolingo Duos', Component: Enter },
   { id: 'solution', title: 'Talk with Lily or a real learner', Component: Solution },
   { id: 'why', title: 'Why a real person', Component: Why },
   { id: 'landscape', title: 'Everyone else is missing a piece', Component: Landscape },
@@ -75,8 +77,8 @@ export const slides: SlideDef[] = [
   { id: 'ai-loop', title: 'This deck updates itself', Component: AiLoop },
 
   { id: 'ask', title: 'A six-week beta', Component: Ask },
-  { id: 'talks-back', title: 'Language learning talks back', Component: TalksBack },
-  { id: 'ending', title: 'Thank you', Component: Ending },
+  { id: 'talks-back', bare: true, title: 'Language learning talks back', Component: TalksBack },
+  { id: 'ending', bare: true, title: 'Thank you', Component: Ending },
 ]
 
 /** The slide after `id` in deck order, or null at the end. */
