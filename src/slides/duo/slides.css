@@ -70,7 +70,7 @@
 /* Each of us as a Duos avatar, on a tile whose lip is our colour. */
 .team-avatar {
   display: block;
-  width: 240px;
+  width: 280px;
   height: 274px;
   margin-bottom: 28px;
   overflow: hidden;
