@@ -24,6 +24,12 @@ not a deck about them.
   Duolingo gives us brand assets. Lily and the learner avatars are Ansu's drawings from the
   Duolingo Duos prototype (`avatars.tsx`), so the slides and the demo show the same people.
   Characters speak in `<Bubble>`s, as they do in lessons.
+- **Duolingo's own illustrations** (`public/assets/art/`): a few real scenes, cropped to the
+  drawing on a transparent field. Use them bare, with no card, border or lip, at most one per
+  slide, in an empty corner, arriving with the line they illustrate. A drawing that is cut off
+  at the bottom sits on the slide's bottom edge. They're the one exception to one unit colour
+  per slide. So far: Duo the traveller (Who it's for), a Lunar New Year family (Why a real
+  person), a climber at the top (the ladder).
 - **The product:** always show it as the real prototype in its phone, either a photographed
   `<Phone>` or the live `<LiveConnect>`, never a redrawn mock. To point at part of a screen
   (the design slides), drop a numbered unit-colour pin on the phone, ringed in white, rather
