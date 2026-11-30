@@ -535,7 +535,7 @@ export function Ending() {
       </Appear>
       <Head title="Thank you!" y={720} x={0} width={1920} size="large">
         {/* The talk hands over to the live demo. */}
-        <p>Now see our live demo&excl;</p>
+        <p>Now see our live demo!</p>
       </Head>
     </Field>
   )
