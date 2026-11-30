@@ -3,6 +3,9 @@ import { useSlideNav } from '../../deck/SlideNavContext'
 import { useRegisterSlideSteps, useSlidePreview } from '../../deck/SlideStepsContext'
 import { nextOf } from '../registry'
 
+/** `?final` in the address opens every slide finished (handy for stills and printing). */
+export const FINAL = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('final')
+
 /**
  * Arrow-key steps inside one slide (the clicks in the talk that stay on the
  * same slide): right reveals the next step, left takes it back, and past either
@@ -17,10 +20,8 @@ export function useSteps(self: string, count: number) {
   const { id, fromId } = useSlideNav()
   const preview = useSlidePreview()
   const nextId = nextOf(self)
-  // `?final` in the address opens every stepped slide finished (handy for stills and printing).
-  const final = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('final')
   const [step, setStep] = useState(() =>
-    preview || final || (nextId !== null && (fromId === nextId || id === nextId)) ? last : 0,
+    preview || FINAL || (nextId !== null && (fromId === nextId || id === nextId)) ? last : 0,
   )
 
   const steps = useMemo(

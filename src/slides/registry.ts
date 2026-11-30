@@ -1,18 +1,27 @@
 import type { ComponentType } from 'react'
 import {
   Agenda,
+  Channels,
+  Booths,
   Cover,
   Demo,
   Ending,
   Heard,
   How,
   Keep,
+  Launch,
+  Measure,
+  Next,
+  Position,
   Problem,
   Safety,
   Solution,
   Team,
+  Why,
   stubs,
 } from './duo/slides'
+import { Biblioteca, Fear, Freeze, Game, Hook, Streak, TalksBack } from './duo/story'
+import { DECK_NAME, type DeckName } from '../deck/whichDeck'
 
 export type SlideDef = {
   id: string
@@ -32,8 +41,8 @@ export type SlideDef = {
  * Deck order. A stepped slide counts as one entry. Chapters (deck/chapters.ts)
  * are slices of this list, so a new slide goes in here and nowhere else.
  */
-export const slides: SlideDef[] = [
-  { id: 'cover', title: 'Duolingo Connect', Component: Cover },
+const pitch: SlideDef[] = [
+  { id: 'cover', title: 'Duolingo Duos', Component: Cover },
   { id: 'team', title: 'Who we are', Component: Team },
   { id: 'agenda', title: 'Today’s lesson', Component: Agenda },
 
@@ -43,16 +52,62 @@ export const slides: SlideDef[] = [
   { id: 'problem', title: 'The problem', serious: true, Component: Problem },
 
   { id: 'solution', title: 'Talk with Lily or a real learner', Component: Solution },
+  { id: 'why', title: 'Why a real person', Component: Why },
   { id: 'how', title: 'How a call works', Component: How },
   { id: 'safety', title: 'Safe by design', Component: Safety },
 
   { id: 'demo', title: 'Live demo', Component: Demo },
 
-  { id: 'growth', title: 'Getting it in front of learners', Component: stubs.Growth },
-  { id: 'measure', title: 'How we’d know it works', Component: stubs.Measure },
+  { id: 'position', title: 'Who it’s for', Component: Position },
+  { id: 'growth', title: 'Duos booths at the airport', Component: Booths },
+  { id: 'channels', title: 'Then, wherever travellers are', Component: Channels },
+  { id: 'launch', title: 'Launch in three phases', Component: Launch },
+  { id: 'measure', title: 'How we’d know it works', Component: Measure },
+  { id: 'next', title: 'One on one first, then groups', Component: Next },
 
   { id: 'ending', title: 'Thank you', Component: Ending },
 ]
+
+/**
+ * The story cut (SCRIPT.md): opens on the hook, earns the problem statement,
+ * and closes on a callback to the first line. Slides it shares with the pitch
+ * keep their ids, so they keep their notes too.
+ */
+const story: SlideDef[] = [
+  { id: 'cover', title: 'Duolingo Duos', Component: Cover },
+  { id: 'hook', title: 'Language learning sucks', serious: true, Component: Hook },
+  { id: 'team', title: 'Who we are', Component: Team },
+  { id: 'biblioteca', title: '¿Dónde está la biblioteca?', Component: Biblioteca },
+  { id: 'streak', title: 'A 1,000-day streak', Component: Streak },
+
+  { id: 'keep', title: 'What Duolingo gets right', Component: Keep },
+  { id: 'game', title: 'A great game, for a different skill', Component: Game },
+  { id: 'freeze', title: 'Uh…', Component: Freeze },
+  { id: 'fear', title: 'Talking to strangers is scary', Component: Fear },
+  { id: 'problem', title: 'The problem', serious: true, Component: Problem },
+
+  { id: 'solution', title: 'Talk with Lily or a real learner', Component: Solution },
+  { id: 'why', title: 'Why a real person', Component: Why },
+  { id: 'how', title: 'How a call works', Component: How },
+  { id: 'safety', title: 'Safe by design', Component: Safety },
+
+  { id: 'demo', title: 'Live demo', Component: Demo },
+
+  { id: 'position', title: 'Who it’s for', Component: Position },
+  { id: 'growth', title: 'Duos booths at the airport', Component: Booths },
+  { id: 'channels', title: 'Then, wherever travellers are', Component: Channels },
+  { id: 'launch', title: 'Launch in three phases', Component: Launch },
+  { id: 'measure', title: 'How we’d know it works', Component: Measure },
+  { id: 'next', title: 'One on one first, then groups', Component: Next },
+
+  { id: 'talks-back', title: 'Language learning talks back', Component: TalksBack },
+  { id: 'ending', title: 'Thank you', Component: Ending },
+]
+
+export const decks: Record<DeckName, SlideDef[]> = { pitch, story }
+
+/** The running order on stage (deck/whichDeck.ts). */
+export const slides: SlideDef[] = decks[DECK_NAME]
 
 /** The slide after `id` in deck order, or null at the end. */
 export function nextOf(id: string): string | null {

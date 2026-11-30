@@ -1,0 +1,343 @@
+/* The story cut's slides (story.tsx). Shared pieces live in duo.css. */
+
+/*
+ * Statement slides: one sentence at 120px, left on the title's margin, no
+ * kicker. Between the title (76) and the cover (148), so it reads as the
+ * point of the slide, not its label.
+ */
+.say .t-title,
+.hook .t-title {
+  font-size: 120px;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  text-wrap: nowrap;
+}
+
+/* A second statement under the first, arriving on the click. */
+.say-line {
+  left: 120px;
+  margin: 0;
+  font-size: 120px;
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: var(--eel);
+  white-space: nowrap;
+}
+
+.say-line em {
+  font-style: normal;
+  color: var(--hue);
+}
+
+/* ---------- hook (serious) ---------- */
+
+.field.is-serious.hook .t-title {
+  font-size: 140px;
+  font-weight: 300;
+}
+
+/* A character on a tile with a lip, as on the cover. */
+.story-tile {
+  overflow: hidden;
+  border-radius: 32px;
+  box-shadow: 0 8px 0 var(--tile-lip);
+}
+
+.story-tile .avatar-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- biblioteca ---------- */
+
+.bib-you {
+  --tile-lip: #ead46c;
+  left: 120px;
+  top: 250px;
+  width: 280px;
+  height: 314px;
+  rotate: -4deg;
+}
+
+.bib-bubble {
+  left: 470px;
+  top: 330px;
+  padding: 34px 48px 40px;
+  font-size: 76px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+/* A bubble this big needs a tail to match. */
+.bib-bubble::after {
+  width: 40px;
+  height: 40px;
+  left: -24px;
+}
+
+.bib-years {
+  left: 470px;
+  top: 680px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.bib-years .lesson-node {
+  width: 120px;
+  height: 120px;
+  box-shadow: 0 10px 0 var(--hue-lip);
+}
+
+.bib-caption {
+  margin: 0 0 0 24px;
+  font-size: 52px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--eel);
+}
+
+/* ---------- streak ---------- */
+
+/* The glyph's flame starts 10/48 into its box: pull it back so its edge sits on the 120 margin. */
+.streak-flame {
+  left: 58px;
+  top: 150px;
+}
+
+/* Duo's streak screen: the number big and orange, the label under it. */
+.streak-count {
+  left: 470px;
+  top: 200px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-size: 52px;
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--fox);
+}
+
+.streak-count span {
+  font-size: 148px;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.streak-but {
+  left: 120px;
+  top: 660px;
+  margin: 0;
+  font-size: 120px;
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: var(--eel);
+  white-space: nowrap;
+}
+
+/* ---------- game: the word bank ---------- */
+
+.tiles {
+  left: 120px;
+  top: 430px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  gap: 22px;
+}
+
+/* A Duo word tile: white, a Swan border, a Swan lip. */
+.tiles li {
+  padding: 18px 34px 22px;
+  border: 3px solid var(--swan);
+  border-bottom-width: 8px;
+  border-radius: 22px;
+  background: var(--snow);
+  font-size: 52px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--eel);
+  transition: color 300ms ease;
+}
+
+/* Once the point is made, the tiles step back so the line can speak. */
+.tiles.is-spent li {
+  color: var(--hare);
+}
+
+.game .say-line {
+  top: 700px;
+}
+
+/* ---------- freeze ---------- */
+
+.freeze-them {
+  --tile-lip: #b2ea86;
+  left: 1560px;
+  top: 110px;
+  width: 240px;
+  height: 270px;
+  rotate: 4deg;
+}
+
+.freeze-ask {
+  right: 430px;
+  top: 190px;
+  transform-origin: right center;
+}
+
+.freeze-ask .bubble {
+  font-size: 52px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.freeze-uh {
+  left: 104px;
+  top: 520px;
+  margin: 0;
+  font-size: 400px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--eel);
+}
+
+.freeze-uh span {
+  display: inline-block;
+  opacity: 0;
+}
+
+/* After the question has popped: the word, then each dot on its own beat. */
+.freeze-word {
+  translate: 0 12px;
+  transition:
+    opacity 320ms var(--motion-ease-out),
+    translate 320ms var(--motion-ease-out);
+}
+
+.freeze-dot {
+  transition: opacity 90ms ease-out;
+}
+
+.freeze.is-on .freeze-uh span {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.freeze.is-on .freeze-word {
+  transition-delay: 650ms;
+}
+
+.freeze.is-on .freeze-dot:nth-child(2) {
+  transition-delay: 1150ms;
+}
+
+.freeze.is-on .freeze-dot:nth-child(3) {
+  transition-delay: 1650ms;
+}
+
+.freeze.is-on .freeze-dot:nth-child(4) {
+  transition-delay: 2400ms;
+}
+
+/* Stills (`?final`): the scene as it ends, with nothing left to play. */
+.freeze.is-final .freeze-uh span {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .freeze-word {
+    translate: 0 0;
+  }
+}
+
+/* ---------- fear ---------- */
+
+.fear-first {
+  top: 190px;
+  transition: color 300ms ease;
+}
+
+.fear-first.is-past {
+  color: var(--hare);
+}
+
+.fear-second {
+  top: 560px;
+}
+
+/* ---------- talks back ---------- */
+
+/* The hook, quoted in its own type: the one place plain Helvetica sits on a Duo slide. */
+.talk-quote {
+  left: 120px;
+  top: 310px;
+  margin: 0;
+  font-family: var(--plain);
+  font-size: 140px;
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: #111;
+  white-space: nowrap;
+}
+
+.talk-quote b {
+  font-weight: 500;
+}
+
+.talk-struck {
+  position: relative;
+  display: inline-block;
+  transition: color 300ms ease;
+}
+
+/* The strike draws left to right, through the middle of the x-height. */
+.talk-struck::after {
+  content: "";
+  position: absolute;
+  left: -10px;
+  right: -10px;
+  top: 52%;
+  height: 14px;
+  border-radius: 7px;
+  background: var(--eel);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 240ms var(--motion-ease-out);
+}
+
+.talk-struck.is-struck {
+  color: var(--hare);
+  /* Greys on the strike's own curve, so the words fade as the line crosses them. */
+  transition: color 480ms var(--motion-ease-in-out);
+}
+
+.talk-struck.is-struck::after {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 480ms var(--motion-ease-in-out);
+}
+
+.talk-back {
+  top: 620px;
+  font-size: 140px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .talk-struck::after {
+    clip-path: inset(0 0 0 0);
+    opacity: 0;
+    transition: opacity 200ms ease;
+  }
+
+  .talk-struck.is-struck::after {
+    opacity: 1;
+    transition: opacity 200ms ease;
+  }
+}

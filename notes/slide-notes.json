@@ -1,4 +1,166 @@
 {
   "version": 1,
-  "slides": {}
+  "slides": {
+    "hook": {
+      "narrator": "Angelina",
+      "time": "0:10",
+      "footage": [],
+      "prototype": [],
+      "notes": "Hard cut from the cover. Let it sit; don't read it out. \"Sorry. But everyone in this room has felt it.\""
+    },
+    "biblioteca": {
+      "narrator": "Angelina",
+      "time": "0:10",
+      "footage": [],
+      "prototype": [],
+      "notes": "\"Raise your hand if you took a language in school.\" Click: the four years. \"We can find the library. We just can't talk to anyone once we're there.\""
+    },
+    "streak": {
+      "narrator": "Angelina",
+      "time": "0:15",
+      "footage": [],
+      "prototype": [],
+      "notes": "\"Some of us kept a streak going for years.\" Click: \"Put us in a café in Madrid and we freeze at the counter.\""
+    },
+    "game": {
+      "narrator": "Annabella",
+      "time": "0:10",
+      "footage": [],
+      "prototype": [],
+      "notes": "\"Tapping word tiles, matching pairs, keeping the streak alive.\" Click: \"It trains you to recognize a language, not to speak it.\""
+    },
+    "freeze": {
+      "narrator": "Elisa",
+      "time": "0:10",
+      "footage": [],
+      "prototype": [],
+      "notes": "Plays by itself (~2.5s): wait for the last dot. \"The one moment Duolingo never lets you practice.\" The answer is \"Me pones un café, porfa\": the slang Duos teaches."
+    },
+    "fear": {
+      "narrator": "Elisa",
+      "time": "0:15",
+      "footage": [],
+      "prototype": [],
+      "notes": "\"Apps like HelloTalk exist, but you sound like a five-year-old.\" Click: \"And it can be unsafe.\" (Verify the kids'-accounts claim.)"
+    },
+    "talks-back": {
+      "narrator": "Angelina",
+      "time": "0:10",
+      "footage": [],
+      "prototype": [],
+      "notes": "\"We started by saying language learning sucks.\" Click: \"It doesn't have to. With Duos, language learning finally talks back.\""
+    },
+    "cover": {
+      "narrator": "Angelina",
+      "time": "",
+      "footage": [],
+      "prototype": [],
+      "notes": ""
+    },
+    "team": {
+      "narrator": "Everyone",
+      "time": "",
+      "footage": [],
+      "prototype": [],
+      "notes": ""
+    },
+    "keep": {
+      "narrator": "Annabella",
+      "time": "",
+      "footage": [],
+      "prototype": [],
+      "notes": ""
+    },
+    "problem": {
+      "narrator": "Elisa",
+      "time": "",
+      "footage": [],
+      "prototype": [],
+      "notes": ""
+    },
+    "solution": {
+      "narrator": "Ansu",
+      "time": "",
+      "footage": [],
+      "prototype": [],
+      "notes": ""
+    },
+    "why": {
+      "narrator": "Ansu",
+      "time": "",
+      "footage": [],
+      "prototype": [],
+      "notes": ""
+    },
+    "how": {
+      "narrator": "Angelina",
+      "time": "",
+      "footage": [],
+      "prototype": [],
+      "notes": ""
+    },
+    "safety": {
+      "narrator": "Angelina",
+      "time": "",
+      "footage": [],
+      "prototype": [],
+      "notes": ""
+    },
+    "demo": {
+      "narrator": "Ansu",
+      "time": "",
+      "footage": [],
+      "prototype": [],
+      "notes": ""
+    },
+    "position": {
+      "narrator": "Annabella",
+      "time": "",
+      "footage": [],
+      "prototype": [],
+      "notes": ""
+    },
+    "growth": {
+      "narrator": "Annabella",
+      "time": "",
+      "footage": [],
+      "prototype": [],
+      "notes": ""
+    },
+    "channels": {
+      "narrator": "Annabella",
+      "time": "",
+      "footage": [],
+      "prototype": [],
+      "notes": ""
+    },
+    "launch": {
+      "narrator": "Annabella",
+      "time": "",
+      "footage": [],
+      "prototype": [],
+      "notes": ""
+    },
+    "measure": {
+      "narrator": "Annabella",
+      "time": "",
+      "footage": [],
+      "prototype": [],
+      "notes": ""
+    },
+    "next": {
+      "narrator": "Elisa",
+      "time": "",
+      "footage": [],
+      "prototype": [],
+      "notes": ""
+    },
+    "ending": {
+      "narrator": "Angelina",
+      "time": "",
+      "footage": [],
+      "prototype": [],
+      "notes": ""
+    }
+  }
 }

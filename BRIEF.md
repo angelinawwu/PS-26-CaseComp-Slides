@@ -11,12 +11,12 @@ This is the team's research, gathered in one place so the slides can follow it.
 The slide version (the "problem" slide) is: *Real speaking skill — natural conversation, slang,
 confidence — is hard to build without losing what makes Duolingo fun.*
 
-## Solution: Duolingo Connect (Ansu's MVP)
+## Solution: Duolingo Duos (Ansu's MVP, first built as "Duolingo Connect")
 
 *Real speaking practice, without the fear of talking to strangers.* The MVP is
 `Duolingo-PS-2026-CaseComp/Ansu's MVP`, which runs live in the deck.
 
-- **Tap Connect** and pick **Lily (AI)**, who is always available and offers low-pressure practice
+- **Open Duos** and pick **Lily (AI)**, who is always available and offers low-pressure practice
   with real slang at natural speed. Or pick **a real learner**, matched with a learner or native
   speaker.
 - **Your avatar speaks for you.** Your face is hidden by default.
@@ -74,6 +74,58 @@ works on a real call.
 - (Uno)lingo: uses the elimination of branches as an example of prioritizing the game over
   learning.
 
-## Growth ideas
+## Go-to-market (the team's GTM doc)
 
-- A popup.
+From `Duolingo Product Marketing Overview.pdf`. The growth unit (slides 16–21 in the story deck)
+follows it.
+
+- **Audience:** active Duolingo learners with a foundation and no speaking practice first;
+  then international travellers, work trips and students preparing to study abroad.
+- **Pain points:** knowing words on screen but not in real time, speaking anxiety, and streaks
+  that feel like chores.
+- **Pillars:** Speak your streak; Safety first (vetted accounts, age guardrails); From the app to
+  the airport. Against HelloTalk (no structure) and Duolingo's AI chat (no human nuance), Duos
+  fits into the daily routine and matches by level and interests.
+- **Channels:** airport booths (the team's mockup is `public/assets/growth/booth.jpg`); in-app
+  nudges after a lesson or AI chat, early-user badges and double XP on the first three calls;
+  creator challenges and #SpeakYourStreak UGC; airlines, study-abroad programs, universities,
+  tourism boards and cultural festivals.
+- **Launch:** pre-launch teasers and a 30+ day-streak beta with friend invites; launch week
+  with an in-app countdown, booths livestreamed by creators and a "you know X words" push;
+  after launch, conversation streaks, weekly quests, friend challenges and more airlines.
+- **KPIs:** opt-in, invites and reach; first call within 7 days, match under 30 s, 3–5 minute
+  calls rated 4+ by both; 3+ calls in 30 days, a 30-day retention lift, and under 1% of
+  sessions reported or blocked.
+
+## Decisions from the Nov 19 meeting
+
+From the team's [Granola notes](https://notes.granola.ai/d/0dff7451-ef54-4af1-a285-2fadac90deaf).
+
+- **Name:** Duolingo Duos. Slogan candidates: "Learn better in Duos", "Speak your streak", and
+  "You learned the words, now use them".
+- **Scope:** one-on-one calls only. Group rooms are intimidating at first, so they're a next
+  step, unlocked after 5 one-on-one chats. A "dynamic duo" mode could let you challenge a friend
+  to a conversation. Age limits must stay clear and enforced there too.
+- **Value proposition:** personal growth, practice, and human-to-human connection, with safety
+  as the number-one priority. Show we know the risks and how each one is mitigated.
+- **Why a real person beats AI** (a question the judges raised): slang, humour and the culture
+  behind a language; different people with different speech habits; social accountability; AI
+  is too agreeable to challenge you.
+- **Launch (go-to-market):** green Duos call booths in international airports, with the owl on
+  top. The screen runs the Duos call UI. Without an account, you design a character; with one,
+  you scan a QR code and earn XP. The booths connect to each other online (about 20
+  worldwide), so there's no empty-booth problem. You pick the country or language you're
+  practising, and the booth ends by pointing you to the app. Inspiration: the city-to-city
+  "portal" installations.
+- **Secondary channels:** study-abroad pop-ups on campuses, zoned by destination (Shreya's
+  idea); cultural clubs and language-exchange nights; airline pre-flight emails; travel
+  influencers; and micro-influencer TikToks at the booths before launch. The audience is
+  travellers in general (families, business travellers, younger learners), not just college
+  students.
+
+**Still open (team to-dos from the meeting):**
+
+- A few research slides on the team's process. The judges' Google Form questions show what
+  they're looking for.
+- Why Duolingo shut down its real-life café (Hannah flagged it, about ten years ago).
+- The app working in a phone format on two devices, tested before the live demo.
