@@ -283,6 +283,14 @@
   color: var(--wolf);
 }
 
+/* ---------- enter ---------- */
+
+.enter-art {
+  left: 960px;
+  top: 220px;
+  width: 880px;
+}
+
 /* ---------- talks back ---------- */
 
 /* The hook, quoted in its own type: the one place plain Helvetica sits on a Duo slide. */
