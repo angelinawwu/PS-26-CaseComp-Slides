@@ -29,6 +29,8 @@ not a deck about them.
 - **The product:** always show it as the real prototype in its phone, either a photographed
   `<Phone>` or the live `<LiveConnect>`, never a redrawn mock. The phone is the one thing on a slide
   that gets a soft drop shadow, because it's an object in the room and not a piece of the page.
+  The one photo in the deck is the team's booth mockup on the growth slide, framed like a card
+  (Swan border on its lip), with no shadow.
 - **Statement slides** (the story deck): one sentence at 120px, weight 900, left on the 120px
   margin, with no kicker. A second sentence can arrive on a click; the first then steps back to
   Hare, so there is only ever one thing to read. The only sizes past that are the cover's 148 (also
