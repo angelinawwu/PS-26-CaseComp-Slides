@@ -1,5 +1,5 @@
 import { PeerAvatar } from './avatars'
-import { Appear, Bubble, cx, Field, Glyph, Head, hue } from './primitives'
+import { Appear, Bubble, cx, Field, Glyph, Head, hue, Owl } from './primitives'
 import { FINAL, useShown, useSteps } from './useSteps'
 import './story.css'
 
@@ -155,6 +155,33 @@ export function Fear() {
       <Appear on={step > 0} delay={500} as="p" className="fear-source">
         About 1 in 3 language learners has real language anxiety. (Horwitz, 2001)
       </Appear>
+    </Field>
+  )
+}
+
+// ---------------------------------------------------------------- Solution
+
+/** The answer to the problem statement, named before it's explained. The colour comes back with the owl. */
+export function Enter() {
+  return (
+    <Field className="enter">
+      <Head
+        kicker="Enter"
+        color="macaw"
+        y={300}
+        width={1000}
+        size="large"
+        title={
+          <>
+            Duolingo
+            <br />
+            <em>Duos</em>
+          </>
+        }
+      >
+        <p>Practice the scary part, without the scary part.</p>
+      </Head>
+      <Owl className="enter-owl" size={560} look="left" />
     </Field>
   )
 }
