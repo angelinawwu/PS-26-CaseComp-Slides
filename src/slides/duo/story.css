@@ -41,7 +41,7 @@
 .story-tile {
   overflow: hidden;
   border-radius: 32px;
-  box-shadow: 0 8px 0 rgb(0 0 0 / 0.12);
+  box-shadow: 0 8px 0 var(--tile-lip);
 }
 
 .story-tile .avatar-art {
@@ -53,6 +53,7 @@
 /* ---------- biblioteca ---------- */
 
 .bib-you {
+  --tile-lip: #ead46c;
   left: 120px;
   top: 250px;
   width: 280px;
@@ -177,6 +178,7 @@
 /* ---------- freeze ---------- */
 
 .freeze-them {
+  --tile-lip: #b2ea86;
   left: 1560px;
   top: 110px;
   width: 240px;

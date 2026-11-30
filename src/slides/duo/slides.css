@@ -17,13 +17,13 @@
   top: 150px;
 }
 
-/* Who you could be talking to, as Duos draws them: Lily and a real learner, on tiles with a lip. */
+/* Who you could be talking to, as Duos draws them: Lily and a real learner, each on a lip a shade darker than their backdrop. */
 .cover-tile {
   width: 250px;
   height: 280px;
   overflow: hidden;
   border-radius: 32px;
-  box-shadow: 0 8px 0 rgb(0 0 0 / 0.12);
+  box-shadow: 0 8px 0 var(--tile-lip);
 }
 
 .cover-tile .avatar-art {
@@ -33,12 +33,14 @@
 }
 
 .cover-lily {
+  --tile-lip: #c9b8f5;
   left: 1590px;
   top: 740px;
   rotate: -6deg;
 }
 
 .cover-peer {
+  --tile-lip: #ead46c;
   left: 960px;
   top: 760px;
   rotate: 6deg;
