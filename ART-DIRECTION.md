@@ -20,11 +20,8 @@ not a deck about them.
   below, and never get an outline. Avatar tiles sit on a darker shade of their own backdrop, not
   on grey.
 - **Characters:** the owl (`<Owl>`) is our own drawing in Duo's colours. Swap in the real mascot if
-  Duolingo gives us brand assets. Lily, the learners and the team (`avatars.tsx`) began as Ansu's
-  drawings from the Duolingo Duos prototype and are redrawn in Duolingo's avatar build: one head,
-  big near-touching eyes, a nose tucked behind them, framed tight to hair and shoulders. Everyone
-  comes from the same kit in the same layer order, so shapes only overlap where one is meant to
-  sit on another. They no longer match the prototype line for line.
+  Duolingo gives us brand assets. Lily and the learner avatars are Ansu's drawings from the
+  Duolingo Duos prototype (`avatars.tsx`), so the slides and the demo show the same people.
   Characters speak in `<Bubble>`s, as they do in lessons.
 - **The product:** always show it as the real prototype in its phone, either a photographed
   `<Phone>` or the live `<LiveConnect>`, never a redrawn mock. The phone is the one thing on a slide
