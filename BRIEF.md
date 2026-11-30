@@ -99,9 +99,27 @@ works on a real call.
 - (Uno)lingo: uses the elimination of branches as an example of prioritizing the game over
   learning.
 
+## Evidence on the slides
+
+Sources for the numbers and claims the story deck now makes:
+
+- **64.9M daily active users, 13.1M paid subscribers** (Edge slide): Duolingo's Q3 2026
+  shareholder letter, Nov 3, 2026 ([SEC filing](https://www.sec.gov/Archives/edgar/data/0001562088/000162828026069474/q3fy26duolingo9-30x26share.htm)).
+- **Video Call with Lily** (Landscape, Lily, Edge, Ask): Duolingo's AI speaking feature in Max,
+  on iOS and Android ([Duolingo blog](https://blog.duolingo.com/video-call)). Duos' Lily call
+  is scripted in the prototype and would run on it at launch.
+- **About 1 in 3 learners has foreign language anxiety** (Fear slide): Horwitz, E. K. (2001),
+  "Language anxiety and achievement," *Annual Review of Applied Linguistics* 21. It's about
+  language anxiety in general, not speaking alone.
+- **The prototype's architecture** (Under the hood): `public/app.js` (AudioWorklet filter,
+  WebRTC), `public/voice.js` (the pitch shift), `server.js` (matching, STUN/TURN, passcode),
+  `verification/RESULTS.md` (19 automated checks).
+- **AI tools** (AI slide): Elisa's branches are `codex/*`; Ansu's MVP commit carries a Claude
+  Code session; the design tool and the design-check restyle are Claude Code commits.
+
 ## Go-to-market (the team's GTM doc)
 
-From `Duolingo Product Marketing Overview.pdf`. The growth unit (slides 16–21 in the story deck)
+From `Duolingo Product Marketing Overview.pdf`. The growth unit (slides 18–20 in the story deck)
 follows it.
 
 - **Audience:** active Duolingo learners with a foundation and no speaking practice first;
