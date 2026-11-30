@@ -48,7 +48,7 @@ export function Cover() {
       </Appear>
       {/* Who you could be talking to: Lily (AI) and a real learner, as Duos draws them. */}
       <div className="cover-tile cover-lily">
-        <LilyAvatar isCardIcon />
+        <LilyAvatar />
       </div>
       <div className="cover-tile cover-peer">
         <PeerAvatar preset={0} />
@@ -253,7 +253,7 @@ export function Why() {
           <Appear key={side.who} on={step >= i}>
             <Card color={side.color} className="versus-card">
               <div className="versus-who">
-                <span className="versus-avatar">{i === 0 ? <LilyAvatar isCardIcon /> : <PeerAvatar preset={1} />}</span>
+                <span className="versus-avatar">{i === 0 ? <LilyAvatar /> : <PeerAvatar preset={1} />}</span>
                 <span>
                   <h3>{side.who}</h3>
                   <Chip color="macaw" outline={!side.color}>
