@@ -15,10 +15,10 @@ import './slides.css'
 
 /** Edit to the real team. Colours run in Duo's order, one per person. */
 const TEAM: { name: string; role: string; color: Hue; avatar: TeamMember }[] = [
-  { name: 'Angelina', role: 'Role', color: 'feather', avatar: 'angelina' },
-  { name: 'Annabella', role: 'Role', color: 'macaw', avatar: 'annabella' },
-  { name: 'Elisa', role: 'Role', color: 'fox', avatar: 'elisa' },
-  { name: 'Ansu', role: 'Role', color: 'beetle', avatar: 'ansu' },
+  { name: 'Angelina', role: 'Product design', color: 'feather', avatar: 'angelina' },
+  { name: 'Annabella', role: 'Product growth', color: 'macaw', avatar: 'annabella' },
+  { name: 'Elisa', role: 'Product management', color: 'fox', avatar: 'elisa' },
+  { name: 'Ansu', role: 'Product management', color: 'beetle', avatar: 'ansu' },
 ]
 
 export function Cover() {
