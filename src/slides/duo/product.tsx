@@ -184,15 +184,15 @@ export function Ladder() {
 }
 
 /**
- * The live call, annotated: four choices that each take some of the fear out.
- * Each click adds a choice and drops its number on the screen it shapes.
- * Marker positions are fractions of the photographed phone.
+ * The live call, annotated: each fear a learner told us about, and the choice
+ * that answers it. Each click adds one and drops its number on the screen it
+ * shapes. Marker positions are fractions of the photographed phone.
  */
 const STAKES: { title: string; body: string; x: number; y: number }[] = [
-  { title: 'A character, not a camera', body: 'Mistakes feel like Lily’s, not yours.', x: 0.5, y: 0.25 },
-  { title: 'Half the plan each', body: 'Private roles give you a reason to talk.', x: 0.01, y: 0.45 },
-  { title: 'Help only you can see', body: 'Asking for a phrase never shows.', x: 0.01, y: 0.61 },
-  { title: 'Three minutes, then done', body: 'Short enough to say yes to.', x: 0.99, y: 0.1 },
+  { title: 'A character, not a camera', body: '“They’ll see me.”', x: 0.5, y: 0.3 },
+  { title: 'Half the plan each', body: '“I won’t know what to say.”', x: 0.01, y: 0.55 },
+  { title: 'Help only you can see', body: '“I’ll sound stupid.”', x: 0.01, y: 0.7 },
+  { title: 'Three minutes, then done', body: '“I don’t have time.”', x: 0.99, y: 0.18 },
 ]
 
 export function Stakes() {
@@ -200,8 +200,8 @@ export function Stakes() {
   const width = 400
   return (
     <Field>
-      <Head kicker="Design · The call" color="humpback" title={<>Built to lower the <em>stakes</em></>} width={1000} />
-      <ol className="stakes" style={hue('humpback')}>
+      <Head kicker="Product · The call" color="cardinal" title={<>Every fear, <em>designed out</em></>} width={1000} />
+      <ol className="stakes" style={hue('cardinal')}>
         {STAKES.map((item, i) => (
           <Appear as="li" key={item.title} on={step >= i}>
             <span className="how-n">{i + 1}</span>
@@ -212,7 +212,7 @@ export function Stakes() {
           </Appear>
         ))}
       </ol>
-      <div className="stakes-phone" style={{ width, ...hue('humpback') }}>
+      <div className="stakes-phone" style={{ width, ...hue('cardinal') }}>
         <Phone screen="duos-call" width={width} />
         {STAKES.map((item, i) => (
           <Appear key={item.title} on={step >= i} draw className="stakes-pin" style={{ left: `${item.x * 100}%`, top: `${item.y * 100}%` }}>
