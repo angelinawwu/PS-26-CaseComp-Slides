@@ -294,3 +294,98 @@
   font-family: var(--sans);
   color: var(--wolf);
 }
+
+/* ---------- built with AI: under the hood ---------- */
+
+/* Two phones joined by the wire on top; the server and the watchdog under it. */
+.hood {
+  left: 120px;
+  right: 120px;
+  top: 360px;
+  height: 640px;
+}
+
+.hood > * {
+  position: absolute;
+}
+
+.hood .card {
+  width: 520px;
+}
+
+.hood .card h3 {
+  margin-top: 8px;
+}
+
+/* The card's body text would otherwise win over the label. */
+.hood .card .ai-area {
+  font-weight: 900;
+  color: var(--hue-lip);
+}
+
+.hood-phone {
+  left: 0;
+  top: 0;
+}
+
+.hood-peer {
+  right: 0;
+  top: 0;
+}
+
+.hood-wire {
+  left: 540px;
+  right: 540px;
+  top: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.hood-wire p {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: var(--text-small);
+  font-weight: 700;
+  text-align: center;
+  color: var(--wolf);
+}
+
+.hood-wire b {
+  font-size: var(--text);
+  font-weight: 900;
+  color: var(--eel);
+}
+
+/* Duo's progress bar, turned into a wire with a point. */
+.hood-arrow {
+  position: relative;
+  width: calc(100% - 40px);
+  height: 22px;
+  border-radius: 11px;
+  background: var(--hue);
+}
+
+.hood-arrow::after {
+  content: '';
+  position: absolute;
+  right: -30px;
+  top: 50%;
+  translate: 0 -50%;
+  border: 24px solid transparent;
+  border-left: 34px solid var(--hue);
+  border-right-width: 0;
+}
+
+.hood-server {
+  left: 580px;
+  top: 330px;
+}
+
+.hood-watchdog {
+  left: 0;
+  top: 330px;
+}

@@ -1,5 +1,5 @@
 import { Phone, type Screen } from './connect'
-import { Appear, Chip, cx, Field, Glyph, Head, hue } from './primitives'
+import { Appear, Card, Chip, cx, Field, Glyph, Head, hue } from './primitives'
 import { useSteps } from './useSteps'
 import source from '../../../public/assets/connect/source.json'
 import './product.css'
@@ -244,6 +244,54 @@ export function Native() {
 }
 
 // ---------------------------------------------------------------- Built with AI
+
+/**
+ * How a Duos call is built (the prototype's public/app.js, voice.js and
+ * server.js): the voice is filtered on the phone, audio goes phone to phone,
+ * and the server only matches. Each click adds a piece.
+ */
+export function UnderTheHood() {
+  const step = useSteps('hood', 3)
+  return (
+    <Field>
+      <Head kicker="Built with AI · Under the hood" color="beetle" title={<>Your real voice <em>never leaves your phone</em></>} width={1600} />
+      <div className="hood" style={hue('beetle')}>
+        <Card className="hood-phone">
+          <p className="ai-area">Your phone</p>
+          <h3>Mic → voice filter</h3>
+          <p>An AudioWorklet shifts your pitch to Lily’s or Zari’s, on the device.</p>
+        </Card>
+        <div className="hood-wire">
+          <p>
+            <b>Encrypted audio, phone to phone</b>
+            WebRTC; only the filtered track is sent
+          </p>
+          <span className="hood-arrow" />
+        </div>
+        <Card className="hood-peer">
+          <p className="ai-area">Partner’s phone</p>
+          <h3>Hears Lily, not you</h3>
+          <p>A 3-minute round, private roles, then XP for both.</p>
+        </Card>
+        <Appear on={step >= 1} className="hood-server">
+          <Card>
+            <p className="ai-area">Our server</p>
+            <h3>Only does matchmaking</h3>
+            <p>Pairs you and deals the roles. It never touches audio, so nothing is recorded.</p>
+          </Card>
+        </Appear>
+        <Appear on={step >= 2} className="hood-watchdog">
+          <Card color="cardinal">
+            <p className="ai-area">Watchdog</p>
+            <h3>Filter stops? The call ends</h3>
+            <p>It never falls back to your real voice.</p>
+          </Card>
+        </Appear>
+      </div>
+    </Field>
+  )
+}
+
 
 /**
  * Where AI did real work, one tool per click, each with a screenshot of it in
