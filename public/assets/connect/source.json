@@ -1,6 +1,6 @@
 {
   "repo": "https://github.com/ansulee1216/Duolingo-PS-2026-CaseComp.git",
-  "ref": "design/design-check",
-  "commit": "7526139d5501af3957fea4a7b155a6620b8eb812",
-  "summary": "7526139 Link Duos avatar card to the call identity sheet (angelinawwu, 2026-11-30)"
+  "ref": "codex/duos-render",
+  "commit": "5d2d21e7d720f4d1e385f9a31c9e706591b930fc",
+  "summary": "5d2d21e Merge pull request #3 from ansulee1216/feat/lily-dialogue (angelina wu, 2026-11-30)"
 }
