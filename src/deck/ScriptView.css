@@ -1,0 +1,288 @@
+/*
+ * The phone layout (ScriptView.tsx, compact.ts): slide on top, script under
+ * it, on the same night surface as the deck's other tools. Each presenter's
+ * colour (`--who`) runs through the strip, the entry's rail and the hand-off,
+ * so a glance down the script shows whose turn is coming.
+ */
+
+.deck.is-compact {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  padding-top: env(safe-area-inset-top);
+  box-sizing: border-box;
+  background: var(--night);
+}
+
+.deck.is-compact .deck-view {
+  position: relative;
+  inset: auto;
+  flex: none;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--background);
+}
+
+/* The edges still turn the page; the script is the rest of the navigation. */
+.deck.is-compact .hit {
+  bottom: 0;
+}
+
+.deck.is-compact .keep,
+.deck.is-compact .fullscreen-handle,
+.deck.is-compact .deck-handle {
+  display: none;
+}
+
+.script {
+  --line: var(--night-line);
+  --text: var(--night-text);
+  --text-2: var(--night-dim);
+
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  color: var(--text);
+  font-family: var(--sans);
+}
+
+.script-head {
+  flex: none;
+  padding: 14px 16px 12px;
+  border-bottom: 2px solid var(--line);
+}
+
+.script-now {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.script-now-who {
+  color: var(--who, var(--text));
+  font-size: 20px;
+  font-weight: 900;
+  transition: color 0.2s ease;
+}
+
+.script-now-clock {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.script-now-clock span {
+  color: var(--text-2);
+}
+
+/* The talk as a bar: past pieces lit, the one you're on raised, the rest ahead. */
+.script-strip {
+  display: flex;
+  gap: 2px;
+  height: 22px;
+  align-items: center;
+}
+
+.script-seg {
+  flex-basis: 0;
+  min-width: 3px;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.script-seg::before {
+  content: '';
+  display: block;
+  height: 8px;
+  border-radius: 3px;
+  background: var(--who);
+  opacity: 0.32;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s var(--motion-ease-out);
+}
+
+.script-seg.is-past::before {
+  opacity: 0.85;
+}
+
+.script-seg.is-now::before {
+  opacity: 1;
+  transform: scaleY(2);
+  box-shadow: 0 0 0 1px var(--night-text);
+}
+
+.script-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-2);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.script-legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.script-legend li::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--who);
+}
+
+.script-scroll {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 12px 12px calc(12px + env(safe-area-inset-bottom));
+}
+
+.script-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.script-line + .script-line {
+  margin-top: 6px;
+}
+
+.script-line button {
+  display: block;
+  width: 100%;
+  padding: 14px 16px 16px 18px;
+  border: 0;
+  border-left: 4px solid var(--who);
+  border-radius: 4px 14px 14px 4px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  opacity: 0.42;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    opacity 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.script-line.is-now button {
+  opacity: 1;
+  background: var(--night-raised);
+}
+
+.script-line button:focus-visible {
+  outline: 2px solid var(--macaw);
+  outline-offset: 2px;
+}
+
+.script-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.script-who {
+  color: var(--who);
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.script-time {
+  color: var(--text-2);
+  font-size: 13px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.script-title {
+  display: block;
+  margin-top: 2px;
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.script-words {
+  display: block;
+  margin-top: 8px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+/* What to say: bright. How to say it: quiet. */
+.script-words q {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.script-cue {
+  color: var(--text-2);
+}
+
+.script-click {
+  display: inline-block;
+  margin: 0 2px;
+  padding: 0 7px;
+  border: 2px solid var(--line);
+  border-bottom-width: 3px;
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.5;
+  vertical-align: 1px;
+}
+
+.script-handoff {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  color: var(--text-2);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.script-handoff::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--who);
+}
+
+.script-handoff b {
+  color: var(--who);
+  font-weight: 900;
+}
+
+/* Room for the last slide's lines to reach the top. */
+.script-tail {
+  height: 60dvh;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .script-seg::before {
+    transition: opacity 0.2s ease;
+  }
+}
