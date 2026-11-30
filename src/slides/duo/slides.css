@@ -219,6 +219,62 @@
   opacity: 0.95;
 }
 
+/* ---------- why a real person ---------- */
+
+.versus {
+  left: 120px;
+  right: 120px;
+  top: 400px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+}
+
+.versus-card {
+  min-height: 470px;
+  padding: 36px 44px;
+}
+
+.versus-who {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-bottom: 28px;
+}
+
+.versus-who h3 {
+  margin-bottom: 14px;
+}
+
+.versus-avatar {
+  flex: none;
+  width: 130px;
+  height: 145px;
+  overflow: hidden;
+  border-radius: 24px;
+}
+
+.versus-avatar .avatar-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.versus-card ul {
+  margin: 0;
+  padding: 0 0 0 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  font-size: var(--text);
+  font-weight: 700;
+  color: var(--wolf);
+}
+
+.versus-card li::marker {
+  color: var(--hue, var(--hare));
+}
+
 /* ---------- how a call works ---------- */
 
 .call-step {

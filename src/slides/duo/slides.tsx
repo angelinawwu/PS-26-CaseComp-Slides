@@ -215,6 +215,67 @@ export function Solution() {
   )
 }
 
+/**
+ * The judges asked why a person beats the AI. Side by side: Lily first, then
+ * the real learner on a click. Lily stays in the product as the warm-up.
+ */
+const VERSUS: { who: string; tag: string; color?: Hue; points: string[] }[] = [
+  {
+    who: 'Lily (AI)',
+    tag: 'The warm-up',
+    points: [
+      'Always there, no pressure',
+      'The same style, every call',
+      'Too agreeable to challenge you',
+      'Easy to coast through',
+    ],
+  },
+  {
+    who: 'A real learner',
+    tag: 'The point',
+    color: 'macaw',
+    points: [
+      'Slang, humour and the culture behind them',
+      'A new voice and new habits every call',
+      'Someone counting on you to show up',
+      'A real human connection',
+    ],
+  },
+]
+
+export function Why() {
+  const step = useSteps('why', VERSUS.length)
+  return (
+    <Field>
+      <Head kicker="Solution" color="macaw" title={<>Why a <em>real person</em>?</>} width={1200}>
+        <p>Lily gets you talking. People get you fluent.</p>
+      </Head>
+      <div className="versus">
+        {VERSUS.map((side, i) => (
+          <Appear key={side.who} on={step >= i}>
+            <Card color={side.color} className="versus-card">
+              <div className="versus-who">
+                <span className="versus-avatar">{i === 0 ? <LilyAvatar isCardIcon /> : <PeerAvatar preset={1} />}</span>
+                <span>
+                  <h3>{side.who}</h3>
+                  <Chip color="macaw" outline={!side.color}>
+                    {side.tag}
+                  </Chip>
+                </span>
+              </div>
+              <ul>
+                {side.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            </Card>
+          </Appear>
+        ))}
+      </div>
+    </Field>
+  )
+}
+
 /** A call, screen by screen: each click brings the next phone forward. */
 const CALL: { screen: Screen; caption: string }[] = [
   { screen: 'precall', caption: 'Choose how you look and sound' },

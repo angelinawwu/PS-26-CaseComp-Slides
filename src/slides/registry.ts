@@ -11,6 +11,7 @@ import {
   Safety,
   Solution,
   Team,
+  Why,
   stubs,
 } from './duo/slides'
 import { Biblioteca, Fear, Freeze, Game, Hook, Streak, TalksBack, Tones } from './duo/story'
@@ -45,6 +46,7 @@ const pitch: SlideDef[] = [
   { id: 'problem', title: 'The problem', serious: true, Component: Problem },
 
   { id: 'solution', title: 'Talk with Lily or a real learner', Component: Solution },
+  { id: 'why', title: 'Why a real person', Component: Why },
   { id: 'how', title: 'How a call works', Component: How },
   { id: 'safety', title: 'Safe by design', Component: Safety },
 
@@ -75,6 +77,7 @@ const story: SlideDef[] = [
   { id: 'problem', title: 'The problem', serious: true, Component: Problem },
 
   { id: 'solution', title: 'Talk with Lily or a real learner', Component: Solution },
+  { id: 'why', title: 'Why a real person', Component: Why },
   { id: 'how', title: 'How a call works', Component: How },
   { id: 'safety', title: 'Safe by design', Component: Safety },
 
