@@ -28,7 +28,7 @@ const BY_DECK: Record<DeckName, { label: string; from: string; to: string; color
 export const CHAPTERS = BY_DECK[DECK_NAME]
 
 /** A palette name from index.css; the path reads `--{name}` and `--{name}-lip`. */
-export type Unit = 'feather' | 'beetle' | 'macaw' | 'fox' | 'cardinal' | 'bee'
+export type Unit = 'feather' | 'beetle' | 'macaw' | 'fox' | 'cardinal' | 'bee' | 'humpback'
 
 export type Chapter = { label: string; color: Unit; slides: { def: SlideDef; index: number }[] }
 

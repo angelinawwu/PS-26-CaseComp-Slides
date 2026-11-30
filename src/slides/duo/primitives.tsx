@@ -12,7 +12,7 @@ import './duo.css'
 export const cx = (...parts: (string | false | null | undefined)[]) => parts.filter(Boolean).join(' ')
 
 /** A palette name from index.css. Anything that takes `color` reads `--{color}` and `--{color}-lip`. */
-export type Hue = 'feather' | 'macaw' | 'cardinal' | 'bee' | 'fox' | 'beetle'
+export type Hue = 'feather' | 'macaw' | 'cardinal' | 'bee' | 'fox' | 'beetle' | 'humpback'
 
 export const hue = (color: Hue) =>
   ({ '--hue': `var(--${color})`, '--hue-lip': `var(--${color}-lip)` }) as CSSProperties
@@ -207,7 +207,13 @@ function Lipped({ d, color }: { d: string; color: Hue }) {
 const shine = { fill: '#fff', fillOpacity: 0.4 }
 
 /** Small glyphs for Duo's game pieces, drawn in the palette. */
-export function Glyph({ name, size = 56 }: { name: 'flame' | 'bolt' | 'heart' | 'gem' | 'mic' | 'mask' | 'chat' | 'shield' | 'lock' | 'flag' | 'plane'; size?: number }) {
+export function Glyph({
+  name,
+  size = 56,
+}: {
+  name: 'flame' | 'bolt' | 'heart' | 'gem' | 'mic' | 'mask' | 'chat' | 'shield' | 'lock' | 'flag' | 'plane' | 'clock' | 'spark' | 'people'
+  size?: number
+}) {
   const shapes: Record<typeof name, ReactNode> = {
     flame: (
       <>
@@ -269,6 +275,26 @@ export function Glyph({ name, size = 56 }: { name: 'flame' | 'bolt' | 'heart' | 
       </>
     ),
     plane: <Lipped d="M24 2c2 0 3.5 2 3.5 5v11l15 9v5l-15-4v9l5 4v4L24 43l-8.5 2v-4l5-4v-9l-15 4v-5l15-9V7c0-3 1.5-5 3.5-5Z" color="macaw" />,
+    clock: (
+      <>
+        <Lipped d="M24 4a20 20 0 1 1 0 40 20 20 0 0 1 0-40Z" color="fox" />
+        <circle cx="24" cy="24" r="14" fill="#fff" />
+        <path d="M24 15v9l6 4" fill="none" stroke="var(--eel)" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+      </>
+    ),
+    /* AI: the sparkle the prototype puts on Lily. */
+    spark: (
+      <>
+        <Lipped d="M20 4c2 10 6 14 16 16-10 2-14 6-16 16-2-10-6-14-16-16 10-2 14-6 16-16Z" color="beetle" />
+        <Lipped d="M38 28c1 5 3 7 8 8-5 1-7 3-8 8-1-5-3-7-8-8 5-1 7-3 8-8Z" color="beetle" />
+      </>
+    ),
+    people: (
+      <>
+        <Lipped d="M33 10a7 7 0 1 1 0 14 7 7 0 0 1 0-14Zm0 16c8 0 13 5 13 11v3H20v-3c0-6 5-11 13-11Z" color="macaw" />
+        <Lipped d="M16 8a8 8 0 1 1 0 16 8 8 0 0 1 0-16Zm0 18c9 0 15 5 15 12v4H1v-4c0-7 6-12 15-12Z" color="feather" />
+      </>
+    ),
   }
   return (
     <svg className="glyph" width={size} height={size} viewBox="0 0 48 48" aria-hidden="true">
