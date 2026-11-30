@@ -16,8 +16,8 @@ everything else is spoken from here. Same conventions as the svsd and DESMA 141 
 **The shape:** start blunt, find the one moment Duolingo never practices (the freeze), back it
 with evidence, and state the problem. Show why every option today is **missing a piece**:
 it's **unsafe**, **unstructured**, or **empty**. Then answer each gap in turn: the product
-answers unsafe and unstructured. Then Growth opens on the **three-step launch**, and each slide
-after it is one of those steps; Duolingo's crowd answers empty. Show how it's built and how AI
+answers unsafe and unstructured. Then Growth answers empty: only Duolingo has the crowd to fill the
+room. It lays out a **three-step launch**, and each slide after it is one of those steps. Show how it's built and how AI
 built it, make the **ask**, and close on the callback before the live demo.
 
 **The demo is its own section, after this talk.** The slides don't drive the prototype. Each
@@ -29,8 +29,8 @@ update themselves" below).
 
 | Criterion | Where |
 | --- | --- |
-| Value prop & insights | The freeze and the evidence (8–10), why a real person (12), the landscape (13), the edge (20), the channels (21–24) |
-| MVP scope & feature execution | The features (14–16), built vs. at launch (17), each fear answered (18), the launch and targets (19, 25) |
+| Value prop & insights | The freeze and the evidence (8–10), why a real person (12), the landscape (13), the edge (19), the channels (21–24) |
+| MVP scope & feature execution | The features (14–16), built vs. at launch (17), each fear answered (18), the launch and targets (20, 25) |
 | Technical fluency | Under the hood (26), how we built it in Cursor (27), the self-updating deck (28) |
 | Pitch delivery | The story arc, the ask (29), the callback (30), and the live demo after |
 
@@ -304,9 +304,29 @@ you can see ("I'll sound stupid."); Three minutes, then done ("I don't have time
 ## Growth · Annabella (2:35)
 
 *(The growth unit follows the team's go-to-market doc, `Duolingo Product Marketing
-Overview.pdf`. It opens on the plan, and every slide after it is one of the plan's steps.)*
+Overview.pdf`. It opens on the problem growth has to solve, then the plan, and every slide after that is one
+of the plan's steps.)*
 
-### 19 · Launch in three phases · Annabella (0:25)
+### 19 · Only Duolingo can fill the room · Annabella (0:25)
+**On the slide:** "Growth · The edge." "Only Duolingo can *fill the room*," "Talking apps die
+when nobody's online at your level." Three numbers, one per click: 64.9M learners, every day;
+13.1M paying subscribers; Lily already talks. Source: Duolingo Q3 2026 shareholder letter.
+
+> Here's what kills every talking app: you open it, ready to practice, and nobody at your
+> level is online. An empty room. Duolingo doesn't have that problem. Almost 65 million people
+> open it every day.
+
+**[CLICK]**
+
+> Thirteen million already pay, and Rooms gives them a reason to go Super.
+
+**[CLICK]**
+
+> And Lily's AI already exists. We build on what Duolingo has.
+
+**[CLICK]**
+
+### 20 · Launch in three phases · Annabella (0:25)
 **On the slide:** "Growth · Launch." "Launch in three *phases*," "From the app, to the airport,
 to a daily habit." Duo's progress bar with three stops, filling one per click: Beta (30+ day
 streaks, and their friends), Launch week (Booths open, creators livestream), After launch
@@ -322,24 +342,6 @@ streaks, and their friends), Launch week (Booths open, creators livestream), Aft
 **[CLICK]**
 
 > Third, a habit: conversation streaks and weekly quests keep people coming back.
-
-**[CLICK]**
-
-### 20 · Only Duolingo can fill the room · Annabella (0:25)
-**On the slide:** "Growth · The edge." "Only Duolingo can *fill the room*," "Talking apps die
-when nobody's online at your level." Three numbers, one per click: 64.9M learners, every day;
-13.1M paying subscribers; Lily already talks. Source: Duolingo Q3 2026 shareholder letter.
-
-> Step one only works if the room is full, and that's the gap that kills talking apps. Duolingo
-> has almost 65 million learners every day.
-
-**[CLICK]**
-
-> Thirteen million already pay, and Rooms gives them a reason to go Super.
-
-**[CLICK]**
-
-> And Lily's AI already exists. We build on what Duolingo has.
 
 **[CLICK]**
 

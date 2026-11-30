@@ -60,8 +60,9 @@ export const slides: SlideDef[] = [
   { id: 'safe', title: 'Safe by design', Component: SafeByDesign },
   { id: 'stakes', title: 'Every fear, designed out', Component: Stakes },
 
-  { id: 'launch', title: 'Launch in three phases', Component: Launch },
+  // Growth opens on the problem it solves (an empty room), then the plan, then one slide per step.
   { id: 'edge', title: 'Only Duolingo can fill the room', Component: Edge },
+  { id: 'launch', title: 'Launch in three steps', Component: Launch },
   { id: 'in-app', title: 'Ask right after a lesson', Component: InApp },
   { id: 'growth', title: 'Duos booths at the airport', Component: Booths },
   { id: 'social', title: 'Made to be shared', Component: Social },
