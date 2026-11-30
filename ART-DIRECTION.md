@@ -26,7 +26,7 @@ not a deck about them.
 - **Statement slides** (the story deck): one sentence at 120px, weight 900, left on the 120px
   margin, with no kicker. A second sentence can arrive on a click; the first then steps back to
   Hare, so there is only ever one thing to read. The only sizes past that are the cover's 148 (also
-  the streak count and the tones) and the freeze's 400px "Uh…", which is the picture, not text.
+  the streak count) and the freeze's 400px "Uh…", which is the picture, not text.
 - **Serious slides:** these drop all of the above for plain Helvetica, light weight, black on white,
   with no colour. Use one or two, at the turn where we stop being playful (the problem
   statement). The contrast does the work, so don't dilute it. The story deck uses both: the hook
