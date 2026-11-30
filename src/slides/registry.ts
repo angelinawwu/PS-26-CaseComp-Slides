@@ -94,7 +94,7 @@ const story: SlideDef[] = [
 
   // The live demo follows the talk, so the product goes feature by feature here.
   { id: 'f-lily', title: 'Warm up with Lily', Component: FeatureLily },
-  { id: 'f-duos', title: 'A real call, in character', Component: FeatureDuos },
+  { id: 'f-duos', title: 'A real call, behind an avatar', Component: FeatureDuos },
   { id: 'f-rooms', title: 'Rooms: walk into a conversation', Component: FeatureRooms },
   { id: 'safe', title: 'Safe by design', Component: SafeByDesign },
   { id: 'stakes', title: 'Every fear, designed out', Component: Stakes },

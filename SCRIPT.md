@@ -176,7 +176,7 @@ when you're ready, a whole room." Two phones: the Duo Talk home screen, and a ca
 
 > That's Duolingo Duos. It's a new Duo Talk tab, right next to your lessons, and it's a
 > ladder with three rungs: Lily, our AI, where nobody is listening; Duos, one real learner,
-> in character; and Rooms, a whole group, when you're ready. You never show your face.
+> behind an avatar; and Rooms, a whole group, when you're ready. You never show your face.
 
 **[CLICK]**
 
@@ -220,31 +220,32 @@ the demo, and move on.*
 
 ### 14 · Warm up with Lily · Ansu (0:15)
 **On the slide:** "Features · 1 of 3." "Warm up with *Lily*," "Nobody is listening yet." Always
-available; Topic chips when you're stuck; Scripted in the prototype; At launch: Max's Video
-Call AI. The Lily call on a phone.
+available; Replies to pick when you're stuck; A branching script in the prototype; At launch:
+Max's Video Call AI. The Lily call on a phone.
 
-> Rung one is Lily. She's always on, and if you blank, topic chips give you something to say.
-> In our prototype she's scripted. At launch she runs on the Video Call AI Duolingo already
-> ships in Max.
-
-**[CLICK]**
-
-### 15 · A real call, in character · Ansu (0:35)
-**On the slide:** "Features · 2 of 3." "A real call, in *character*," "Duos matches you with a
-real learner. Voice only." Three phones, one per click: "Pick a character," "Talk; only the
-character's voice is sent," "Earn XP, keep a phrase."
-
-> Rung two is the heart of it: Duos, a live voice call with a real person. You pick who you
-> sound like: your own avatar, Lily or Zari.
+> Rung one is Lily. She's always on, and if you blank, you pick from replies she'd understand,
+> in characters, pinyin and English. In our prototype she follows a branching script. At
+> launch she runs on the Video Call AI Duolingo already ships in Max.
 
 **[CLICK]**
 
-> You're matched, and your partner hears the character, not you. You each get half of a
-> plan, like making weekend plans, with hints if you need them.
+### 15 · A real call, behind an avatar · Ansu (0:35)
+**On the slide:** "Features · 2 of 3." "A real call, behind an *avatar*," "Duos matches you
+with a real learner. Voice only." Three phones, one per click: "Your avatar, one shared goal,"
+"Talk; only your changed voice is sent," "Earn XP, keep the phrases."
+
+> Rung two is the heart of it: Duos, a live voice call with a real person. It unlocks after
+> your first call with Lily. You show up as your avatar, in a voice you pick, and you both get
+> one goal: make plans for Saturday.
 
 **[CLICK]**
 
-> Three minutes later: XP and a casual phrase to keep. In the demo, we'll make this call live,
+> You're matched, and your partner hears your changed voice, not you. You each know one detail
+> the other doesn't, with phrases on screen if you need them.
+
+**[CLICK]**
+
+> Three minutes later: XP, and the phrases from the call to keep. In the demo, we'll make this call live,
 > between two phones.
 
 **[CLICK]**
@@ -274,12 +275,12 @@ live; One-tap report & block. The Safety screen on a phone.
 
 ### 18 · Every fear, designed out · Angelina (0:30)
 **On the slide:** "Product · The call." "Every fear, *designed out*." Four choices, one per
-click, each with the fear it answers and a numbered pin on the live call screen: A character,
+click, each with the fear it answers and a numbered pin on the live call screen: An avatar,
 not a camera ("They'll see me."); Half the plan each ("I won't know what to say."); Help only
 you can see ("I'll sound stupid."); Three minutes, then done ("I don't have time.").
 
 > The second gap was structure. Every screen of the call answers a fear. "They'll see me":
-> you're a character.
+> you're an avatar.
 
 **[CLICK]**
 
@@ -379,7 +380,7 @@ reported.
 
 ### 23 · Under the hood · Elisa (0:35)
 **On the slide:** "Your real voice *never leaves your phone*." Your phone (Mic → voice filter)
-→ "Encrypted audio, phone to phone" → Partner's phone (Hears Lily, not you).
+→ "Encrypted audio, phone to phone" → Partner's phone (Hears your avatar, not you).
 Step 2: Our server, "Only does matchmaking." Step 3: Watchdog, "Filter stops? The call ends."
 
 > Here's how the live call works. Your mic goes through a voice filter that runs on your own
@@ -484,10 +485,12 @@ Elisa, the features and competitors to Ansu.)*
 
 The demo is separate, but it should pay off what the slides promised. In order:
 
-1. **Lily** (slide 14): call her from the Duo Talk tab, and tap a topic chip.
-2. **Duos** (slides 15, 18 and 23): two phones on the hosted build. Pick Lily on one and Zari
-   on the other. Show the private roles, open "Help me say it" on one phone only, tap "Ask to
-   repeat", and let the partner hear the character voice. End on the recap's XP and phrase.
+1. **Lily** (slide 14): call her from the Duo Talk tab, and pick a reply. Finishing her call
+   unlocks the learner call.
+2. **Duos** (slides 15, 18 and 23): two phones on the hosted build. Give them different avatars
+   and voices under "Edit how you appear". Show the private detail ("Only you know"), the
+   phrases on one phone only, tap "Say that again?", and let the partner hear the changed
+   voice. End on the recap's XP and phrases.
 3. **Rooms** (slide 16): unlock Super, set a level, and walk up to someone.
 4. **Safety screen** (slide 17), from the Duo Talk page, if there's time.
 
@@ -498,7 +501,7 @@ switches to the video and when (if the call hasn't connected in 20 seconds).
 ## The screens update themselves
 
 Every phone on the slides is a photograph of the prototype's latest push to the branch in
-`public/assets/connect/source.json` (now `design/design-check`). `npm run dev` checks GitHub
+`public/assets/connect/source.json` (now `codex/duos-render`). `npm run dev` checks GitHub
 first. If there's a newer commit, it pulls it, builds it, makes a real call between two
 headless browsers, and reshoots the screens before the deck opens (about a minute). Commit the
 new PNGs once they look right, and check the pins on slide 18 still sit on the right parts of
@@ -514,9 +517,9 @@ thing by hand, and `PROTOTYPE_CHECK=0 npm run dev` skips the check.
   built it. "Two working prototypes on day one" is Nov 11 in the git log (Character Chat and
   Ansu's MVP); the 19 checks are `verification/RESULTS.md`. The repos' commit history still
   shows other tools; a judge who opens GitHub could see it.
-- **Lily the AI vs. Lily the character.** The Lily call is scripted in the prototype (its README
-  says so), and slide 14 says so too. In the live call, "Lily" is a character voice a *person*
-  picks. If a judge asks, the character set is your own avatar, Lily and Zari.
+- **Lily is scripted.** The Lily call follows a branching script in the prototype (its README
+  says so), and slide 14 says so too. In the live call, everyone is their own avatar, in a
+  Bright, Warm or Deep voice (or their real one); Lily and Zari are no longer voices you pick.
 - **The 1-in-3 figure on slide 9** is Horwitz (2001), *Language anxiety and achievement*,
   about foreign language anxiety in general, not speaking alone. Say "real language anxiety,"
   not "fear of speaking." A short survey of classmates (even 20 people) would make this beat

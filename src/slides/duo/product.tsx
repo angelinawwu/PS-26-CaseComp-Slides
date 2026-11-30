@@ -51,8 +51,8 @@ export function FeatureLily() {
       <Points
         items={[
           { title: 'Always available', glyph: 'clock' },
-          { title: 'Topic chips when you’re stuck', glyph: 'bolt' },
-          { title: 'Scripted in the prototype', glyph: 'chat' },
+          { title: 'Replies to pick when you’re stuck', glyph: 'bolt' },
+          { title: 'A branching script in the prototype', glyph: 'chat' },
           { title: 'At launch: Max’s Video Call AI', glyph: 'spark' },
         ]}
       />
@@ -64,16 +64,16 @@ export function FeatureLily() {
 
 /** A live Duos call, screen by screen: each click brings the next phone forward. */
 const DUOS: { screen: Screen; caption: string }[] = [
-  { screen: 'duos-lobby', caption: 'Pick a character' },
-  { screen: 'duos-call', caption: 'Talk; only the character’s voice is sent' },
-  { screen: 'duos-recap', caption: 'Earn XP, keep a phrase' },
+  { screen: 'duos-lobby', caption: 'Your avatar, one shared goal' },
+  { screen: 'duos-call', caption: 'Talk; only your changed voice is sent' },
+  { screen: 'duos-recap', caption: 'Earn XP, keep the phrases' },
 ]
 
 export function FeatureDuos() {
   const step = useSteps('f-duos', DUOS.length)
   return (
     <Field>
-      <Head kicker="Features · 2 of 3" color="cardinal" title={<>A real call, in <em>character</em></>} width={520}>
+      <Head kicker="Features · 2 of 3" color="cardinal" title={<>A real call, behind an <em>avatar</em></>} width={520}>
         <p>Duos matches you with a real learner. Voice only.</p>
       </Head>
       <InTheDemo />
@@ -155,10 +155,10 @@ export function SafeByDesign() {
  * shapes. Marker positions are fractions of the photographed phone.
  */
 const STAKES: { title: string; body: string; x: number; y: number }[] = [
-  { title: 'A character, not a camera', body: '“They’ll see me.”', x: 0.5, y: 0.3 },
-  { title: 'Half the plan each', body: '“I won’t know what to say.”', x: 0.01, y: 0.55 },
-  { title: 'Help only you can see', body: '“I’ll sound stupid.”', x: 0.01, y: 0.7 },
-  { title: 'Three minutes, then done', body: '“I don’t have time.”', x: 0.99, y: 0.18 },
+  { title: 'An avatar, not a camera', body: '“They’ll see me.”', x: 0.5, y: 0.3 },
+  { title: 'Half the plan each', body: '“I won’t know what to say.”', x: 0.01, y: 0.53 },
+  { title: 'Help only you can see', body: '“I’ll sound stupid.”', x: 0.01, y: 0.68 },
+  { title: 'Three minutes, then done', body: '“I don’t have time.”', x: 0.01, y: 0.11 },
 ]
 
 export function Stakes() {
@@ -206,7 +206,7 @@ export function UnderTheHood() {
         <Card className="hood-phone">
           <p className="ai-area">Your phone</p>
           <h3>Mic → voice filter</h3>
-          <p>An AudioWorklet shifts your pitch to Lily’s or Zari’s, on the device.</p>
+          <p>An AudioWorklet shifts your pitch to the voice you picked, on the device.</p>
         </Card>
         <div className="hood-wire">
           <p>
@@ -217,7 +217,7 @@ export function UnderTheHood() {
         </div>
         <Card className="hood-peer">
           <p className="ai-area">Partner’s phone</p>
-          <h3>Hears Lily, not you</h3>
+          <h3>Hears your avatar, not you</h3>
           <p>A 3-minute round, private roles, then XP for both.</p>
         </Card>
         <Appear on={step >= 1} className="hood-server">
