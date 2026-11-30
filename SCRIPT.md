@@ -387,16 +387,27 @@ in the first month. Stay safe: "<1%" of calls reported.
 ## Built with AI · Elisa (0:55)
 
 ### 24 · AI was our fifth teammate · Elisa (0:35)
-**On the slide:** "AI was our *fifth teammate*." Six cards: Research (Meetings into
-decisions), Engineering (An agent built the live call), Design (Characters on demand),
-Marketing (A booth before a budget), Testing (Robots test every call), Story (This deck).
+**On the slide:** "AI was our *fifth teammate*." One tool per click, its screenshot on the
+right: Research (Granola), Design (our own design tool), Engineering (Cursor), Art (Nano
+Banana).
 
-> Lily is AI in the product. But AI was also on our team, in every part of this case. ⚠
-> AI meeting notes turned our team calls into a brief. A coding agent, Codex, built the live
-> call: the voice filter and the matching. Image models drew Lily and Zari, and the airport
-> booth you just saw is an AI mockup. Before every rehearsal, a robot test runs a real call
-> between two browsers with fake microphones and measures the pitch of the voice filter. And
-> Claude Code built this deck, in Duolingo's own style.
+> Lily is AI in the product. But AI was also on our team. ⚠ Granola recorded our planning
+> call on November 19th, and its notes became our decisions: the name Duos, one-on-one first,
+> rooms later.
+
+**[CLICK]**
+
+> We didn't design in Figma. We built our own design tool inside the prototype: click any
+> element, change its styles or Duo's colours, and it saves straight to the code.
+
+**[CLICK]**
+
+> We built the prototype in Cursor, with its agent, right down to the robot test that makes
+> a real call before every rehearsal.
+
+**[CLICK]**
+
+> And Nano Banana generated the airport booth you just saw. Claude Code built this deck.
 
 **[CLICK]**
 
@@ -475,17 +486,14 @@ shows the commit they came from. `npm run connect` does the same thing by hand, 
 
 - **The AI claims on slide 24.** Each one should be true, and the person saying it should be able
   to back it up:
-  - **Research:** the Nov 19 meeting was recorded with Granola, and its AI notes became the
-    decisions in BRIEF.md.
-  - **Engineering:** the live call lives on `codex/` branches. Elisa, confirm Codex wrote the voice
-    filter and matching.
-  - **Design:** Lily and Zari's portraits came from an image model, per the prototype's README.
-  - **Marketing:** the booth mockup is AI-generated.
-  - **Testing:** the robot test is `verification/browser-check.mjs` in the prototype.
-  - **Story:** this deck was built with Claude Code.
-
-  If the team used AI elsewhere (research synthesis, user interviews, the GTM doc, copy), add
-  it here. Judges score this, so concrete examples help.
+  - **Granola:** the Nov 19 meeting notes ("Duolingo Duos feature design and go-to-market
+    strategy") on the slide are the real ones.
+  - **Design tool:** the panel in the screenshot (Screens, Element, Tokens, History, Pick) is
+    the team's own, and it saves to `src/App.jsx`.
+  - **Cursor:** the screenshot shows `verification/browser-check.mjs`. The old version of this
+    slide credited Codex with the voice filter and matching; Elisa, confirm which agent wrote
+    what, and say "Codex" too if it did.
+  - **Nano Banana:** made the booth. If it also drew Lily and Zari, say so.
 - **Lily the AI vs. Lily the character.** In the live call, "Lily" is a character voice a
   *person* picks. In the Lily feature, she's the AI. If a judge asks, the character set is
   Lily and Zari, and the AI partner is Lily.
