@@ -1,5 +1,5 @@
 import { PeerAvatar } from './avatars'
-import { Appear, Bubble, cx, Field, Glyph, Head, hue, Owl } from './primitives'
+import { Appear, Bubble, cx, Field, Glyph, Head, hue } from './primitives'
 import { FINAL, useShown, useSteps } from './useSteps'
 import './story.css'
 
@@ -161,7 +161,7 @@ export function Fear() {
 
 // ---------------------------------------------------------------- Solution
 
-/** The answer to the problem statement, named before it's explained. The colour comes back with the owl. */
+/** The answer to the problem statement, named before it's explained. The colour comes back with Duo and a friend singing a duet. */
 export function Enter() {
   return (
     <Field className="enter">
@@ -169,7 +169,7 @@ export function Enter() {
         kicker="Enter"
         color="macaw"
         y={300}
-        width={1000}
+        width={860}
         size="large"
         title={
           <>
@@ -181,7 +181,7 @@ export function Enter() {
       >
         <p>Practice the scary part, without the scary part.</p>
       </Head>
-      <Owl className="enter-owl" size={560} look="left" />
+      <img className="enter-art" src="/assets/art/duet.png" alt="" draggable={false} />
     </Field>
   )
 }

@@ -285,9 +285,10 @@
 
 /* ---------- enter ---------- */
 
-.enter-owl {
-  left: 1220px;
-  top: 300px;
+.enter-art {
+  left: 960px;
+  top: 220px;
+  width: 880px;
 }
 
 /* ---------- talks back ---------- */

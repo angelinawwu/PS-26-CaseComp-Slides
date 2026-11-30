@@ -168,7 +168,7 @@ Step 2: the first line steps back; "Talking *badly* to strangers is scarier." Un
 
 ### 11 · Enter: Duolingo Duos · Ansu (0:05)
 **On the slide:** "Enter" over "Duolingo *Duos*," "Practice the scary part, without the scary
-part." The owl.
+part." Duo and a friend, singing a duet with roses.
 
 > Enter Duolingo Duos: real speaking practice, inside the app you already open every day.
 
