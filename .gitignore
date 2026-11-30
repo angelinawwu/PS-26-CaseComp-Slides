@@ -29,3 +29,8 @@ dist-ssr
 
 # Stills from npm run export
 export
+
+.claude
+.cursor
+.gemini
+.windsurf
