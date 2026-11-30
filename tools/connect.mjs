@@ -9,7 +9,7 @@
  * 3. Drives every feature in Chromium and saves the phone, cut out on a
  *    transparent background, to public/assets/connect/*.png. The live call is
  *    a real one: two browsers, fake microphones, matched by the server.
- * 4. Writes public/assets/connect/source.json with the commit it shot, which
+ * 4. Writes src/assets/connect/source.json with the commit it shot, which
  *    tools/prototype-check.mjs compares against GitHub on `npm run dev`.
  *
  *   npm run connect
@@ -203,5 +203,5 @@ await browser.close()
 
 // ---------------------------------------------------------------- 4. What was shot
 
-await writeFile(`${OUT}source.json`, JSON.stringify({ repo: REPO, ref: REF, commit: commit[0], summary: commit[1] }, null, 2) + '\n')
-console.log('public/assets/connect/source.json')
+await writeFile(fileURLToPath(new URL('../src/assets/connect/source.json', import.meta.url)), JSON.stringify({ repo: REPO, ref: REF, commit: commit[0], summary: commit[1] }, null, 2) + '\n')
+console.log('src/assets/connect/source.json')
