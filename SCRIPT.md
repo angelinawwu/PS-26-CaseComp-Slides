@@ -130,22 +130,56 @@ Step 2: the first line steps back; "Talking *badly* to strangers is scarier."
 
 ---
 
-## Product, demo, growth · slides 11–16 *(shared with the Original deck)*
+## Product, demo, growth · slides 11–19 *(shared with the Original deck)*
 
-Solution (11), How a call works (12), Safe by design (13), Live demo (14), Growth (15) and
-Measure (16). Their script is still to be written; the slides and the run sheet have the
-content.
+Solution (11), How a call works (13), Safe by design (14), Live demo (15) and Measure (18)
+are still to be scripted; the slides and the run sheet have the content. The four slides
+below came out of the Nov 19 meeting, and their lines are drafts.
+
+### 12 · Why a real person
+**On the slide:** Lily (AI), the warm-up, beside a real learner, the point. The real learner
+arrives on a click.
+
+> Why not just talk to an AI? Lily is always there, and she's a great warm-up. But she talks
+> the same way every time, and she's too agreeable to really challenge you.
+
+**[CLICK]**
+
+> A real person brings slang, humour and the culture behind them. Every call is a new voice.
+> And someone is counting on you to show up. Lily gets you talking. People get you fluent.
+
+### 16 · Duos booths at the airport
+**On the slide:** a green Duos booth ("Learn better in Duos") and four steps.
+
+> We launch where people need a language most: international airports. Step into a green
+> booth, design your avatar or scan in to earn XP, and pick the language you're flying to.
+> Every booth is linked, so you're matched with a traveller at another airport. With about
+> twenty booths worldwide, someone is always on. You leave with Duos on your phone.
+
+### 17 · Then, wherever travellers are
+**On the slide:** campus pop-ups, airlines, travel creators, inside the app.
+
+> From there, we go wherever travellers are: study-abroad pop-ups on campus ("Going to Spain?
+> Going to Italy?"), a pre-flight email from airlines, travel creators filming at the booths
+> before launch, and inside the app, a nudge after a Lily chat to try a real person.
+
+### 19 · One on one first, then groups
+**On the slide:** a three-stop path: Duos, Dynamic duo, Group rooms (locked).
+
+> We launch with one-on-one calls only, because a room full of strangers is a lot on day one.
+> Next, you can challenge a friend to a duo, within their age pool. Group rooms unlock after
+> five duos.
 
 ---
 
 ## Close
 
-### 17 · Who we are *(shared slide, `team`; its unit label reads "Close" in this deck)*
+### 20 · Who we are *(shared slide, `team`; its unit label reads "Close" in this deck)*
 > That's us. [Names and one line each.]
 
 **[CLICK]**
 
-### 18 · The callback
+### 21 · The callback
 **On the slide:** the hook again, in its own Helvetica: "Language learning f\*cking sucks."
 Step 2: a line strikes through "f\*cking sucks.", and Duo's green answers: "talks back."
 
@@ -157,7 +191,7 @@ Step 2: a line strikes through "f\*cking sucks.", and Duo's green answers: "talk
 
 **[CLICK]**
 
-### 19 · Thank you *(shared slide, `ending`)*
+### 22 · Thank you *(shared slide, `ending`)*
 > Thank you. We'd love your questions.
 
 ---
@@ -176,5 +210,12 @@ Step 2: a line strikes through "f\*cking sucks.", and Duo's green answers: "talk
   real story and remove the sticker, or set the slide aside in the cut (the eye, top right).
 - **"18–24-year-olds are 31% of users"** (Ansu's framing) isn't in the deck because it has no
   source. It would fit on slide 9 once it's sourced.
+- **The airport booth** on slide 16 is drawn from deck pieces. Swap in the team's mockup when
+  it's ready.
+- **The Duolingo Café.** Hannah says Duolingo ran a real-life language café about ten years ago
+  and shut it down. Find out why before the booths go on stage; a judge may know.
+- **The phone screens** still say "Duolingo Connect" (the home screen's header and the tab bar),
+  on the Solution slide and in the live demo, until Ansu's prototype is renamed. Rerun
+  `npm run connect` after it is.
 - **The freeze plays for about 2.5 seconds** after the page lands. Wait for the last dot before
   speaking.
