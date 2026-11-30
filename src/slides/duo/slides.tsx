@@ -48,7 +48,7 @@ export function Cover() {
       </Appear>
       {/* Who you could be talking to: Lily (AI) and a real learner, as Duos draws them. */}
       <div className="cover-tile cover-lily">
-        <LilyAvatar />
+        <LilyAvatar isCardIcon />
       </div>
       <div className="cover-tile cover-peer">
         <PeerAvatar preset={0} />
@@ -253,7 +253,7 @@ export function Why() {
           <Appear key={side.who} on={step >= i}>
             <Card color={side.color} className="versus-card">
               <div className="versus-who">
-                <span className="versus-avatar">{i === 0 ? <LilyAvatar /> : <PeerAvatar preset={1} />}</span>
+                <span className="versus-avatar">{i === 0 ? <LilyAvatar isCardIcon /> : <PeerAvatar preset={1} />}</span>
                 <span>
                   <h3>{side.who}</h3>
                   <Chip color="macaw" outline={!side.color}>
@@ -365,20 +365,20 @@ export function Demo() {
 /**
  * The launch: green call booths in international airports, each linked to the
  * others, so whoever steps in is matched with a traveller somewhere else.
- * The booth is drawn from deck pieces until the team's mockup lands.
+ * The steps follow the sign in the team's mockup (GTM doc).
  */
 const BOOTH: { title: string; body: string }[] = [
-  { title: 'Step in', body: 'Design your avatar, or scan in and earn XP.' },
-  { title: 'Pick a language', body: 'The one you’re flying to.' },
-  { title: 'Talk to another airport', body: '~20 booths worldwide, so someone’s always on.' },
-  { title: 'Take it with you', body: 'Leave with Duos on your phone.' },
+  { title: 'Scan', body: 'Log in with the QR code, or make an account.' },
+  { title: 'Choose', body: 'The language you’re flying to.' },
+  { title: 'Call', body: 'Pick up the phone: a traveller at another airport.' },
+  { title: 'Practice', body: 'Both avatars on screen, and bonus XP after.' },
 ]
 
 export function Booths() {
   return (
     <Field>
-      <Head kicker="Growth · Launch" color="fox" title={<>Duos booths at the <em>airport</em></>} width={1000}>
-        <p>Where travellers need the language, with time to kill.</p>
+      <Head kicker="Growth · Airports" color="fox" title={<>Duos booths at the <em>airport</em></>} width={900}>
+        <p>Turn your layover into a conversation.</p>
       </Head>
       <ol className="how-list booth-steps">
         {BOOTH.map((item, i) => (
@@ -391,13 +391,8 @@ export function Booths() {
           </Appear>
         ))}
       </ol>
-      <div className="booth">
-        <Owl className="booth-owl" size={190} look="left" />
-        <p className="booth-sign">Learn better in Duos</p>
-        <div className="booth-window">
-          <Phone screen="call" width={250} />
-        </div>
-      </div>
+      {/* The team's mockup (AI-generated): the booth, and the sign beside it. */}
+      <img className="booth-photo" src="/assets/growth/booth.jpg" alt="A green Duolingo call booth in an airport, with a sign explaining the four steps" />
     </Field>
   )
 }

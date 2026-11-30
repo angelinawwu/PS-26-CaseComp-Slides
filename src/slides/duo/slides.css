@@ -399,45 +399,19 @@
 
 .booth-steps {
   top: 430px;
-  width: 820px;
+  width: 760px;
 }
 
-/* A green call booth, drawn in Duo's way: a rounded body on its lip, the owl on the roof. */
-.booth {
-  left: 1240px;
-  top: 250px;
-  width: 520px;
-  height: 760px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  border-radius: 140px 140px 36px 36px;
-  background: var(--feather);
-  box-shadow: 0 14px 0 var(--feather-lip);
-}
-
-.booth-owl {
-  position: absolute;
-  top: -150px;
-}
-
-.booth-sign {
-  margin: 70px 0 26px;
-  font-size: var(--text);
-  font-weight: 900;
-  color: #fff;
-}
-
-/* The window: the call itself, on the real prototype's screen. */
-.booth-window {
-  display: grid;
-  place-items: center;
-  width: 400px;
-  height: 590px;
-  overflow: hidden;
+/* The mockup, framed like a card: a Swan border on its lip, no shadow. */
+.booth-photo {
+  left: 1000px;
+  top: 150px;
+  width: 800px;
+  height: auto;
+  box-sizing: border-box;
+  border: 3px solid var(--swan);
+  border-bottom-width: 7px;
   border-radius: 28px;
-  background: var(--polar);
-  box-shadow: inset 0 6px 0 var(--feather-lip);
 }
 
 /* ---------- growth: channels ---------- */
