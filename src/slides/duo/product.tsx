@@ -46,13 +46,14 @@ export function FeatureLily() {
   return (
     <Field>
       <Head kicker="Features · 1 of 3" color="cardinal" title={<>Warm up with <em>Lily</em></>} width={820}>
-        <p>Our AI partner. Nobody is listening yet.</p>
+        <p>Nobody is listening yet.</p>
       </Head>
       <Points
         items={[
           { title: 'Always available', glyph: 'clock' },
-          { title: 'Real slang, at natural speed', glyph: 'chat' },
           { title: 'Topic chips when you’re stuck', glyph: 'bolt' },
+          { title: 'Scripted in the prototype', glyph: 'chat' },
+          { title: 'At launch: Max’s Video Call AI', glyph: 'spark' },
         ]}
       />
       <InTheDemo />
