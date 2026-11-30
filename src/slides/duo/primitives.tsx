@@ -190,7 +190,7 @@ export function Owl({ size = 320, look = 'ahead', className, style }: { size?: n
 }
 
 /** Small glyphs for Duo's game pieces, drawn in the palette. */
-export function Glyph({ name, size = 56 }: { name: 'flame' | 'bolt' | 'heart' | 'gem' | 'mic' | 'mask' | 'chat' | 'shield' | 'lock' | 'flag'; size?: number }) {
+export function Glyph({ name, size = 56 }: { name: 'flame' | 'bolt' | 'heart' | 'gem' | 'mic' | 'mask' | 'chat' | 'shield' | 'lock' | 'flag' | 'plane'; size?: number }) {
   const shapes: Record<typeof name, ReactNode> = {
     flame: (
       <>
@@ -245,6 +245,15 @@ export function Glyph({ name, size = 56 }: { name: 'flame' | 'bolt' | 'heart' | 
         <path d="M11 6v38" stroke="var(--eel)" strokeWidth="4" strokeLinecap="round" />
         <path d="M13 8h24l-6 9 6 9H13Z" fill="var(--bee)" stroke="var(--bee-lip)" strokeWidth="2.5" strokeLinejoin="round" />
       </>
+    ),
+    plane: (
+      <path
+        d="M24 3c2 0 3.5 2 3.5 5v11l15 9v5l-15-4v9l5 4v4L24 44l-8.5 2v-4l5-4v-9l-15 4v-5l15-9V8c0-3 1.5-5 3.5-5Z"
+        fill="var(--macaw)"
+        stroke="var(--macaw-lip)"
+        strokeWidth="2.5"
+        strokeLinejoin="round"
+      />
     ),
   }
   return (

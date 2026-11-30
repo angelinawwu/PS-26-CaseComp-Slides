@@ -404,6 +404,35 @@ export function Booths() {
   )
 }
 
+/** After the airports: the other places travellers already are, and the app itself. */
+const CHANNELS: { title: string; body: string; glyph: Parameters<typeof Glyph>[0]['name'] }[] = [
+  { title: 'Campus pop-ups', body: 'For study abroad: “Going to Spain? Going to Italy?” Meet people headed your way.', glyph: 'flag' },
+  { title: 'Airlines', body: 'A pre-flight email: check in, then warm up the language.', glyph: 'plane' },
+  { title: 'Travel creators', body: 'Micro-influencers and TikToks from the booths, before launch.', glyph: 'heart' },
+  { title: 'Inside the app', body: 'After a Lily chat, a nudge to try a real person.', glyph: 'chat' },
+]
+
+export function Channels() {
+  return (
+    <Field>
+      <Head kicker="Growth" color="fox" title={<>Then, wherever <em>travellers</em> are</>} width={1200}>
+        <p>Families, business trips, study abroad: not just college students.</p>
+      </Head>
+      <div className="channels">
+        {CHANNELS.map((item, i) => (
+          <Appear key={item.title} delay={70 * i}>
+            <Card className="channel-card">
+              <Glyph name={item.glyph} size={64} />
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </Card>
+          </Appear>
+        ))}
+      </div>
+    </Field>
+  )
+}
+
 // ---------------------------------------------------------------- Stubs
 
 /**
