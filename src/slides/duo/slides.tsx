@@ -1,6 +1,6 @@
 import { LilyAvatar, PeerAvatar } from './avatars'
 import { LiveConnect, Phone, type Screen } from './connect'
-import { Appear, Bubble, Card, Chip, Field, Glyph, Head, hue, Owl, type Hue } from './primitives'
+import { Appear, Bubble, Card, Chip, cx, Field, Glyph, Head, hue, Owl, type Hue } from './primitives'
 import { useSteps } from './useSteps'
 import { DECK_NAME } from '../../deck/whichDeck'
 import './slides.css'
@@ -429,6 +429,38 @@ export function Channels() {
           </Appear>
         ))}
       </div>
+    </Field>
+  )
+}
+
+/**
+ * Where Duos goes after launch, as a Duo path. Group rooms wait behind a lock:
+ * a crowd is intimidating on day one, so one-on-one calls earn your way in.
+ */
+const NEXT: { title: string; body: string; locked?: boolean }[] = [
+  { title: 'Duos', body: 'One-on-one calls, at launch.' },
+  { title: 'Dynamic duo', body: 'Challenge a friend to a call, in their age pool.' },
+  { title: 'Group rooms', body: 'Unlocked after 5 duos.', locked: true },
+]
+
+export function Next() {
+  return (
+    <Field>
+      <Head kicker="Growth · Next" color="fox" title={<>One on one first, then <em>groups</em></>} width={1200}>
+        <p>A room full of strangers is a lot on day one, so you earn your way in.</p>
+      </Head>
+      <div className="lesson next-path">
+        {NEXT.map((item, i) => (
+          <Appear key={item.title} delay={90 * i} className="lesson-stop" style={{ ...hue('fox'), top: i % 2 ? 90 : 0 }}>
+            <span className={cx('lesson-node', item.locked && 'is-locked')}>
+              {item.locked ? <Glyph name="lock" size={72} /> : i + 1}
+            </span>
+            <span className="lesson-label">{item.title}</span>
+            <p className="next-body">{item.body}</p>
+          </Appear>
+        ))}
+      </div>
+      <Owl className="next-owl" size={260} look="left" />
     </Field>
   )
 }

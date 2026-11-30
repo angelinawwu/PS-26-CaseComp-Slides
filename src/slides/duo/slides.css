@@ -451,6 +451,45 @@
   margin-bottom: 26px;
 }
 
+/* ---------- growth: what's next (the agenda's lesson path, three stops) ---------- */
+
+.next-path {
+  left: 160px;
+  top: 420px;
+  width: 1180px;
+}
+
+.next-path .lesson-stop {
+  position: relative;
+  width: 340px;
+  gap: 20px;
+}
+
+/* Locked, the way Duo greys out a lesson you haven't reached. */
+.lesson-node.is-locked {
+  background: var(--swan);
+  box-shadow: 0 12px 0 var(--hare);
+}
+
+.lesson-node.is-locked .glyph rect {
+  fill: var(--hare);
+  stroke: none;
+}
+
+.next-body {
+  margin: 0;
+  font-size: var(--text-small);
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  color: var(--wolf);
+}
+
+.next-owl {
+  left: 1520px;
+  top: 700px;
+}
+
 /* ---------- stubs ---------- */
 
 .stub-seeds {

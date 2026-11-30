@@ -9,6 +9,7 @@ import {
   Heard,
   How,
   Keep,
+  Next,
   Problem,
   Safety,
   Solution,
@@ -57,6 +58,7 @@ const pitch: SlideDef[] = [
   { id: 'growth', title: 'Duos booths at the airport', Component: Booths },
   { id: 'channels', title: 'Then, wherever travellers are', Component: Channels },
   { id: 'measure', title: 'How we’d know it works', Component: stubs.Measure },
+  { id: 'next', title: 'One on one first, then groups', Component: Next },
 
   { id: 'ending', title: 'Thank you', Component: Ending },
 ]
@@ -89,6 +91,7 @@ const story: SlideDef[] = [
   { id: 'growth', title: 'Duos booths at the airport', Component: Booths },
   { id: 'channels', title: 'Then, wherever travellers are', Component: Channels },
   { id: 'measure', title: 'How we’d know it works', Component: stubs.Measure },
+  { id: 'next', title: 'One on one first, then groups', Component: Next },
 
   { id: 'team', title: 'Who we are', Component: Team },
   { id: 'talks-back', title: 'Language learning talks back', Component: TalksBack },
