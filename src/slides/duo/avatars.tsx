@@ -1,8 +1,8 @@
 /*
- * The characters from Ansu's Duolingo Duos prototype (first built as Duolingo Connect) (src/App.jsx), so the
- * slides and the live demo show the same people: Lily, the AI partner, and the
- * three avatars a learner can call as (Maya, the learner, and you). Copied as
- * drawn, typed for the deck; keep them in step with the prototype.
+ * The characters from the Duolingo Duos prototype, so the slides and the live
+ * demo show the same people: Lily, the AI partner (drawn, from connect/src/App.jsx),
+ * and the ten avatars a learner can call as (the prototype's portraits, by the
+ * same preset numbers). Keep them in step with the prototype.
  *
  * The prototype's own note stands: swap for Duolingo's official character
  * assets before anything ships.
@@ -60,106 +60,10 @@ export function LilyAvatar({ isSpeaking = false, isEyeRolling = false, isCardIco
 }
 
 
-export function PeerAvatar({ preset = 0, isSpeaking = false }: { preset?: 0 | 1 | 2; isSpeaking?: boolean }) {
-  const mouth = (cx: number, cy: number, fill: string) =>
-    isSpeaking ? (
-      <ellipse cx={cx} cy={cy} rx="9" ry="11" fill={fill}>
-        <animate attributeName="ry" values="4;12;5;11;4" dur="0.22s" repeatCount="indefinite" />
-      </ellipse>
-    ) : (
-      <circle cx={cx} cy={cy} r="8" fill={fill} />
-    );
+/** Each portrait's own background (the prototype's AVATAR_BG), so a tile of any shape blends into the art. */
+const AVATAR_BG = ['#FDF1B0', '#4B4B4B', '#EFE1FC', '#8B6AC7', '#C564A4', '#3660A8', '#FDF1B0', '#D2FBE8', '#E5E5E5', '#8B6AC7']
 
-  if (preset === 0) {
-    return (
-      <svg className="avatar-art" viewBox="0 0 280 320" fill="none">
-        <rect width="280" height="320" fill="#FDF0A6" />
-        <g className={isSpeaking ? 'duo-talk' : ''}>
-          <g fill="#333333">
-            <circle cx="140" cy="70" r="46" />
-            <circle cx="95" cy="84" r="42" />
-            <circle cx="185" cy="84" r="42" />
-            <circle cx="68" cy="126" r="39" />
-            <circle cx="212" cy="126" r="39" />
-            <circle cx="64" cy="174" r="36" />
-            <circle cx="216" cy="174" r="36" />
-            <circle cx="84" cy="212" r="30" />
-            <circle cx="196" cy="212" r="30" />
-            <circle cx="140" cy="135" r="72" />
-          </g>
-          <path d="M72 320 L92 240 Q140 234 188 240 L208 320 Z" fill="#EFEFEF" />
-          <rect x="98" y="216" width="84" height="32" rx="10" fill="#EFEFEF" />
-          <circle cx="76" cy="166" r="18" fill="#D5906C" />
-          <circle cx="204" cy="166" r="18" fill="#D5906C" />
-          <circle cx="77" cy="187" r="17" stroke="#F7EDE2" strokeWidth="6" fill="none" />
-          <circle cx="203" cy="187" r="17" stroke="#F7EDE2" strokeWidth="6" fill="none" />
-          <rect x="82" y="106" width="116" height="120" rx="34" fill="#D5906C" />
-          <rect x="108" y="130" width="29" height="41" rx="14.5" fill="#FFFFFF" />
-          <rect x="143" y="130" width="29" height="41" rx="14.5" fill="#FFFFFF" />
-          <rect x="118" y="140" width="14" height="24" rx="7" fill="#1E78D6" />
-          <circle cx="117" cy="149" r="5" fill="#FFFFFF" />
-          <rect x="153" y="140" width="14" height="24" rx="7" fill="#1E78D6" />
-          <circle cx="152" cy="149" r="5" fill="#FFFFFF" />
-          <path d="M140 163 C135 172, 131 183, 140 183 C149 183, 145 172, 140 163 Z" fill="#8F5136" />
-          {mouth(152, 197, '#6E261E')}
-          <path d="M154 210 Q165 209 167 197" stroke="#B87352" strokeWidth="4" strokeLinecap="round" fill="none" />
-        </g>
-      </svg>
-    );
-  }
-
-  if (preset === 1) {
-    return (
-      <svg className="avatar-art" viewBox="0 0 280 320" fill="none">
-        <rect width="280" height="320" fill="#D7FFB8" />
-        <g className={isSpeaking ? 'duo-talk' : ''}>
-          <path d="M64 320 L84 242 Q140 234 196 242 L216 320 Z" fill="#1CB0F6" />
-          <rect x="94" y="218" width="92" height="30" rx="14" fill="#1899D6" />
-          <circle cx="76" cy="166" r="18" fill="#F3C19D" />
-          <circle cx="204" cy="166" r="18" fill="#F3C19D" />
-          <rect x="82" y="108" width="116" height="118" rx="34" fill="#F3C19D" />
-          <path d="M78 132 C78 72, 202 72, 202 132 L198 116 L82 116 Z" fill="#FF4B4B" />
-          <rect x="74" y="96" width="132" height="26" rx="13" fill="#EA2B2B" />
-          <circle cx="140" cy="68" r="16" fill="#FF4B4B" />
-          <rect x="108" y="132" width="28" height="40" rx="14" fill="#FFFFFF" />
-          <rect x="144" y="132" width="28" height="40" rx="14" fill="#FFFFFF" />
-          <rect x="118" y="142" width="13" height="23" rx="6.5" fill="#58CC02" />
-          <circle cx="117" cy="151" r="4.5" fill="#FFFFFF" />
-          <rect x="154" y="142" width="13" height="23" rx="6.5" fill="#58CC02" />
-          <circle cx="153" cy="151" r="4.5" fill="#FFFFFF" />
-          <circle cx="122" cy="152" r="22" stroke="#333333" strokeWidth="5" fill="none" />
-          <circle cx="158" cy="152" r="22" stroke="#333333" strokeWidth="5" fill="none" />
-          <line x1="144" y1="152" x2="136" y2="152" stroke="#333333" strokeWidth="5" />
-          <path d="M140 164 C135 173, 131 184, 140 184 C149 184, 145 173, 140 164 Z" fill="#C68B63" />
-          {mouth(148, 198, '#6E261E')}
-          <path d="M150 210 Q161 209 163 198" stroke="#C68B63" strokeWidth="4" strokeLinecap="round" fill="none" />
-        </g>
-      </svg>
-    );
-  }
-
-  return (
-    <svg className="avatar-art" viewBox="0 0 280 320" fill="none">
-      <rect width="280" height="320" fill="#DDF4FF" />
-      <g className={isSpeaking ? 'duo-talk' : ''}>
-        <path d="M68 320 L88 242 Q140 234 192 242 L212 320 Z" fill="#FFC800" />
-        <rect x="98" y="218" width="84" height="30" rx="12" fill="#E5A400" />
-        <circle cx="76" cy="166" r="18" fill="#B9764F" />
-        <circle cx="204" cy="166" r="18" fill="#B9764F" />
-        <rect x="82" y="108" width="116" height="118" rx="34" fill="#B9764F" />
-        <path d="M74 128 C70 68, 210 68, 206 128 C180 102, 110 102, 74 128 Z" fill="#222222" />
-        <circle cx="115" cy="86" r="24" fill="#222222" />
-        <circle cx="160" cy="84" r="26" fill="#222222" />
-        <rect x="108" y="132" width="28" height="40" rx="14" fill="#FFFFFF" />
-        <rect x="144" y="132" width="28" height="40" rx="14" fill="#FFFFFF" />
-        <rect x="118" y="142" width="13" height="23" rx="6.5" fill="#3B2314" />
-        <circle cx="117" cy="151" r="4.5" fill="#FFFFFF" />
-        <rect x="154" y="142" width="13" height="23" rx="6.5" fill="#3B2314" />
-        <circle cx="153" cy="151" r="4.5" fill="#FFFFFF" />
-        <path d="M140 163 C135 172, 131 183, 140 183 C149 183, 145 172, 140 163 Z" fill="#7A4528" />
-        {mouth(150, 197, '#4A1812')}
-        <path d="M152 210 Q163 209 165 197" stroke="#8A5232" strokeWidth="4" strokeLinecap="round" fill="none" />
-      </g>
-    </svg>
-  );
+/** One of the ten learner avatars (public/assets/avatars, copied from the prototype's public/avatars). */
+export function PeerAvatar({ preset = 0 }: { preset?: number; isSpeaking?: boolean }) {
+  return <img className="avatar-art" src={`/assets/avatars/avatar-${preset}.webp`} alt="" draggable={false} style={{ objectFit: 'cover', background: AVATAR_BG[preset] }} />
 }

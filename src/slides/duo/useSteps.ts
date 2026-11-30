@@ -39,7 +39,7 @@ export function useSteps(self: string, count: number) {
     }),
     [step, last],
   )
-  useRegisterSlideSteps(steps)
+  useRegisterSlideSteps(steps, { id: self, step })
 
   return preview ? last : step
 }

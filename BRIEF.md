@@ -14,22 +14,24 @@ confidence — is hard to build without losing what makes Duolingo fun.*
 ## Solution: Duolingo Duos (first built as "Duolingo Connect")
 
 *Real speaking practice, without the fear of talking to strangers.* The current prototype is
-Elisa and Ansu's `design/design-check` branch of `Duolingo-PS-2026-CaseComp`. It joins Ansu's
+Elisa and Ansu's `codex/duos-render` branch of `Duolingo-PS-2026-CaseComp`. It joins Ansu's
 Connect app to the live Character Chat call. The slides photograph its latest push
 (README, "The prototype").
 
-**What the current build does** (Nov 29), three ways in from the Connect tab:
+**What the current build does** (Nov 30), three ways in from the Duo Talk tab:
 
-- **Call Lily** (AI): a scripted call with topic chips ("Order like a local", "Weekend
-  plans").
-- **Duos** (a real person): a live, voice-only WebRTC call between two phones. You pick a
-  character, Lily or Zari. Your voice is pitch-shifted on your own device, and only the
-  filtered audio is sent. If the filter stops, the call ends and the mic is released. Each
-  person gets a private role in a shared Mandarin scenario ("Make weekend plans": one has to
-  be home by 8, the other can only meet after 7). "Help me say it" shows hints on your screen
-  only, and "Say it again" asks your partner to repeat. The round is three minutes and ends
-  with XP and a casual phrase to save. The server records no audio. A passcode page guards
-  the hosted demo.
+- **Call Lily** (AI): a branching, scripted call at a boba shop. You pick from replies shown
+  in characters, pinyin and English, and can ask her to say it slower. Finishing a Lily call
+  unlocks the learner call.
+- **Duos** (a real person): a live, voice-only WebRTC call between two phones, unlocked by a
+  Lily call. You appear as your own avatar (ten to pick from) in a Bright, Warm or Deep voice,
+  or your real one. Your voice is pitch-shifted on your own device, and only the filtered
+  audio is sent. If the filter stops, the call ends and the mic is released. Each person gets
+  one private detail in a shared Mandarin scenario ("Make plans for Saturday": one has to be
+  home by 8, the other can only meet after 7). Phrases show on your screen only, and "Say that
+  again?" asks your partner to repeat. The round is three minutes and ends with XP, the
+  phrases from the call to save, a thumbs up or down, and a Report button (not wired up yet).
+  The server records no audio. A passcode page guards the hosted demo.
 - **Rooms** (Super): a paywall and a profile (language, level, what you can help with), then a
   walkable living room where you join one-on-one or group conversations with simulated
   learners.

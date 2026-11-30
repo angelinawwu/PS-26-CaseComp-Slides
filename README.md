@@ -1,8 +1,8 @@
 # Duolingo Duos deck
 
 The web slideshow for our Duolingo case competition pitch. **Duolingo Duos** (first built as Duolingo Connect) lets learners talk
-with Lily (AI), a real learner (a live call, in character), or a whole room. The prototype is
-Elisa and Ansu's, on the `design/design-check` branch of
+with Lily (AI), a real learner (a live call, behind an avatar), or a whole room. The prototype is
+Elisa and Ansu's, on the `codex/duos-render` branch of
 [Duolingo-PS-2026-CaseComp](https://github.com/ansulee1216/Duolingo-PS-2026-CaseComp), and every
 phone on the slides is a photograph of its latest push. The team's research and
 problem statement are in [BRIEF.md](BRIEF.md),
@@ -67,7 +67,7 @@ teammates get the same run sheet on `git pull`.
 ## The prototype
 
 The phone screens on the slides are photographs of the prototype's latest push to
-`design/design-check`, so the deck follows whatever the team last pushed:
+`codex/duos-render`, so the deck follows whatever the team last pushed:
 
 - **`npm run dev` checks GitHub first** (`tools/prototype-check.mjs`). If the prototype has a
   commit the screens weren't shot from, it reshoots them before the deck opens (about a

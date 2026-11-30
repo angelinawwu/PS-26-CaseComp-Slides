@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { decks, slides } from '../slides/registry'
 import { ClipTags } from './ClipTags'
+import { useCompact } from './compact'
 import { EditProvider, useEdit } from './EditContext'
 import { useFullscreen } from './fullscreen'
 import { readSlideIndex, writeSlideIndex } from './hash'
@@ -8,6 +9,7 @@ import { KeepPanel } from './KeepPanel'
 import { KeepProvider, useKeep } from './KeepContext'
 import { NotesPanel } from './NotesPanel'
 import { SlidePresence } from './SlidePresence'
+import { ScriptView } from './ScriptView'
 import { SlideRoute } from './SlideRoute'
 import { SlideAdvance, SlideInert, SlideStepsProvider, useSlideSteps } from './SlideStepsContext'
 import { Stage } from './Stage'
@@ -29,7 +31,9 @@ function DeckInner() {
   const { mode, toggleMode } = useEdit()
   const fullscreen = useFullscreen()
   const toggleFullscreen = fullscreen.toggle
-  const editing = mode === 'edit'
+  // On an upright phone the script takes the notes panel's place.
+  const compact = useCompact()
+  const editing = mode === 'edit' && !compact
   const slide = slides[index]
   const last = slides.length - 1
   const busy = keepOpen
@@ -162,7 +166,7 @@ function DeckInner() {
   if (!slide) return null
 
   return (
-    <div className={editing ? 'deck is-edit' : 'deck'}>
+    <div className={compact ? 'deck is-compact' : editing ? 'deck is-edit' : 'deck'}>
       <div className="deck-view" ref={view}>
         {/* While the cut is open the slide takes no input at all. */}
         <SlideInert inert={busy}>
@@ -199,8 +203,10 @@ function DeckInner() {
           {slide.title}, {hidden.has(slide.id) ? 'hidden' : `${place} of ${kept}`}
         </p>
 
-        <SlideRoute index={index} disabled={busy} onPick={go} />
+        {!compact && <SlideRoute index={index} disabled={busy} onPick={go} />}
       </div>
+
+      {compact && <ScriptView index={index} onPick={go} />}
 
       <KeepPanel open={keepOpen} currentId={slide.id} onOpenChange={setKeepOpen} />
 
@@ -246,7 +252,7 @@ function DeckInner() {
         <span>{DECK_LABEL[DECK_NAME]}</span>
       </button>
 
-      {editing ? (
+      {compact ? null : editing ? (
         <NotesPanel
           slide={slide}
           position={`${DECK_LABEL[DECK_NAME]} · ${hidden.has(slide.id) ? `slide ${index + 1}, hidden` : `slide ${place} of ${kept}`}`}

@@ -15,6 +15,8 @@ import { cx } from './primitives'
 export type Screen =
   | 'home'
   | 'lily'
+  | 'lily-recap'
+  | 'identity'
   | 'safety'
   | 'duos-lobby'
   | 'duos-call'

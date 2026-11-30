@@ -137,55 +137,21 @@ export function Bubble({
 }
 
 /**
- * The owl: our own drawing in Duo's colours, not Duolingo's artwork. Swap in
- * the real mascot from Duolingo's brand kit if they share it.
+ * The owl: Duolingo's Duo artwork, fitted into a size × size box and sat on
+ * its bottom edge, so slides place it as they did the old square drawing.
+ * `look` is kept for callers; the artwork has one gaze.
  */
-export function Owl({ size = 320, look = 'ahead', className, style }: { size?: number; look?: 'ahead' | 'left' | 'right' | 'up'; className?: string; style?: CSSProperties }) {
-  const [dx, dy] = { ahead: [0, 0], left: [-6, 1], right: [6, 1], up: [0, -6] }[look]
+export function Owl({ size = 320, className, style }: { size?: number; look?: 'ahead' | 'left' | 'right' | 'up'; className?: string; style?: CSSProperties }) {
   return (
-    <svg
+    <img
       className={cx('owl', className)}
-      style={style}
+      style={{ objectFit: 'contain', objectPosition: '50% 100%', ...style }}
+      src="/assets/brand/duo.png"
       width={size}
       height={size}
-      viewBox="0 0 200 200"
-      role="img"
-      aria-label="Owl"
-    >
-      {/* Feet, behind the body. */}
-      <g fill="var(--fox)">
-        <ellipse cx="78" cy="188" rx="15" ry="8" />
-        <ellipse cx="122" cy="188" rx="15" ry="8" />
-      </g>
-      {/* Body with ear tufts: short, soft points, not a cat's ears. */}
-      <path
-        d="M36 78 C34 46 46 32 58 29 C58 22 60 15 66 10 C74 15 81 21 86 26 C95 24 105 24 114 26 C119 21 126 15 134 10 C140 15 142 22 142 29 C154 32 166 46 164 78 L166 136 C166 170 140 186 100 186 C60 186 34 170 34 136 Z"
-        fill="var(--feather)"
-      />
-      {/* Wings. */}
-      <g fill="var(--feather-lip)">
-        <path d="M34 104 C18 118 18 146 34 160 C40 146 40 120 34 104 Z" />
-        <path d="M166 104 C182 118 182 146 166 160 C160 146 160 120 166 104 Z" />
-      </g>
-      {/* Belly. */}
-      <ellipse cx="100" cy="146" rx="46" ry="34" fill="var(--mask)" />
-      {/* Eyes: big and almost touching, the way Duo looks at you. */}
-      <g fill="#fff">
-        <circle cx="70" cy="80" r="30" />
-        <circle cx="130" cy="80" r="30" />
-      </g>
-      <g fill="var(--eel)">
-        <circle cx={74 + dx} cy={83 + dy} r="15" />
-        <circle cx={126 + dx} cy={83 + dy} r="15" />
-      </g>
-      <g fill="#fff">
-        <circle cx={79 + dx} cy={77 + dy} r="5" />
-        <circle cx={131 + dx} cy={77 + dy} r="5" />
-      </g>
-      {/* Beak. */}
-      <path d="M86 104 C92 98 108 98 114 104 L103 122 C101 125 99 125 97 122 Z" fill="var(--fox)" />
-      <path d="M86 104 C92 98 108 98 114 104 C108 108 92 108 86 104 Z" fill="var(--bee)" />
-    </svg>
+      alt="Duo"
+      draggable={false}
+    />
   )
 }
 
