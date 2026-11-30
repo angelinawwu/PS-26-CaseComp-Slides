@@ -16,8 +16,7 @@ everything else is spoken from here. Same conventions as the svsd and DESMA 141 
 **The shape:** start blunt, find the one moment Duolingo never practices (the freeze), back it
 with evidence, and state the problem. Show why every option today is **missing a piece**:
 it's **unsafe**, **unstructured**, or **empty**. Then answer each gap in turn: the product
-answers unsafe and unstructured. Then Growth opens on the **three-step launch**, and each slide
-after it is one of those steps; Duolingo's crowd answers empty. Show how it's built and how AI
+answers unsafe and unstructured. Then Growth answers empty: Duolingo already has the crowd. It lays out a **three-step launch**, and each slide after it is one of those steps. Show how it's built and how AI
 built it, make the **ask**, and close on the callback before the live demo.
 
 **The demo is its own section, after this talk.** The slides don't drive the prototype. Each
@@ -29,8 +28,8 @@ update themselves" below).
 
 | Criterion | Where |
 | --- | --- |
-| Value prop & insights | The freeze and the evidence (8–10), why a real person (13), the landscape (14), the edge (21), the channels (22–25) |
-| MVP scope & feature execution | The features (15–17), built vs. at launch (18), each fear answered (19), the launch and targets (20, 26) |
+| Value prop & insights | The freeze and the evidence (8–10), why a real person (13), the landscape (14), the edge (20), the channels (22–25) |
+| MVP scope & feature execution | The features (15–17), built vs. at launch (18), each fear answered (19), the launch and targets (21, 26) |
 | Technical fluency | Under the hood (27), how we built it in Cursor (28), the self-updating deck (29) |
 | Pitch delivery | The story arc, the ask (30), the callback (31), and the live demo after |
 
@@ -309,128 +308,128 @@ you can see ("I'll sound stupid."); Three minutes, then done ("I don't have time
 ## Growth · Annabella (2:35)
 
 *(The growth unit follows the team's go-to-market doc, `Duolingo Product Marketing
-Overview.pdf`. It opens on the plan, and every slide after it is one of the plan's steps.)*
+Overview.pdf`. It opens on why Duolingo can win this, then the three-step plan, then one slide
+per step. Each step's slide says "Step N" in its kicker, so the room can follow the map.)*
 
-### 20 · Launch in three phases · Annabella (0:25)
-**On the slide:** "Growth · Launch." "Launch in three *phases*," "From the app, to the airport,
-to a daily habit." Duo's progress bar with three stops, filling one per click: Beta (30+ day
-streaks, and their friends), Launch week (Booths open, creators livestream), After launch
-(Conversation streaks and quests).
+### 20 · Duolingo already has the crowd · Annabella (0:25)
+**On the slide:** "Growth · Why Duolingo." "Duolingo already has the *crowd*," "A talking app
+only works if someone's there to talk to." Three numbers, one per click: 64.9M people learn
+every day (Someone at your level is always online); 13.1M already pay (Rooms gives them one
+more reason to); Lily already talks (Duolingo's AI can already hold a call). Source: Duolingo
+Q3 2026 shareholder letter.
 
-> Here's how Duos launches, in three steps. First, a beta inside the app, for learners on a
-> 30-day streak, and a friend each.
-
-**[CLICK]**
-
-> Second, launch week: the booths open, and creators livestream them.
-
-**[CLICK]**
-
-> Third, a habit: conversation streaks and weekly quests keep people coming back.
+> Every app for practicing conversation has the same problem: you open it, and there's nobody
+> at your level to talk to. Duolingo doesn't have that problem. Almost 65 million people use it
+> every day.
 
 **[CLICK]**
 
-### 21 · Only Duolingo can fill the room · Annabella (0:25)
-**On the slide:** "Growth · The edge." "Only Duolingo can *fill the room*," "Talking apps die
-when nobody's online at your level." Three numbers, one per click: 64.9M learners, every day;
-13.1M paying subscribers; Lily already talks. Source: Duolingo Q3 2026 shareholder letter.
-
-> Step one only works if the room is full, and that's the gap that kills talking apps. Duolingo
-> has almost 65 million learners every day.
+> Thirteen million already pay for it, and Rooms gives them one more reason to.
 
 **[CLICK]**
 
-> Thirteen million already pay, and Rooms gives them a reason to go Super.
+> And Duolingo's AI, Lily, can already hold a voice call. We're building on what's there.
 
 **[CLICK]**
 
-> And Lily's AI already exists. We build on what Duolingo has.
+### 21 · Launch in three steps · Annabella (0:25)
+**On the slide:** "Growth · The plan." "Launch in three *steps*," "Meet learners right before
+they need to speak." Duo's progress bar with three stops, filling one per click: In the app
+(Duo invites you after a lesson), At the airport (Call booths, filmed and shared), Through
+partners (Schools, airlines, cities).
+
+> Here's how people find Duos, in three steps. One: inside the app, starting with a beta for
+> people on a 30-day streak.
 
 **[CLICK]**
 
-### 22 · Ask right after a lesson · Annabella (0:20)
-**On the slide:** "Growth · In the app." "Ask right after a *lesson*," "When the words are
-fresh." Two perks: DuoConnect badge (For early callers), 2× XP (On your first three calls). Duo
-says "Now say it out loud!"
+> Two: launch week, at the airport, with call booths that people film and share.
 
-> And step one starts inside the app. Right after you finish a lesson, or a chat with Lily, Duo
-> asks you to say it out loud to a real person. That's when the words are fresh and you feel
-> most ready. To make the first yes easy: an early-caller badge, and double XP on your first
-> three calls.
+**[CLICK]**
 
-*(The why, if there's a beat: these are learners we already have, so reaching them costs
-nothing, and badges and XP are what they already play for.)*
+> Three: after launch, partners who already reach people right before they travel.
+
+**[CLICK]**
+
+### 22 · Duo invites you after a lesson · Annabella (0:20)
+**On the slide:** "Step 1 · In the app." "Duo invites you after a *lesson*," "To a real call,
+while the words are fresh." Two perks: A badge (For your first call), Double XP (On your first
+three calls). Duo says "Now say it out loud!"
+
+> Step one. When you finish a lesson, Duo invites you to a real call, while the words are still
+> fresh. These are people already in the app, so reaching them is free. And to get that first
+> yes: a badge for your first call, and double XP on your first three.
 
 **[CLICK]**
 
 ### 23 · Duos booths at the airport · Annabella (0:20)
-**On the slide:** "Duos booths at the *airport*," "Turn your layover into a conversation." "~20
-booths, all linked." The team's booth mockup.
+**On the slide:** "Step 2 · At the airport." "Duos booths at the *airport*," "Pick up the
+phone, talk to a learner at another airport." "~20 booths, all linked." The team's booth
+mockup.
 
-> Step two takes it where people need a language most: airports. Pick up the phone at your
-> gate, and you're talking to a traveller at another airport. Scan the QR code to log in, or
-> make an account right there, and both your avatars come up on the booth's screen. Twenty
-> booths, all linked, so someone is always on. Travellers have time to kill, they're about to
-> need the language, and a green phone booth in a terminal is something people stop and film.
-
-**[CLICK]**
-
-### 24 · Made to be shared · Annabella (0:20)
-**On the slide:** "Growth · Social." "Made to be *shared*," "A first call is great to watch." A
-creator's split screen: two learners, live. On the click: #SpeakYourStreak, #LearnBetterInDuos.
-
-> Which is the point. We partner with travel vloggers and language creators to film
-> split-screen reactions: after years on Duolingo, how well can they actually talk?
+> Step two: airports. Each booth is a phone. You scan in, pick up, and you're talking to a
+> learner in a booth at another airport. About twenty booths, all linked, so someone's always
+> on the other end. Travellers have time to kill, and they're about to need the language.
 
 **[CLICK]**
 
-> Then everyone else posts their own: booth clips and milestone cards, under
-> #SpeakYourStreak. Social is where Duolingo already wins, and a first call is great to watch:
-> the freeze, then the moment it works.
+### 24 · Creators film their first call · Annabella (0:20)
+**On the slide:** "Step 2 · Online." "Creators film their *first call*," "Then everyone posts
+their own." A creator's split screen: two learners, live. On the click: #SpeakYourStreak.
+
+> A bright green phone booth in an airport is something people film. So at launch, we partner with
+> travel and language creators to film their first call: after years of Duolingo, can they
+> actually talk?
 
 **[CLICK]**
 
-### 25 · Partners along the trip · Annabella (0:20)
-**On the slide:** "Growth · Partners." "Partners along the *trip*," "Each one reaches you right
-before you need to speak." Duo's progress bar with four stops, one per click: Campus (Before
-you go), Airlines (On the way), Tourism boards (When you land), Festivals (While you're there).
-
-> Last, partners, in the order a trip meets you. Before you go: study abroad programs and
-> university language departments.
+> Then everyone posts their own, under #SpeakYourStreak. A first call is fun to watch: the
+> freeze, then the moment it works.
 
 **[CLICK]**
 
-> On the way: airlines, with pre-flight emails and Duos in the in-flight entertainment.
+### 25 · Partners who reach travelers · Annabella (0:20)
+**On the slide:** "Step 3 · Through partners." "Partners who reach *travelers*," "Each one
+reaches people right before they need to speak." Duo's progress bar with four stops, one per
+click: Study abroad (Before you go), Airlines (On the way), Tourism boards (When you land),
+Festivals (While you're there).
+
+> Step three: partners, in the order a trip meets you. Before you go: study abroad offices.
 
 **[CLICK]**
 
-> When you land: tourism boards, with a speaking challenge for each city.
+> On the way: airlines, in the pre-flight email and the seatback screen.
 
 **[CLICK]**
 
-> And while you're there: cultural festivals and international events. Every one of them
-> already reaches people right before they need to speak, so we don't have to go find them.
+> When you land: tourism boards, with a speaking challenge for their city.
+
+**[CLICK]**
+
+> And while you're there: festivals and events. They already reach these people, so we don't
+> have to.
 
 **[CLICK]**
 
 ### 26 · How we'd know it works · Annabella (0:25)
-**On the slide:** one target per click. Activate: "7 days" to a first call. Retain: "3+" calls
-in the first month. Learn: "½" the hints by your fifth call. Stay safe: "<1%" of calls
-reported.
+**On the slide:** one target per click. They try it: "7 days" from sign-up to a first call.
+They come back: "3+" calls in the first month. They improve: "50%" fewer hints by the fifth
+call. It's safe: "<1%" of calls reported.
 
-> A first call within seven days,
-
-**[CLICK]**
-
-> three or more calls in the first month,
+> How we'd know it works. People try it: a first call within seven days of signing up.
 
 **[CLICK]**
 
-> half the hints by your fifth call, which means you're speaking on your own,
+> They come back: three or more calls in the first month.
 
 **[CLICK]**
 
-> and fewer than one percent of calls reported. Safety is a metric, not a promise.
+> They improve: half as many hints by their fifth call, so they're speaking on their own.
+
+**[CLICK]**
+
+> And it's safe: fewer than one percent of calls reported. Safety is a number we track, not
+> a promise.
 
 **→ Elisa** **[CLICK]** *(new unit: Built with AI)*
 
