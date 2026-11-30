@@ -14,7 +14,7 @@ confidence — is hard to build without losing what makes Duolingo fun.*
 ## Solution: Duolingo Duos (first built as "Duolingo Connect")
 
 *Real speaking practice, without the fear of talking to strangers.* The current prototype is
-Elisa and Ansu's `codex/duos-render` branch of `Duolingo-PS-2026-CaseComp`. It joins Ansu's
+Elisa and Ansu's `design/design-check` branch of `Duolingo-PS-2026-CaseComp`. It joins Ansu's
 Connect app to the live Character Chat call. The slides photograph its latest push
 (README, "The prototype").
 
@@ -114,8 +114,8 @@ Sources for the numbers and claims the story deck now makes:
 - **The prototype's architecture** (Under the hood): `public/app.js` (AudioWorklet filter,
   WebRTC), `public/voice.js` (the pitch shift), `server.js` (matching, STUN/TURN, passcode),
   `verification/RESULTS.md` (19 automated checks).
-- **AI tools** (AI slide): Elisa's branches are `codex/*`; Ansu's MVP commit carries a Claude
-  Code session; the design tool and the design-check restyle are Claude Code commits.
+- **AI tools** (AI slide): the deck credits Cursor and its agent for the prototype and the
+  design tool; the screenshot is the prototype open in Cursor with Grok.
 
 ## Go-to-market (the team's GTM doc)
 
