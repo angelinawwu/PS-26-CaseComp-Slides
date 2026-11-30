@@ -241,6 +241,10 @@ export function Why() {
           <span className="why-sub">Slang, humour, and someone counting on you.</span>
         </span>
       </Appear>
+      {/* Duolingo's own art: the culture a language comes with, which only people pass on. */}
+      <Appear on={step > 0} delay={160} className="art why-art">
+        <img src="/assets/art/lunar-new-year.png" alt="" />
+      </Appear>
     </Field>
   )
 }

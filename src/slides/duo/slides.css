@@ -300,6 +300,13 @@
   color: var(--hare);
 }
 
+/* Sits on the bottom edge: the drawing is cut off there. */
+.why-art {
+  left: 1520px;
+  top: 749px;
+  width: 320px;
+}
+
 /* ---------- how a call works ---------- */
 
 .call-step {
