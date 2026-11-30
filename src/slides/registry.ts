@@ -62,8 +62,8 @@ const pitch: SlideDef[] = [
   { id: 'growth', title: 'Duos booths at the airport', Component: Booths },
   { id: 'channels', title: 'Then, wherever travellers are', Component: Channels },
   { id: 'launch', title: 'Launch in three phases', Component: Launch },
-  { id: 'next', title: 'One on one first, then groups', Component: Next },
   { id: 'measure', title: 'How we’d know it works', Component: Measure },
+  { id: 'next', title: 'One on one first, then groups', Component: Next },
 
   { id: 'ending', title: 'Thank you', Component: Ending },
 ]
@@ -97,8 +97,8 @@ const story: SlideDef[] = [
   { id: 'growth', title: 'Duos booths at the airport', Component: Booths },
   { id: 'channels', title: 'Then, wherever travellers are', Component: Channels },
   { id: 'launch', title: 'Launch in three phases', Component: Launch },
-  { id: 'next', title: 'One on one first, then groups', Component: Next },
   { id: 'measure', title: 'How we’d know it works', Component: Measure },
+  { id: 'next', title: 'One on one first, then groups', Component: Next },
 
   { id: 'talks-back', title: 'Language learning talks back', Component: TalksBack },
   { id: 'ending', title: 'Thank you', Component: Ending },
