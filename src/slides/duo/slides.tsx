@@ -313,7 +313,7 @@ export function Safety() {
   return (
     <Field>
       <Head kicker="Solution · Duo Guardian" color="macaw" title="Safe by design" width={900}>
-        <p>Talking to strangers is the biggest barrier. Here’s how we remove it.</p>
+        <p>Safety comes first. Talking to strangers is the biggest barrier, so we remove it.</p>
       </Head>
       <ul className="guardian">
         {GUARDIAN.map((item, i) => (
