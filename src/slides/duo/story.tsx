@@ -152,6 +152,9 @@ export function Fear() {
         <br />
         is scarier.
       </Appear>
+      <Appear on={step > 0} delay={500} as="p" className="fear-source">
+        About 1 in 3 language learners has real language anxiety. (Horwitz, 2001)
+      </Appear>
     </Field>
   )
 }

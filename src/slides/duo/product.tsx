@@ -46,13 +46,14 @@ export function FeatureLily() {
   return (
     <Field>
       <Head kicker="Features · 1 of 3" color="cardinal" title={<>Warm up with <em>Lily</em></>} width={820}>
-        <p>Our AI partner. Nobody is listening yet.</p>
+        <p>Nobody is listening yet.</p>
       </Head>
       <Points
         items={[
           { title: 'Always available', glyph: 'clock' },
-          { title: 'Real slang, at natural speed', glyph: 'chat' },
           { title: 'Topic chips when you’re stuck', glyph: 'bolt' },
+          { title: 'Scripted in the prototype', glyph: 'chat' },
+          { title: 'At launch: Max’s Video Call AI', glyph: 'spark' },
         ]}
       />
       <InTheDemo />
@@ -128,12 +129,12 @@ const AT_LAUNCH: Point[] = [
 export function SafeByDesign() {
   return (
     <Field>
-      <Head kicker="Design · Safety" color="humpback" title="Safe by design" width={900}>
-        <p>The biggest barrier, so it came first.</p>
+      <Head kicker="Product · Safety" color="cardinal" title="Safe by design" width={900}>
+        <p>The biggest barrier, so we built it first.</p>
       </Head>
       <div className="safe-cols">
         <div>
-          <p className="safe-label" style={hue('humpback')}>
+          <p className="safe-label" style={hue('cardinal')}>
             In the prototype
           </p>
           <Points items={BUILT} top={0} className="safe-list" />
@@ -149,45 +150,15 @@ export function SafeByDesign() {
 }
 
 /**
- * The flow as a climb: each rung adds one new kind of pressure, so nobody goes
- * from tapping tiles to a room of strangers in one step.
- */
-const LADDER: { title: string; body: string; color: 'beetle' | 'feather' | 'macaw' }[] = [
-  { title: 'Lily', body: 'Nobody is listening', color: 'beetle' },
-  { title: 'Duos', body: 'One person, in character', color: 'feather' },
-  { title: 'Rooms', body: 'A crowd, when you’re ready', color: 'macaw' },
-]
-
-export function Ladder() {
-  const step = useSteps('ladder', LADDER.length)
-  return (
-    <Field>
-      <Head kicker="Design · The flow" color="humpback" title={<>A ladder, not a <em>leap</em></>} width={1100}>
-        <p>Each step adds one new kind of pressure.</p>
-      </Head>
-      <div className="ladder">
-        {LADDER.map((rung, i) => (
-          <Appear key={rung.title} on={step >= i} className="rung" style={{ ...hue(rung.color), left: 420 * i, top: 300 - 150 * i }}>
-            <span className="lesson-node">{i + 1}</span>
-            <span className="lesson-label">{rung.title}</span>
-            <p className="rung-body">{rung.body}</p>
-          </Appear>
-        ))}
-      </div>
-    </Field>
-  )
-}
-
-/**
- * The live call, annotated: four choices that each take some of the fear out.
- * Each click adds a choice and drops its number on the screen it shapes.
- * Marker positions are fractions of the photographed phone.
+ * The live call, annotated: each fear a learner told us about, and the choice
+ * that answers it. Each click adds one and drops its number on the screen it
+ * shapes. Marker positions are fractions of the photographed phone.
  */
 const STAKES: { title: string; body: string; x: number; y: number }[] = [
-  { title: 'A character, not a camera', body: 'Mistakes feel like Lily’s, not yours.', x: 0.5, y: 0.25 },
-  { title: 'Half the plan each', body: 'Private roles give you a reason to talk.', x: 0.01, y: 0.45 },
-  { title: 'Help only you can see', body: 'Asking for a phrase never shows.', x: 0.01, y: 0.61 },
-  { title: 'Three minutes, then done', body: 'Short enough to say yes to.', x: 0.99, y: 0.1 },
+  { title: 'A character, not a camera', body: '“They’ll see me.”', x: 0.5, y: 0.3 },
+  { title: 'Half the plan each', body: '“I won’t know what to say.”', x: 0.01, y: 0.55 },
+  { title: 'Help only you can see', body: '“I’ll sound stupid.”', x: 0.01, y: 0.7 },
+  { title: 'Three minutes, then done', body: '“I don’t have time.”', x: 0.99, y: 0.18 },
 ]
 
 export function Stakes() {
@@ -195,8 +166,8 @@ export function Stakes() {
   const width = 400
   return (
     <Field>
-      <Head kicker="Design · The call" color="humpback" title={<>Built to lower the <em>stakes</em></>} width={1000} />
-      <ol className="stakes" style={hue('humpback')}>
+      <Head kicker="Product · The call" color="cardinal" title={<>Every fear, <em>designed out</em></>} width={1000} />
+      <ol className="stakes" style={hue('cardinal')}>
         {STAKES.map((item, i) => (
           <Appear as="li" key={item.title} on={step >= i}>
             <span className="how-n">{i + 1}</span>
@@ -207,7 +178,7 @@ export function Stakes() {
           </Appear>
         ))}
       </ol>
-      <div className="stakes-phone" style={{ width, ...hue('humpback') }}>
+      <div className="stakes-phone" style={{ width, ...hue('cardinal') }}>
         <Phone screen="duos-call" width={width} />
         {STAKES.map((item, i) => (
           <Appear key={item.title} on={step >= i} draw className="stakes-pin" style={{ left: `${item.x * 100}%`, top: `${item.y * 100}%` }}>
@@ -219,53 +190,115 @@ export function Stakes() {
   )
 }
 
-export function Native() {
+// ---------------------------------------------------------------- Built with AI
+
+/**
+ * How a Duos call is built (the prototype's public/app.js, voice.js and
+ * server.js): the voice is filtered on the phone, audio goes phone to phone,
+ * and the server only matches. Each click adds a piece.
+ */
+export function UnderTheHood() {
+  const step = useSteps('hood', 3)
   return (
     <Field>
-      <Head kicker="Design · Fit" color="humpback" title={<>Feels like Duolingo, <em>because it is</em></>} width={900} />
-      <Points
-        top={420}
-        items={[
-          { title: 'A tab next to Learn, not a new app', glyph: 'chat' },
-          { title: 'Duo’s buttons, colours, type and sounds', glyph: 'heart' },
-          { title: 'Ends like a lesson: XP and a phrase', glyph: 'bolt' },
-          { title: 'Streak, gems and hearts stay in view', glyph: 'flame' },
-        ]}
-      />
-      <Phone screen="duos-recap" width={330} className="native-back" />
-      <Phone screen="home" width={370} className="native-front" />
+      <Head kicker="Built with AI · Under the hood" color="beetle" title={<>Your real voice <em>never leaves your phone</em></>} width={1600} />
+      <div className="hood" style={hue('beetle')}>
+        <Card className="hood-phone">
+          <p className="ai-area">Your phone</p>
+          <h3>Mic → voice filter</h3>
+          <p>An AudioWorklet shifts your pitch to Lily’s or Zari’s, on the device.</p>
+        </Card>
+        <div className="hood-wire">
+          <p>
+            <b>Encrypted audio, phone to phone</b>
+            WebRTC; only the filtered track is sent
+          </p>
+          <span className="hood-arrow" />
+        </div>
+        <Card className="hood-peer">
+          <p className="ai-area">Partner’s phone</p>
+          <h3>Hears Lily, not you</h3>
+          <p>A 3-minute round, private roles, then XP for both.</p>
+        </Card>
+        <Appear on={step >= 1} className="hood-server">
+          <Card>
+            <p className="ai-area">Our server</p>
+            <h3>Only does matchmaking</h3>
+            <p>Pairs you and deals the roles. It never touches audio, so nothing is recorded.</p>
+          </Card>
+        </Appear>
+        <Appear on={step >= 2} className="hood-watchdog">
+          <Card color="cardinal">
+            <p className="ai-area">Watchdog</p>
+            <h3>Filter stops? The call ends</h3>
+            <p>It never falls back to your real voice.</p>
+          </Card>
+        </Appear>
+      </div>
     </Field>
   )
 }
 
-// ---------------------------------------------------------------- Built with AI
-
-/** Where AI did real work, across every part of the case. Each card names its discipline. */
-const AI_WORK: { area: string; title: string; body: string; glyph: GlyphName }[] = [
-  { area: 'Research', title: 'Meetings into decisions', body: 'AI notes turned our calls into a brief.', glyph: 'chat' },
-  { area: 'Engineering', title: 'An agent built the live call', body: 'Codex wrote the voice filter and matching.', glyph: 'mic' },
-  { area: 'Design', title: 'Characters on demand', body: 'Image models drew Lily and Zari.', glyph: 'mask' },
-  { area: 'Marketing', title: 'A booth before a budget', body: 'The airport booth is an AI mockup.', glyph: 'plane' },
-  { area: 'Testing', title: 'Robots test every call', body: 'Two browsers, fake mics, pitch measured.', glyph: 'shield' },
-  { area: 'Story', title: 'This deck', body: 'Claude Code built it in Duo’s style.', glyph: 'spark' },
+/**
+ * Where AI did real work, one tool per click, each with a screenshot of it in
+ * use. The list names the tool and the job; the screenshot is the proof.
+ */
+const AI_WORK: { area: string; tool: string; body: string; shot: string; alt: string; fit?: 'contain'; focus?: string }[] = [
+  {
+    area: 'Engineering',
+    tool: 'Cursor',
+    body: 'Its agent built two working prototypes on day one, and a robot call test with 19 checks.',
+    shot: '/assets/ai/cursor.jpg',
+    alt: 'The prototype open in Cursor on browser-check.mjs, its agent panel beside it',
+  },
+  {
+    area: 'Design',
+    tool: 'Our own design tool',
+    body: 'Built in Cursor: click anything, restyle it, and it saves to the code.',
+    shot: '/assets/ai/design-tool.jpg',
+    alt: 'The prototype with the team’s design panel open, editing a card’s classes',
+    focus: 'right center',
+  },
+  {
+    area: 'Research',
+    tool: 'Granola',
+    body: 'Our Nov 19 call became the decisions: the name, 1:1 first, rooms later.',
+    shot: '/assets/ai/granola.jpg',
+    alt: 'Granola’s AI notes from the Nov 19 meeting on Duos feature design and go-to-market',
+  },
+  {
+    area: 'Art',
+    tool: 'Nano Banana',
+    body: 'Generated the airport booth you just saw.',
+    shot: '/assets/growth/booth.jpg',
+    alt: 'The AI-generated Duolingo call booth in an airport',
+    fit: 'contain',
+  },
 ]
 
 export function AiTeam() {
+  const step = useSteps('ai-team', AI_WORK.length)
   return (
     <Field>
       <Head kicker="Built with AI" color="beetle" title={<>AI was our <em>fifth teammate</em></>} width={1400} />
-      <div className="ai-grid">
+      <ol className="ai-list" style={hue('beetle')}>
         {AI_WORK.map((item, i) => (
-          <Appear key={item.title} delay={60 * i}>
-            <Card className="ai-card">
-              <Glyph name={item.glyph} size={52} />
-              <p className="ai-area" style={hue('beetle')}>
-                {item.area}
-              </p>
-              <h3>{item.title}</h3>
-              <p>{item.body}</p>
-            </Card>
+          <Appear as="li" key={item.tool} on={step >= i} className={cx(step === i && 'is-current')}>
+            <p className="ai-area">{item.area}</p>
+            <b>{item.tool}</b>
+            <span>{item.body}</span>
           </Appear>
+        ))}
+      </ol>
+      <div className="ai-shot">
+        {AI_WORK.map((item, i) => (
+          <img
+            key={item.tool}
+            src={item.shot}
+            alt={item.alt}
+            className={cx(step === i && 'is-on', item.fit === 'contain' && 'is-contain')}
+            style={{ objectPosition: item.focus }}
+          />
         ))}
       </div>
     </Field>

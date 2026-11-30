@@ -2,7 +2,7 @@
  * Pulls the latest Duos prototype from GitHub and photographs it for the slides.
  *
  * 1. Clones (or fetches) the prototype repo into .prototype/ and checks out the
- *    newest commit on PROTOTYPE_REF (codex/duos-render by default), so the
+ *    newest commit on PROTOTYPE_REF (design/design-check by default), so the
  *    slides follow whatever the team last pushed.
  * 2. Builds its Connect frontend and starts its server on a spare port. The
  *    server is what pairs a live Duos call, so this needs it running.
@@ -24,7 +24,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 export const REPO = 'https://github.com/ansulee1216/Duolingo-PS-2026-CaseComp.git'
-export const REF = process.env.PROTOTYPE_REF ?? 'codex/duos-render'
+export const REF = process.env.PROTOTYPE_REF ?? 'design/design-check'
 const DIR = fileURLToPath(new URL('../.prototype/', import.meta.url))
 const OUT = fileURLToPath(new URL('../public/assets/connect/', import.meta.url))
 
@@ -133,12 +133,14 @@ let server = await serve(3107, 180)
   await shot(page, 'paywall', 700)
   await page.getByRole('button', { name: 'Try 1 week for free' }).click()
   await shot(page, 'room-setup', 900)
-  await page.getByRole('button', { name: 'Enter the living room' }).click()
+  await page.getByRole('button', { name: 'Enter room' }).click()
   await shot(page, 'room', 5000)
   await page.reload()
   await dress(page)
 
-  await page.getByRole('button', { name: /safety/i }).last().click()
+  await page.getByRole('button', { name: 'How we keep calls safe' }).click()
+  // The card sits low on home, and the tab keeps that scroll; start at the top.
+  await page.evaluate(() => document.querySelectorAll('*').forEach((el) => (el.scrollTop = 0)))
   await shot(page, 'safety', 800)
   await page.context().close()
 }
@@ -152,7 +154,7 @@ let server = await serve(3107, 180)
   await fa.getByText('Waiting for a partner…', { exact: true }).waitFor()
   await fb.locator('[data-character="Zari"]').click()
   await fb.locator('#find').click()
-  for (const f of [fa, fb]) await f.getByText('Connected · both voices filtered', { exact: true }).waitFor({ timeout: 30_000 })
+  for (const f of [fa, fb]) await f.getByText(/^Connected\./).waitFor({ timeout: 30_000 })
   await fa.locator('#help').click()
   await fa.locator('#partner.speaking').waitFor({ timeout: 15_000 }).catch(() => {})
   await shot(a, 'duos-call', 1500)

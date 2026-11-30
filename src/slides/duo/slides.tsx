@@ -1,4 +1,5 @@
-import { LilyAvatar, PeerAvatar, TeamAvatar, type TeamMember } from './avatars'
+import type { CSSProperties } from 'react'
+import { PeerAvatar } from './avatars'
 import { LiveConnect, Phone, type Screen } from './connect'
 import { Appear, Bubble, Card, Chip, cx, Field, Glyph, Head, hue, Owl, type Hue } from './primitives'
 import { useSteps } from './useSteps'
@@ -14,12 +15,12 @@ import './slides.css'
 
 // ---------------------------------------------------------------- Intro
 
-/** Edit to the real team. Colours run in Duo's order, one per person. */
-const TEAM: { name: string; role: string; color: Hue; avatar: TeamMember }[] = [
-  { name: 'Angelina', role: 'Product design', color: 'feather', avatar: 'angelina' },
-  { name: 'Annabella', role: 'Product growth', color: 'macaw', avatar: 'annabella' },
-  { name: 'Elisa', role: 'Product management', color: 'fox', avatar: 'elisa' },
-  { name: 'Ansu', role: 'Product management', color: 'beetle', avatar: 'ansu' },
+/** Each card takes its colour from the background in that person's avatar. */
+const TEAM: { name: string; role: string; color: string; avatar: string }[] = [
+  { name: 'Angelina', role: 'Product design', color: '#d55da5', avatar: '/assets/team/angelina.jpg' },
+  { name: 'Annabella', role: 'Product growth', color: '#faa3d6', avatar: '/assets/team/annabella.jpg' },
+  { name: 'Elisa', role: 'Product management', color: '#43b488', avatar: '/assets/team/elisa.jpg' },
+  { name: 'Ansu', role: 'Product management', color: '#2661ad', avatar: '/assets/team/ansu.jpg' },
 ]
 
 export function Cover() {
@@ -49,7 +50,7 @@ export function Cover() {
       </Appear>
       {/* Who you could be talking to: Lily (AI) and a real learner, as Duos draws them. */}
       <div className="cover-tile cover-lily">
-        <LilyAvatar isCardIcon />
+        <img className="lily-art" src="/assets/art/lily.png" alt="" />
       </div>
       <div className="cover-tile cover-peer">
         <PeerAvatar preset={0} />
@@ -66,8 +67,8 @@ export function Team() {
         {TEAM.map((person, i) => (
           <Appear key={person.name} delay={60 * i}>
             <Card className="team-card">
-              <span className="team-avatar" style={hue(person.color)}>
-                <TeamAvatar who={person.avatar} />
+              <span className="team-avatar" style={{ '--hue': person.color } as CSSProperties}>
+                <img src={person.avatar} alt="" />
               </span>
               <h3>{person.name}</h3>
               <p>{person.role}</p>
@@ -217,12 +218,12 @@ export function Why() {
   const step = useSteps('why', 2)
   return (
     <Field className="why">
-      <p className="t-kicker why-kicker" style={hue('macaw')}>
+      <p className="t-kicker say-kicker" style={hue('macaw')}>
         Solution · Why a real person
       </p>
       <div className={cx('why-row why-lily', step > 0 && 'is-past')}>
         <span className="why-tile">
-          <LilyAvatar isCardIcon />
+          <img className="lily-art" src="/assets/art/lily.png" alt="" />
         </span>
         <span>
           <span className="why-line">Lily gets you talking.</span>
@@ -353,6 +354,10 @@ export function Position() {
         Now <em>use</em> them.
       </Appear>
       <Marks items={PILLARS} on={step > 0} className="position-pillars" />
+      {/* Duolingo's own art: Duo, packed and reading the map. */}
+      <Appear on={step > 0} delay={120} className="art position-art">
+        <img src="/assets/art/duo-traveller.png" alt="" />
+      </Appear>
     </Field>
   )
 }
@@ -409,7 +414,9 @@ export function Launch() {
   const step = useSteps('launch', PHASES.length)
   return (
     <Field>
-      <Head kicker="Growth · Launch" color="fox" title={<>Launch in three <em>phases</em></>} width={1200} />
+      <Head kicker="Growth · Launch" color="fox" title={<>Launch in three <em>phases</em></>} width={1200}>
+        <p>From the app, to the airport, to a daily habit.</p>
+      </Head>
       <div className="phases" style={hue('fox')}>
         <div className="phase-bar">
           <span style={{ scale: `${step >= PHASES.length - 1 ? 1 : (2 * step + 1) / (2 * PHASES.length)} 1` }} />
@@ -426,10 +433,11 @@ export function Launch() {
   )
 }
 
-/** One headline target per stage, a click each; the rest of the doc's KPIs are spoken. */
+/** One headline target per stage, a click each; the rest of the doc's KPIs are spoken. Learn is ours: fewer hints means more speaking on your own. */
 const TARGETS: { stage: string; target: string; body: string }[] = [
   { stage: 'Activate', target: '7 days', body: 'to a first call' },
   { stage: 'Retain', target: '3+', body: 'calls in the first month' },
+  { stage: 'Learn', target: '½', body: 'the hints by your fifth call' },
   { stage: 'Stay safe', target: '<1%', body: 'of calls reported' },
 ]
 
@@ -438,7 +446,7 @@ export function Measure() {
   return (
     <Field>
       <Head kicker="Growth · Success" color="fox" title={<>How we’d know it <em>works</em></>} width={1200} />
-      <div className="targets">
+      <div className="targets" style={{ gridTemplateColumns: `repeat(${TARGETS.length}, 1fr)` }}>
         {TARGETS.map((item, i) => (
           <Appear key={item.stage} on={step >= i} className="target" style={hue('fox')}>
             <Chip color="fox" outline>
