@@ -15,7 +15,10 @@ not a deck about them.
   cardinal, Growth fox, Close feather.
 - **Depth comes from the lip, not shadows:** cards, chips and nodes sit on a darker band of their
   own colour (`--x-lip`), like Duo's buttons. White cards get a 3px Swan border with a 7px Swan
-  bottom.
+  bottom. A card that's picked out (`<Card color>`) looks like Duo's selected answer: a pale wash
+  and a border in the same colour. Glyphs stand on a lip too, a darker copy of themselves just
+  below, and never get an outline. Avatar tiles sit on a darker shade of their own backdrop, not
+  on grey.
 - **Characters:** the owl (`<Owl>`) is our own drawing in Duo's colours. Swap in the real mascot if
   Duolingo gives us brand assets. Lily and the learner avatars are Ansu's drawings from the
   Duolingo Duos prototype (`avatars.tsx`), so the slides and the demo show the same people.
