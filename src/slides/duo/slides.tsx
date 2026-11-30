@@ -144,7 +144,7 @@ type GlyphName = Parameters<typeof Glyph>[0]['name']
  * A row of big glyphs, each with a word or two under it and no card around
  * it: the content slides' answer to the story deck's statement slides.
  */
-function Marks({ items, on = true, className }: { items: { title: string; body?: string; glyph: GlyphName }[]; on?: boolean; className?: string }) {
+export function Marks({ items, on = true, className }: { items: { title: string; body?: string; glyph: GlyphName }[]; on?: boolean; className?: string }) {
   return (
     <div className={cx('marks', className)} style={{ gridTemplateColumns: `repeat(${items.length}, 1fr)` }}>
       {items.map((item, i) => (

@@ -118,7 +118,7 @@
       "time": "0:20",
       "footage": [],
       "prototype": [],
-      "notes": "Step two: ~20 linked booths, someone always on. The booth is our Nano Banana mockup."
+      "notes": "Step two: QR to log in (or sign up there), both avatars on the booth screen, ~20 linked booths. Why airports: time to kill, about to need the language, and people film it. The booth is our Nano Banana mockup."
     },
     "channels": {
       "narrator": "Annabella",
@@ -238,6 +238,27 @@
       "footage": [],
       "prototype": [],
       "notes": "\"Raise your hand if you took a language in school.\" Click: the four years. \"We can find the library. We just can't talk to anyone once we're there.\""
+    },
+    "in-app": {
+      "narrator": "Annabella",
+      "time": "0:20",
+      "footage": [],
+      "prototype": [],
+      "notes": "Step one starts in the app: right after a lesson or a Lily chat, Duo asks you to say it out loud. Early-caller badge, 2× XP on the first three calls. Why: learners we already have, at their most ready."
+    },
+    "social": {
+      "narrator": "Annabella",
+      "time": "0:20",
+      "footage": [],
+      "prototype": [],
+      "notes": "Creators film split-screen reactions. Click: learners post booth clips and milestone cards under #SpeakYourStreak. Why: social is where Duolingo already wins, and a first call is great to watch."
+    },
+    "partners": {
+      "narrator": "Annabella",
+      "time": "0:20",
+      "footage": [],
+      "prototype": [],
+      "notes": "Four clicks, in trip order: campus (study abroad, language departments), airlines (pre-flight emails, in-flight), tourism boards (city challenges), festivals. Why: each reaches people right before they need to speak."
     }
   }
 }

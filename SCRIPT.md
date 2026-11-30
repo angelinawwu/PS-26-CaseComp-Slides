@@ -1,4 +1,4 @@
-# Duolingo Duos: presentation script (v4, the story deck, ~9:25)
+# Duolingo Duos: presentation script (v4, the story deck, ~10:25)
 
 Read-along script for the **Story** deck (`npm run dev` → localhost:5196, then `D` or
 `?deck=story`). The slides carry a line or two;
@@ -9,8 +9,8 @@ everything else is spoken from here. Same conventions as the svsd and DESMA 141 
 - **On the slide** = the only words the slide shows. If it isn't listed, it isn't on the slide.
 - The **name** in each slide's heading is who speaks it. Whoever is speaking holds the clicker.
 - **→ Name** = handoff. Pass the clicker, and the next speaker starts on the next slide.
-- **(0:20)** = the time budget for that slide. The whole talk is budgeted at 9:25, which leaves
-  35 seconds of slack under 10 minutes.
+- **(0:20)** = the time budget for that slide. The whole talk is budgeted at 10:25, which is
+  25 seconds over 10 minutes: trim before presenting (see the last ⚠).
 - ⚠ = check before presenting (list at the bottom).
 
 **The shape:** start blunt, find the one moment Duolingo never practices (the freeze), back it
@@ -29,10 +29,10 @@ update themselves" below).
 
 | Criterion | Where |
 | --- | --- |
-| Value prop & insights | The freeze and the evidence (8–10), why a real person (12), the landscape (13), the edge (20) |
-| MVP scope & feature execution | The features (14–16), built vs. at launch (17), each fear answered (18), the launch and targets (19, 22) |
-| Technical fluency | Under the hood (23), how we built it in Cursor (24), the self-updating deck (25) |
-| Pitch delivery | The story arc, the ask (26), the callback (27), and the live demo after |
+| Value prop & insights | The freeze and the evidence (8–10), why a real person (12), the landscape (13), the edge (20), the channels (21–24) |
+| MVP scope & feature execution | The features (14–16), built vs. at launch (17), each fear answered (18), the launch and targets (19, 25) |
+| Technical fluency | Under the hood (26), how we built it in Cursor (27), the self-updating deck (28) |
+| Pitch delivery | The story arc, the ask (29), the callback (30), and the live demo after |
 
 ## Who says what
 
@@ -40,16 +40,16 @@ Each of us takes the part we worked on.
 
 | Speaker | Role | Slides | Their part | Time |
 | --- | --- | --- | --- | --- |
-| **Angelina** | Product design | 1–5, 17–18, 26–28 | The hook, safety and the call, the ask and close | ~2:15 |
-| **Annabella** | Product growth | 6–7, 19–22 | What Duolingo gets right, then growth | ~2:05 |
-| **Elisa** | Product management | 8–10, 23–25 | The freeze and the problem, then how it's built | ~2:30 |
+| **Angelina** | Product design | 1–5, 17–18, 29–31 | The hook, safety and the call, the ask and close | ~2:15 |
+| **Annabella** | Product growth | 6–7, 19–25 | What Duolingo gets right, then growth | ~3:05 |
+| **Elisa** | Product management | 8–10, 26–28 | The freeze and the problem, then how it's built | ~2:30 |
 | **Ansu** | Product management | 11–16 | The solution, the landscape, all three features | ~2:20 |
 
 Elisa and Ansu built the prototype together: Ansu presents the features, and Elisa explains
 how the live call works underneath.
 
 The handoffs, in order: Angelina → Annabella (6) → Elisa (8) → Ansu (11) → Angelina (17) →
-Annabella (19) → Elisa (23) → Angelina (26). Seven, down from ten.
+Annabella (19) → Elisa (26) → Angelina (29). Seven, down from ten.
 
 ---
 
@@ -301,7 +301,7 @@ you can see ("I'll sound stupid."); Three minutes, then done ("I don't have time
 
 ---
 
-## Growth · Annabella (1:35)
+## Growth · Annabella (2:35)
 
 *(The growth unit follows the team's go-to-market doc, `Duolingo Product Marketing
 Overview.pdf`. It opens on the plan, and every slide after it is one of the plan's steps.)*
@@ -343,17 +343,72 @@ when nobody's online at your level." Three numbers, one per click: 64.9M learner
 
 **[CLICK]**
 
-### 21 · Duos booths at the airport · Annabella (0:20)
+### 21 · Ask right after a lesson · Annabella (0:20)
+**On the slide:** "Growth · In the app." "Ask right after a *lesson*," "When the words are
+fresh." Two perks: DuoConnect badge (For early callers), 2× XP (On your first three calls). Duo
+says "Now say it out loud!"
+
+> And step one starts inside the app. Right after you finish a lesson, or a chat with Lily, Duo
+> asks you to say it out loud to a real person. That's when the words are fresh and you feel
+> most ready. To make the first yes easy: an early-caller badge, and double XP on your first
+> three calls.
+
+*(The why, if there's a beat: these are learners we already have, so reaching them costs
+nothing, and badges and XP are what they already play for.)*
+
+**[CLICK]**
+
+### 22 · Duos booths at the airport · Annabella (0:20)
 **On the slide:** "Duos booths at the *airport*," "Turn your layover into a conversation." "~20
 booths, all linked." The team's booth mockup.
 
 > Step two takes it where people need a language most: airports. Pick up the phone at your
-> gate, and you're talking to a traveller at another airport. Twenty booths, all linked, so
-> someone is always on.
+> gate, and you're talking to a traveller at another airport. Scan the QR code to log in, or
+> make an account right there, and both your avatars come up on the booth's screen. Twenty
+> booths, all linked, so someone is always on. Travellers have time to kill, they're about to
+> need the language, and a green phone booth in a terminal is something people stop and film.
 
 **[CLICK]**
 
-### 22 · How we'd know it works · Annabella (0:25)
+### 23 · Made to be shared · Annabella (0:20)
+**On the slide:** "Growth · Social." "Made to be *shared*," "A first call is great to watch." A
+creator's split screen: two learners, live. On the click: #SpeakYourStreak, #LearnBetterInDuos.
+
+> Which is the point. We partner with travel vloggers and language creators to film
+> split-screen reactions: after years on Duolingo, how well can they actually talk?
+
+**[CLICK]**
+
+> Then everyone else posts their own: booth clips and milestone cards, under
+> #SpeakYourStreak. Social is where Duolingo already wins, and a first call is great to watch:
+> the freeze, then the moment it works.
+
+**[CLICK]**
+
+### 24 · Partners along the trip · Annabella (0:20)
+**On the slide:** "Growth · Partners." "Partners along the *trip*," "Each one reaches you right
+before you need to speak." Duo's progress bar with four stops, one per click: Campus (Before
+you go), Airlines (On the way), Tourism boards (When you land), Festivals (While you're there).
+
+> Last, partners, in the order a trip meets you. Before you go: study abroad programs and
+> university language departments.
+
+**[CLICK]**
+
+> On the way: airlines, with pre-flight emails and Duos in the in-flight entertainment.
+
+**[CLICK]**
+
+> When you land: tourism boards, with a speaking challenge for each city.
+
+**[CLICK]**
+
+> And while you're there: cultural festivals and international events. Every one of them
+> already reaches people right before they need to speak, so we don't have to go find them.
+
+**[CLICK]**
+
+### 25 · How we'd know it works · Annabella (0:25)
 **On the slide:** one target per click. Activate: "7 days" to a first call. Retain: "3+" calls
 in the first month. Learn: "½" the hints by your fifth call. Stay safe: "<1%" of calls
 reported.
@@ -378,7 +433,7 @@ reported.
 
 ## Built with AI · Elisa (1:30)
 
-### 23 · Under the hood · Elisa (0:35)
+### 26 · Under the hood · Elisa (0:35)
 **On the slide:** "Your real voice *never leaves your phone*." Your phone (Mic → voice filter)
 → "Encrypted audio, phone to phone" → Partner's phone (Hears your avatar, not you).
 Step 2: Our server, "Only does matchmaking." Step 3: Watchdog, "Filter stops? The call ends."
@@ -398,7 +453,7 @@ Step 2: Our server, "Only does matchmaking." Step 3: Watchdog, "Filter stops? Th
 
 **[CLICK]**
 
-### 24 · AI was our fifth teammate · Elisa (0:35)
+### 27 · AI was our fifth teammate · Elisa (0:35)
 **On the slide:** "AI was our *fifth teammate*." One tool per click, its screenshot on the
 right: Engineering (Cursor), Design (our own design tool), Research (Granola), Art (Nano
 Banana).
@@ -421,7 +476,7 @@ Banana).
 
 **[CLICK]**
 
-### 25 · This deck updates itself · Elisa (0:20)
+### 28 · This deck updates itself · Elisa (0:20)
 **On the slide:** "This deck *updates itself*," "Every phone you saw today came from the
 latest push." Duo's progress bar with four stops, one per click: Push, Build, Call, Shoot.
 Under it, the prototype commit the screens were shot from.
@@ -447,7 +502,7 @@ Under it, the prototype commit the screens were shot from.
 
 ## Close · Angelina (0:35)
 
-### 26 · The ask · Angelina (0:20)
+### 29 · The ask · Angelina (0:20)
 **On the slide:** "The ask." "A six-week *beta*," "Spanish and Mandarin first, the way the
 prototype runs." Who: 30+ day streaks, each brings a friend. What we need: Lily's AI and age
 pools, both exist at Duolingo. Success: our three targets, or we rethink it.
@@ -458,7 +513,7 @@ pools, both exist at Duolingo. Success: our three targets, or we rethink it.
 
 **[CLICK]**
 
-### 27 · The callback · Angelina (0:10)
+### 30 · The callback · Angelina (0:10)
 **On the slide:** the hook again, in its own Helvetica: "Language learning f\*cking sucks."
 Step 2: a line strikes through "f\*cking sucks.", and Duo's green answers: "talks back."
 
@@ -470,7 +525,7 @@ Step 2: a line strikes through "f\*cking sucks.", and Duo's green answers: "talk
 
 **[CLICK]**
 
-### 28 · Thank you · Angelina (0:05)
+### 31 · Thank you · Angelina (0:05)
 **On the slide:** the owl, "¡Gracias!", "Thank you!", "Next: Duos, live."
 
 > Thank you. Now let's make a real call.
@@ -487,7 +542,7 @@ The demo is separate, but it should pay off what the slides promised. In order:
 
 1. **Lily** (slide 14): call her from the Duo Talk tab, and pick a reply. Finishing her call
    unlocks the learner call.
-2. **Duos** (slides 15, 18 and 23): two phones on the hosted build. Give them different avatars
+2. **Duos** (slides 15, 18 and 26): two phones on the hosted build. Give them different avatars
    and voices under "Edit how you appear". Show the private detail ("Only you know"), the
    phrases on one phone only, tap "Say that again?", and let the partner hear the changed
    voice. End on the recap's XP and phrases.
@@ -505,14 +560,14 @@ Every phone on the slides is a photograph of the prototype's latest push to the 
 first. If there's a newer commit, it pulls it, builds it, makes a real call between two
 headless browsers, and reshoots the screens before the deck opens (about a minute). Commit the
 new PNGs once they look right, and check the pins on slide 18 still sit on the right parts of
-the call screen. Slide 25 shows the commit they came from. `npm run connect` does the same
+the call screen. Slide 28 shows the commit they came from. `npm run connect` does the same
 thing by hand, and `PROTOTYPE_CHECK=0 npm run dev` skips the check.
 
 ---
 
 ## ⚠ Check before presenting
 
-- **The AI credits on slide 24.** We credit Cursor only, and the screenshot is cropped to
+- **The AI credits on slide 27.** We credit Cursor only, and the screenshot is cropped to
   Cursor's editor and agent panel (Grok). Everyone should tell the same story if asked how we
   built it. "Two working prototypes on day one" is Nov 11 in the git log (Character Chat and
   Ansu's MVP); the 19 checks are `verification/RESULTS.md`. The repos' commit history still
@@ -532,7 +587,7 @@ thing by hand, and `PROTOTYPE_CHECK=0 npm run dev` skips the check.
   launch" out loud.
 - **Rooms' gate.** The prototype gates Rooms behind Super. The Nov 19 meeting also said rooms
   unlock after five one-on-one calls. If a judge asks, both apply.
-- **The ask on slide 26** is ours to define. "Spanish and Mandarin" follows the prototype (the
+- **The ask on slide 29** is ours to define. "Spanish and Mandarin" follows the prototype (the
   Lily call is Spanish, the Duos scenario is Mandarin). Change both together if the team picks
   other languages.
 - **The swear on slide 2.** Judges may include Duolingo staff, and Pitch Delivery is a quarter
@@ -541,11 +596,12 @@ thing by hand, and `PROTOTYPE_CHECK=0 npm run dev` skips the check.
   `src/slides/duo/story.tsx` (`Hook` and `TalksBack`). Decide as a team.
 - **The 1,000-day streak** is a figure of speech, not a real user's data. If a teammate has a
   real long streak, use theirs.
-- **The airport booth** on slide 21 is the team's AI-generated mockup, and it shows Duolingo's
+- **The airport booth** on slide 22 is the team's AI-generated mockup, and it shows Duolingo's
   real logo and owl. Say it's a concept if anyone asks.
-- **The targets on slide 22** are the team's goals, not Duolingo's data. "Half the hints by
+- **The targets on slide 25** are the team's goals, not Duolingo's data. "Half the hints by
   call five" is ours: the prototype's "Help me say it" is what we'd count.
 - **The Duolingo Café.** Hannah says Duolingo ran a real-life language café about ten years ago
   and shut it down. Find out why before the booths go on stage; a judge may know.
-- **Time a full run** with the run sheet (`E`). The budget is 9:25. If you run over, cut slide 7
-  (game) or trim the landscape (13) to its last line.
+- **Time a full run** with the run sheet (`E`). The budget is 10:25, over the 10-minute limit.
+  To get under: cut slide 7 (game), trim the landscape (13) to its last line, and keep the
+  channel slides (21–24) to their first line each.

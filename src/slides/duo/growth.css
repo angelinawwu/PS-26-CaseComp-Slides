@@ -1,0 +1,138 @@
+/* The story deck's channel slides (growth.tsx). */
+
+/* ---------- in the app: Duo asks when the lesson ends ---------- */
+
+.inapp-perks {
+  right: auto;
+  width: 820px;
+  top: 500px;
+}
+
+.inapp-owl {
+  left: 1300px;
+  top: 480px;
+}
+
+.inapp-bubble {
+  left: 1180px;
+  top: 300px;
+  /* Pops out of its tail, toward the owl. */
+  transform-origin: 50% 100%;
+}
+
+/* ---------- social: a creator's split screen ---------- */
+
+.split {
+  left: 1000px;
+  top: 200px;
+  display: flex;
+  overflow: hidden;
+  border: 3px solid var(--swan);
+  border-bottom-width: 7px;
+  border-radius: 32px;
+}
+
+.split-tile {
+  width: 400px;
+  height: 460px;
+}
+
+.split-tile .avatar-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* The seam of the split screen: a white line, as in a reaction video. */
+.split-b {
+  border-left: 6px solid #fff;
+}
+
+.split-live {
+  position: absolute;
+  left: 28px;
+  top: 28px;
+}
+
+.tags {
+  left: 120px;
+  top: 460px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+.tags .chip {
+  font-size: 34px;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+/* ---------- partners: stops along a trip, on Duo's progress bar ---------- */
+
+.trip {
+  left: 120px;
+  right: 120px;
+  top: 440px;
+  display: grid;
+}
+
+/* The bar runs through the middle of the nodes. */
+.trip .phase-bar {
+  top: 63px;
+}
+
+.trip-stop {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* A white node on a Swan lip; reached, the border takes the unit colour. */
+.trip-node {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 150px;
+  height: 150px;
+  border: 4px solid var(--swan);
+  border-bottom-width: 10px;
+  border-radius: 50%;
+  background: var(--snow);
+  transition: border-color 200ms ease;
+}
+
+.trip-stop.is-reached .trip-node {
+  border-color: var(--hue);
+}
+
+.trip-stop .glyph {
+  opacity: 0.35;
+  transition: opacity 200ms ease;
+}
+
+.trip-stop.is-reached .glyph {
+  opacity: 1;
+}
+
+.trip-stop h3 {
+  margin: 36px 0 10px;
+  font-size: 34px;
+  font-weight: 900;
+  color: var(--hare);
+  transition: color 200ms ease;
+}
+
+.trip-stop.is-reached h3 {
+  color: var(--eel);
+}
+
+.trip-stop p {
+  margin: 0;
+  font-size: var(--text);
+  font-weight: 600;
+  color: var(--wolf);
+}

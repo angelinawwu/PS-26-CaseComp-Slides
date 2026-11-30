@@ -23,6 +23,7 @@ import {
 import { Biblioteca, Fear, Freeze, Game, Hook, Streak, TalksBack } from './duo/story'
 import { AiLoop, AiTeam, FeatureDuos, FeatureLily, FeatureRooms, SafeByDesign, Stakes, UnderTheHood } from './duo/product'
 import { Ask, Edge, Landscape } from './duo/market'
+import { InApp, Partners, Social } from './duo/growth'
 import { DECK_NAME, type DeckName } from '../deck/whichDeck'
 
 export type SlideDef = {
@@ -101,7 +102,10 @@ const story: SlideDef[] = [
 
   { id: 'launch', title: 'Launch in three phases', Component: Launch },
   { id: 'edge', title: 'Only Duolingo can fill the room', Component: Edge },
+  { id: 'in-app', title: 'Ask right after a lesson', Component: InApp },
   { id: 'growth', title: 'Duos booths at the airport', Component: Booths },
+  { id: 'social', title: 'Made to be shared', Component: Social },
+  { id: 'partners', title: 'Partners along the trip', Component: Partners },
   { id: 'measure', title: 'How we’d know it works', Component: Measure },
 
   { id: 'hood', title: 'Your real voice never leaves your phone', Component: UnderTheHood },
