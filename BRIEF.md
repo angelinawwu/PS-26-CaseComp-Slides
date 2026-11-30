@@ -77,3 +77,39 @@ works on a real call.
 ## Growth ideas
 
 - A popup.
+
+## Decisions from the Nov 19 meeting
+
+From the team's [Granola notes](https://notes.granola.ai/d/0dff7451-ef54-4af1-a285-2fadac90deaf).
+
+- **Name:** Duolingo Duos. Slogan candidates: "Learn better in Duos", "Speak your streak", and
+  "You learned the words, now use them".
+- **Scope:** one-on-one calls only. Group rooms are intimidating at first, so they're a next
+  step, unlocked after 5 one-on-one chats. A "dynamic duo" mode could let you challenge a friend
+  to a conversation. Age limits must stay clear and enforced there too.
+- **Value proposition:** personal growth, practice, and human-to-human connection, with safety
+  as the number-one priority. Show we know the risks and how each one is mitigated.
+- **Why a real person beats AI** (a question the judges raised): slang, humour and the culture
+  behind a language; different people with different speech habits; social accountability; AI
+  is too agreeable to challenge you.
+- **Launch (go-to-market):** green Duos call booths in international airports, with the owl on
+  top. The screen runs the Duos call UI. Without an account, you design a character; with one,
+  you scan a QR code and earn XP. The booths connect to each other online (about 20
+  worldwide), so there's no empty-booth problem. You pick the country or language you're
+  practising, and the booth ends by pointing you to the app. Inspiration: the city-to-city
+  "portal" installations.
+- **Secondary channels:** study-abroad pop-ups on campuses, zoned by destination (Shreya's
+  idea); cultural clubs and language-exchange nights; airline pre-flight emails; travel
+  influencers; and micro-influencer TikToks at the booths before launch. The audience is
+  travellers in general (families, business travellers, younger learners), not just college
+  students.
+
+**Still open (team to-dos from the meeting):**
+
+- A written go-to-market doc, to fold into the growth slides.
+- A few research slides on the team's process. The judges' Google Form questions show what
+  they're looking for.
+- Why Duolingo shut down its real-life café (Hannah flagged it, about ten years ago).
+- A booth mockup (an AI-generated image is fine; standardised across locations). The growth slide
+  draws a placeholder.
+- The app working in a phone format on two devices, tested before the live demo.
