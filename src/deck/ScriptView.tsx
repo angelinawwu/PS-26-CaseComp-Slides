@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { slides } from '../slides/registry'
 import { useEdit } from './EditContext'
 import { useKeep } from './KeepContext'
@@ -71,6 +71,11 @@ const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 type ScriptViewProps = {
   index: number
   onPick: (index: number, mode?: 'push' | 'replace') => void
+  /** Step-aware turns, the same as the deck's edge zones and arrow keys. */
+  onPrev: () => void
+  onNext: () => void
+  canPrev: boolean
+  canNext: boolean
 }
 
 /**
@@ -79,9 +84,10 @@ type ScriptViewProps = {
  * The two are tied both ways. Turn the slide, or click through a step on it,
  * and the script glides to the lines for it; scroll the script and the slide
  * follows whichever entry crosses the reading line. A tap on an entry, or on
- * its piece of the strip, jumps there.
+ * its piece of the strip, jumps there. The bar along the bottom turns the
+ * page under a thumb, and its middle opens the list of slides to jump to.
  */
-export function ScriptView({ index, onPick }: ScriptViewProps) {
+export function ScriptView({ index, onPick, onPrev, onNext, canPrev, canNext }: ScriptViewProps) {
   const { note } = useEdit()
   const { hidden } = useKeep()
   const timeline = useTimeline()
@@ -180,6 +186,21 @@ export function ScriptView({ index, onPick }: ScriptViewProps) {
       box.removeEventListener('wheel', takeOver)
     }
   }, [entries, onPick])
+
+  const [menuOpen, setMenuOpen] = useState(false)
+  const menu = useRef<HTMLOListElement>(null)
+  const place = entries.findIndex((entry) => entry.i === index) + 1
+
+  // The list opens on the slide you're on, and a tap outside or Esc puts it away.
+  useEffect(() => {
+    if (!menuOpen) return
+    menu.current?.querySelector<HTMLElement>('[aria-current]')?.scrollIntoView({ block: 'center' })
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMenuOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [menuOpen])
 
   const speakers = useMemo(() => {
     const seen = new Map<string, string>()
@@ -288,6 +309,55 @@ export function ScriptView({ index, onPick }: ScriptViewProps) {
         </ol>
         <div className="script-tail" aria-hidden="true" />
       </div>
+
+      <nav className="script-nav" aria-label="Slides">
+        {menuOpen ? (
+          <>
+            <div className="script-menu-scrim" aria-hidden="true" onClick={() => setMenuOpen(false)} />
+            <ol className="script-menu" id="script-menu" ref={menu}>
+              {entries.map(({ def, i, note: n, colour }, at) => (
+                <li key={def.id} style={{ '--who': colour } as CSSProperties}>
+                  <button
+                    type="button"
+                    aria-current={i === index ? 'page' : undefined}
+                    onClick={() => {
+                      setMenuOpen(false)
+                      onPick(i)
+                    }}
+                  >
+                    <span className="script-menu-num">{at + 1}</span>
+                    <span className="script-menu-title">{def.title}</span>
+                    <span className="script-menu-who">{n.narrator}</span>
+                  </button>
+                </li>
+              ))}
+            </ol>
+          </>
+        ) : null}
+
+        <button type="button" className="script-nav-turn" aria-label="Previous" disabled={!canPrev} onClick={onPrev}>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M15 5l-7 7 7 7" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          className="script-nav-menu"
+          aria-expanded={menuOpen}
+          aria-controls="script-menu"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <span className="script-nav-place">
+            {place} <span>/ {entries.length}</span>
+          </span>
+          <span className="script-nav-title">{now?.def.title}</span>
+        </button>
+        <button type="button" className="script-nav-turn" aria-label="Next" disabled={!canNext} onClick={onNext}>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </nav>
     </section>
   )
 }

@@ -189,7 +189,16 @@ function DeckInner() {
         {!compact && <SlideRoute index={index} disabled={busy} onPick={go} />}
       </div>
 
-      {compact && <ScriptView index={index} onPick={go} />}
+      {compact && (
+        <ScriptView
+          index={index}
+          onPick={go}
+          onPrev={goPrev}
+          onNext={goNext}
+          canPrev={!busy && index !== nextInPlay(index, -1)}
+          canNext={!busy && index !== nextInPlay(index, 1)}
+        />
+      )}
 
       <KeepPanel open={keepOpen} currentId={slide.id} onOpenChange={setKeepOpen} />
 
