@@ -166,8 +166,9 @@ export function PeerAvatar({ preset = 0, isSpeaking = false }: { preset?: 0 | 1 
 
 
 /*
- * The team, drawn from our photos in the same build as the learners above
- * (same head, eyes and nose), so we look like people you could call on Duos.
+ * The team, drawn from our photos in the learners' build above: the same head,
+ * eyes, nose and mouth, the same collar and shirt, so we look like people you
+ * could call on Duos.
  */
 
 export type TeamMember = 'angelina' | 'annabella' | 'elisa' | 'ansu'
@@ -187,17 +188,28 @@ function Face({ iris, nose }: { iris: string; nose: string }) {
   )
 }
 
-/** A wide open smile with a row of teeth; it talks like the learners do. */
-function Grin({ isSpeaking, lip }: { isSpeaking: boolean; lip: string }) {
-  return isSpeaking ? (
-    <ellipse cx="140" cy="200" rx="11" ry="11" fill="#6E261E">
-      <animate attributeName="ry" values="4;12;5;11;4" dur="0.22s" repeatCount="indefinite" />
-    </ellipse>
-  ) : (
+/** The learners' mouth: a small round one with a curve beside it; it talks the same way. */
+function Mouth({ isSpeaking, fill, line }: { isSpeaking: boolean; fill: string; line: string }) {
+  return (
     <>
-      <path d="M120 192 L160 192 Q158 214 140 214 Q122 214 120 192 Z" fill="#6E261E" />
-      <path d="M122 192 L158 192 L157 199 L123 199 Z" fill="#FFFFFF" />
-      <path d="M120 192 L160 192" stroke={lip} strokeWidth="4" strokeLinecap="round" />
+      {isSpeaking ? (
+        <ellipse cx="150" cy="197" rx="9" ry="11" fill={fill}>
+          <animate attributeName="ry" values="4;12;5;11;4" dur="0.22s" repeatCount="indefinite" />
+        </ellipse>
+      ) : (
+        <circle cx="150" cy="197" r="8" fill={fill} />
+      )}
+      <path d="M152 210 Q163 209 165 197" stroke={line} strokeWidth="4" strokeLinecap="round" fill="none" />
+    </>
+  )
+}
+
+/** The learners' shirt, and the collar band under the chin. */
+function Shirt({ fill, collar }: { fill: string; collar: string }) {
+  return (
+    <>
+      <path d="M68 320 L88 242 Q140 234 192 242 L212 320 Z" fill={fill} />
+      <rect x="98" y="218" width="84" height="30" rx="12" fill={collar} />
     </>
   )
 }
@@ -234,15 +246,13 @@ export function TeamAvatar({ who, isSpeaking = false }: { who: TeamMember; isSpe
         <rect width="280" height="320" fill="#D7FFB8" />
         <g className={isSpeaking ? 'duo-talk' : ''}>
           <path d="M70 150 C62 70, 218 70, 210 150 L224 320 L56 320 Z" fill="#26211F" />
-          <path d="M64 320 L84 246 Q140 236 196 246 L216 320 Z" fill="#3A3238" />
-          <rect x="112" y="214" width="56" height="34" rx="12" fill="#F6C9A6" />
-          <path d="M112 236 Q140 252 168 236" stroke="#E8B48F" strokeWidth="3" strokeLinecap="round" />
-          <path d="M108 246 Q140 290 172 246" stroke="#1E1E1E" strokeWidth="3" fill="none" />
-          <circle cx="140" cy="282" r="7" fill="#C9CED6" />
-          <circle cx="138" cy="280" r="2.5" fill="#FFFFFF" />
+          <Shirt fill="#3A3238" collar="#2E2A30" />
+          <path d="M110 246 Q140 292 170 246" stroke="#1E1E1E" strokeWidth="3" fill="none" />
+          <circle cx="140" cy="272" r="7" fill="#C9CED6" />
+          <circle cx="138" cy="270" r="2.5" fill="#FFFFFF" />
           <rect x="82" y="108" width="116" height="118" rx="34" fill="#F6C9A6" />
           <Face iris="#3B2314" nose="#D9926E" />
-          <Grin isSpeaking={isSpeaking} lip="#D9705E" />
+          <Mouth isSpeaking={isSpeaking} fill="#6E261E" line="#D9926E" />
           <path d="M80 146 C74 82, 206 82, 200 146 L196 128 Q182 134 170 126 Q156 134 140 126 Q124 134 110 126 Q98 134 84 128 Z" fill="#26211F" />
           <path d="M82 128 Q72 200 78 300 L102 300 Q92 210 96 132 Z" fill="#26211F" />
           <path d="M198 128 Q208 200 202 300 L178 300 Q188 210 184 132 Z" fill="#26211F" />
@@ -259,22 +269,20 @@ export function TeamAvatar({ who, isSpeaking = false }: { who: TeamMember; isSpe
         <rect width="280" height="320" fill="#DDF4FF" />
         <g className={isSpeaking ? 'duo-talk' : ''}>
           <WavesBack root="#5A3A28" ends="#B97A45" />
-          <path d="M60 320 L82 246 Q140 236 198 246 L220 320 Z" fill="#232129" />
-          <path d="M112 244 L140 300 L168 244 Z" fill="#F4EBDD" />
-          <rect x="112" y="214" width="56" height="34" rx="12" fill="#F3C5A0" />
-          <path d="M112 236 Q140 252 168 236" stroke="#E2AC84" strokeWidth="3" strokeLinecap="round" />
-          <path d="M116 246 Q140 274 164 246" stroke="#D8AE5A" strokeWidth="2.5" fill="none" />
+          <Shirt fill="#232129" collar="#F4EBDD" />
+          <path d="M112 240 L140 296 L168 240 Z" fill="#F4EBDD" />
+          <path d="M116 246 Q140 270 164 246" stroke="#D8AE5A" strokeWidth="2.5" fill="none" />
           <g fill="#C8202F">
-            <circle cx="136" cy="268" r="4.5" />
-            <circle cx="144" cy="268" r="4.5" />
-            <circle cx="136" cy="276" r="4.5" />
-            <circle cx="144" cy="276" r="4.5" />
+            <circle cx="136" cy="266" r="4.5" />
+            <circle cx="144" cy="266" r="4.5" />
+            <circle cx="136" cy="274" r="4.5" />
+            <circle cx="144" cy="274" r="4.5" />
           </g>
           <rect x="82" y="108" width="116" height="118" rx="34" fill="#F3C5A0" />
           <Face iris="#4A2E1F" nose="#D58C68" />
           <path d="M104 140 L98 134 M106 134 L102 126" stroke="#2A1A12" strokeWidth="3" strokeLinecap="round" />
           <path d="M176 140 L182 134 M174 134 L178 126" stroke="#2A1A12" strokeWidth="3" strokeLinecap="round" />
-          <Grin isSpeaking={isSpeaking} lip="#C8505A" />
+          <Mouth isSpeaking={isSpeaking} fill="#6E261E" line="#D58C68" />
           <WavesFront root="#5A3A28" ends="#B97A45" />
         </g>
       </svg>
@@ -287,28 +295,21 @@ export function TeamAvatar({ who, isSpeaking = false }: { who: TeamMember; isSpe
       <svg className="avatar-art" viewBox="0 0 280 320" fill="none">
         <rect width="280" height="320" fill="#F3E3FF" />
         <g className={isSpeaking ? 'duo-talk' : ''}>
-          <path d="M60 320 L82 244 Q140 234 198 244 L220 320 Z" fill="#1F2633" />
-          <path d="M84 244 Q100 232 118 240 L110 286 Q92 270 84 244 Z" fill="#33302E" />
-          <path d="M196 244 Q180 232 162 240 L170 286 Q188 270 196 244 Z" fill="#33302E" />
+          <Shirt fill="#1F2633" collar="#F4F4F4" />
           <path d="M116 244 L164 244 L160 320 L120 320 Z" fill="#F4F4F4" />
-          <rect x="112" y="212" width="56" height="34" rx="12" fill="#EFC3A0" />
-          <circle cx="76" cy="166" r="18" fill="#EFC3A0" />
-          <circle cx="204" cy="166" r="18" fill="#EFC3A0" />
-          <rect x="82" y="108" width="116" height="118" rx="34" fill="#EFC3A0" />
-          <Face iris="#2A1C14" nose="#D08C68" />
-          {isSpeaking ? (
-            <ellipse cx="140" cy="200" rx="9" ry="10" fill="#6E261E">
-              <animate attributeName="ry" values="4;11;5;10;4" dur="0.22s" repeatCount="indefinite" />
-            </ellipse>
-          ) : (
-            <path d="M128 200 Q140 206 152 199" stroke="#B5664F" strokeWidth="5" strokeLinecap="round" fill="none" />
-          )}
-          <path d="M74 158 C58 60, 222 60, 206 158 L200 132 Q188 140 176 128 Q162 142 148 128 Q132 142 118 128 Q104 140 90 130 L82 158 Z" fill="#1E1B1D" />
+          <path d="M88 244 Q102 234 118 240 L112 286 Q94 270 88 244 Z" fill="#33302E" />
+          <path d="M192 244 Q178 234 162 240 L168 286 Q186 270 192 244 Z" fill="#33302E" />
           <path d="M86 236 Q140 268 194 236" stroke="#D2D4D8" strokeWidth="9" strokeLinecap="round" fill="none" />
           <rect x="66" y="220" width="40" height="48" rx="18" fill="#E3E5E8" />
           <rect x="174" y="220" width="40" height="48" rx="18" fill="#E3E5E8" />
           <rect x="76" y="230" width="20" height="28" rx="10" fill="#C3C6CB" />
           <rect x="184" y="230" width="20" height="28" rx="10" fill="#C3C6CB" />
+          <circle cx="76" cy="166" r="18" fill="#EFC3A0" />
+          <circle cx="204" cy="166" r="18" fill="#EFC3A0" />
+          <rect x="82" y="108" width="116" height="118" rx="34" fill="#EFC3A0" />
+          <Face iris="#2A1C14" nose="#D08C68" />
+          <Mouth isSpeaking={isSpeaking} fill="#6E261E" line="#D08C68" />
+          <path d="M74 158 C58 60, 222 60, 206 158 L200 132 Q188 140 176 128 Q162 142 148 128 Q132 142 118 128 Q104 140 90 130 L82 158 Z" fill="#1E1B1D" />
         </g>
       </svg>
     )
@@ -320,22 +321,13 @@ export function TeamAvatar({ who, isSpeaking = false }: { who: TeamMember; isSpe
       <rect width="280" height="320" fill="#FFEBCC" />
       <g className={isSpeaking ? 'duo-talk' : ''}>
         <WavesBack root="#3B241A" ends="#7C3F26" />
-        <path d="M60 320 L82 246 Q140 236 198 246 L220 320 Z" fill="#1E1D22" />
-        <path d="M110 244 L140 306 L170 244 Z" fill="#FFFFFF" />
-        <path d="M112 246 Q122 262 132 250 Q140 266 148 250 Q158 262 168 246" stroke="#E8E8E8" strokeWidth="3" fill="none" />
-        <rect x="112" y="214" width="56" height="34" rx="12" fill="#ECBC98" />
-        <path d="M112 236 Q140 252 168 236" stroke="#DCA47E" strokeWidth="3" strokeLinecap="round" />
+        <Shirt fill="#1E1D22" collar="#FFFFFF" />
+        <path d="M110 240 L140 302 L170 240 Z" fill="#FFFFFF" />
         <circle cx="76" cy="186" r="9" stroke="#E2C27A" strokeWidth="3" />
         <circle cx="204" cy="186" r="9" stroke="#E2C27A" strokeWidth="3" />
         <rect x="82" y="108" width="116" height="118" rx="34" fill="#ECBC98" />
         <Face iris="#3B2314" nose="#CF8664" />
-        {isSpeaking ? (
-          <ellipse cx="140" cy="200" rx="9" ry="10" fill="#6E261E">
-            <animate attributeName="ry" values="4;11;5;10;4" dur="0.22s" repeatCount="indefinite" />
-          </ellipse>
-        ) : (
-          <path d="M124 196 Q140 210 156 196 Q140 202 124 196 Z" fill="#B8343C" stroke="#B8343C" strokeWidth="5" strokeLinejoin="round" />
-        )}
+        <Mouth isSpeaking={isSpeaking} fill="#B8343C" line="#CF8664" />
         <WavesFront root="#3B241A" ends="#7C3F26" />
       </g>
     </svg>
