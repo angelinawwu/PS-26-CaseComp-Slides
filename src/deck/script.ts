@@ -1,5 +1,5 @@
 import source from '../../SCRIPT.md?raw'
-import { decks } from '../slides/registry'
+import { slides } from '../slides/registry'
 
 /**
  * SCRIPT.md, read as data for the phone's script (ScriptView.tsx).
@@ -67,7 +67,7 @@ function quotes(text: string) {
 }
 
 function parse(markdown: string) {
-  const story = decks.story
+  const story = slides
   const byId = new Map<string, SlideScript>()
   const lines_ = markdown.split('\n')
 
@@ -162,6 +162,6 @@ function isEmpty(beat: Beat) {
 export const script = parse(source)
 
 if (import.meta.env.DEV) {
-  const missing = decks.story.filter((def) => !script.has(def.id)).map((def) => def.id)
+  const missing = slides.filter((def) => !script.has(def.id)).map((def) => def.id)
   if (missing.length) console.warn('SCRIPT.md has no section for these slides:', missing.join(', '))
 }

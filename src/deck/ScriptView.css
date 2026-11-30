@@ -29,8 +29,7 @@
 }
 
 .deck.is-compact .keep,
-.deck.is-compact .fullscreen-handle,
-.deck.is-compact .deck-handle {
+.deck.is-compact .fullscreen-handle {
   display: none;
 }
 

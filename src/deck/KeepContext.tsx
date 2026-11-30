@@ -1,8 +1,6 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react'
-import { DECK_NAME } from './whichDeck'
-
-/** Each deck has its own cut. The pitch keeps the original key, so its cut survives. */
-const KEY = DECK_NAME === 'pitch' ? 'duo-deck.hidden.v1' : `duo-deck.hidden.${DECK_NAME}.v1`
+/** The story deck's key from when there were two decks, so the cut survives. */
+const KEY = 'duo-deck.hidden.story.v1'
 
 /**
  * Which slides are kept, and which are set aside.

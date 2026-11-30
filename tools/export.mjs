@@ -7,14 +7,13 @@
  *
  *   npm run export
  *   DECK_URL=http://localhost:5197 npm run export   (if Vite picked another port)
- *   DECK_NAME=story npm run export                   (the story cut; default is the pitch)
  */
 import { chromium } from 'playwright-core'
 import { mkdir, rm } from 'node:fs/promises'
 
 const DECK = process.env.DECK_URL ?? 'http://localhost:5196'
 const OUT = new URL('../export/', import.meta.url).pathname
-const QUERY = `?deck=${process.env.DECK_NAME ?? 'pitch'}&final`
+const QUERY = '?final'
 
 await rm(OUT, { recursive: true, force: true })
 await mkdir(OUT, { recursive: true })

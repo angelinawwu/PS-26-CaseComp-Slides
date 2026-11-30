@@ -3,7 +3,6 @@ import { PeerAvatar } from './avatars'
 import { LiveConnect, Phone, type Screen } from './connect'
 import { Appear, Bubble, Card, Chip, cx, Field, Glyph, Head, hue, Owl, type Hue } from './primitives'
 import { useSteps } from './useSteps'
-import { DECK_NAME } from '../../deck/whichDeck'
 import './slides.css'
 
 /*
@@ -535,8 +534,8 @@ export function Ending() {
         <Bubble toward="down">¡Gracias!</Bubble>
       </Appear>
       <Head title="Thank you!" y={720} x={0} width={1920} size="large">
-        {/* The story deck hands over to the live demo; the pitch had its demo already. */}
-        <p>{DECK_NAME === 'story' ? 'Next: Duos, live.' : 'Questions?'}</p>
+        {/* The talk hands over to the live demo. */}
+        <p>Next: Duos, live.</p>
       </Head>
     </Field>
   )
