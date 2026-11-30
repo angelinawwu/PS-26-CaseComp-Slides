@@ -99,6 +99,7 @@ const story: SlideDef[] = [
   { id: 'safe', title: 'Safe by design', Component: SafeByDesign },
   { id: 'stakes', title: 'Every fear, designed out', Component: Stakes },
 
+  { id: 'launch', title: 'Launch in three phases', Component: Launch },
   { id: 'edge', title: 'Only Duolingo can fill the room', Component: Edge },
   { id: 'growth', title: 'Duos booths at the airport', Component: Booths },
   { id: 'measure', title: 'How we’d know it works', Component: Measure },

@@ -414,7 +414,9 @@ export function Launch() {
   const step = useSteps('launch', PHASES.length)
   return (
     <Field>
-      <Head kicker="Growth · Launch" color="fox" title={<>Launch in three <em>phases</em></>} width={1200} />
+      <Head kicker="Growth · Launch" color="fox" title={<>Launch in three <em>phases</em></>} width={1200}>
+        <p>From the app, to the airport, to a daily habit.</p>
+      </Head>
       <div className="phases" style={hue('fox')}>
         <div className="phase-bar">
           <span style={{ scale: `${step >= PHASES.length - 1 ? 1 : (2 * step + 1) / (2 * PHASES.length)} 1` }} />

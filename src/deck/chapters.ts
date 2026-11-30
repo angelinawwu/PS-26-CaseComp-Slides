@@ -20,7 +20,7 @@ const BY_DECK: Record<DeckName, { label: string; from: string; to: string; color
     { label: 'Problem', from: 'keep', to: 'problem', color: 'beetle' },
     { label: 'Solution', from: 'solution', to: 'landscape', color: 'macaw' },
     { label: 'Product', from: 'f-lily', to: 'stakes', color: 'cardinal' },
-    { label: 'Growth', from: 'edge', to: 'measure', color: 'fox' },
+    { label: 'Growth', from: 'launch', to: 'measure', color: 'fox' },
     { label: 'Built with AI', from: 'hood', to: 'ai-loop', color: 'beetle' },
     { label: 'Close', from: 'ask', to: 'ending', color: 'feather' },
   ],
