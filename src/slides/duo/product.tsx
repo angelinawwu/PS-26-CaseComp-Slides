@@ -246,15 +246,15 @@ export function UnderTheHood() {
 const AI_WORK: { area: string; tool: string; body: string; shot: string; alt: string; fit?: 'contain'; focus?: string }[] = [
   {
     area: 'Engineering',
-    tool: 'Codex and Claude Code',
-    body: 'In Cursor: two working prototypes on day one, and a robot call test with 19 checks.',
+    tool: 'Cursor',
+    body: 'Its agent built two working prototypes on day one, and a robot call test with 19 checks.',
     shot: '/assets/ai/cursor.jpg',
     alt: 'The prototype open in Cursor on browser-check.mjs, its agent panel beside it',
   },
   {
     area: 'Design',
     tool: 'Our own design tool',
-    body: 'Built with Claude Code: click anything, restyle it, and it saves to the code.',
+    body: 'Built in Cursor: click anything, restyle it, and it saves to the code.',
     shot: '/assets/ai/design-tool.jpg',
     alt: 'The prototype with the team’s design panel open, editing a card’s classes',
     focus: 'right center',
