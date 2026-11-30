@@ -136,10 +136,10 @@ export function Heard() {
   )
 }
 
-const KEEP: { title: string; body: string; glyph: Parameters<typeof Glyph>[0]['name']; color: Hue }[] = [
-  { title: 'Instant rewards', body: 'XP the moment a lesson ends.', glyph: 'bolt', color: 'bee' },
-  { title: 'A clear reason to come back', body: 'Streaks, leagues, gems.', glyph: 'flame', color: 'fox' },
-  { title: 'The owl', body: 'A mascot people actually like.', glyph: 'heart', color: 'cardinal' },
+const KEEP: { title: string; body: string; glyph: Parameters<typeof Glyph>[0]['name'] }[] = [
+  { title: 'Instant rewards', body: 'XP the moment a lesson ends.', glyph: 'bolt' },
+  { title: 'A clear reason to come back', body: 'Streaks, leagues, gems.', glyph: 'flame' },
+  { title: 'The owl', body: 'A mascot people actually like.', glyph: 'heart' },
 ]
 
 export function Keep() {
@@ -151,7 +151,7 @@ export function Keep() {
       <div className="strengths">
         {KEEP.map((item, i) => (
           <Appear key={item.title} delay={80 * i}>
-            <Card color={item.color} className="strength-card">
+            <Card className="strength-card">
               <Glyph name={item.glyph} size={96} />
               <h3>{item.title}</h3>
               <p>{item.body}</p>
