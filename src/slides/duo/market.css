@@ -1,0 +1,141 @@
+/* The story deck's market slides (market.tsx). */
+
+/* ---------- the landscape: who meets which need ---------- */
+
+.grid {
+  left: 120px;
+  right: 120px;
+  top: 330px;
+  display: grid;
+  grid-template-columns: 460px repeat(4, 1fr);
+  row-gap: 18px;
+  align-items: center;
+}
+
+.grid-need {
+  margin: 0 0 8px;
+  font-size: var(--text-small);
+  font-weight: 900;
+  line-height: 1.25;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--wolf);
+}
+
+/* A row spans the grid but keeps its columns, so Duos can be its own card. */
+.grid-row {
+  position: relative;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: center;
+  padding: 18px 0;
+  border-top: 3px solid var(--swan);
+}
+
+.grid-row.is-duos {
+  margin-top: 12px;
+  border: 3px solid color-mix(in srgb, var(--hue) 50%, var(--snow));
+  border-bottom-width: 7px;
+  border-radius: 24px;
+  background: color-mix(in srgb, var(--hue) 12%, var(--snow));
+}
+
+.grid-name {
+  margin: 0;
+  padding-left: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.grid-name b {
+  font-size: 34px;
+  font-weight: 900;
+  color: var(--eel);
+}
+
+.grid-name span {
+  font-size: var(--text-small);
+  font-weight: 700;
+  color: var(--wolf);
+}
+
+.grid-mark {
+  justify-self: center;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--swan);
+}
+
+.grid-mark.is-yes {
+  background: var(--hue);
+  box-shadow: 0 6px 0 var(--hue-lip);
+}
+
+/* ---------- the edge: three numbers ---------- */
+
+.edge {
+  left: 120px;
+  right: 120px;
+  top: 440px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+}
+
+.edge-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.edge-n {
+  font-size: 140px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--hue);
+}
+
+.edge-item b {
+  margin-top: 16px;
+  font-size: 34px;
+  font-weight: 900;
+  color: var(--eel);
+}
+
+.edge-item p {
+  margin: 10px 0 0;
+  font-size: var(--text);
+  font-weight: 600;
+  color: var(--wolf);
+}
+
+/* Where a number came from: small, quiet, bottom left. */
+.source-line {
+  left: 120px;
+  top: 960px;
+  margin: 0;
+  font-size: var(--text-small);
+  font-weight: 700;
+  color: var(--hare);
+}
+
+/* ---------- the ask ---------- */
+
+.ask {
+  top: 420px;
+}
+
+.mark .ask-area {
+  margin: 0 0 8px;
+  font-size: var(--text-small);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hue-lip);
+}

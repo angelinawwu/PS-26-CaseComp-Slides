@@ -21,7 +21,8 @@ import {
   stubs,
 } from './duo/slides'
 import { Biblioteca, Fear, Freeze, Game, Hook, Streak, TalksBack } from './duo/story'
-import { AiLoop, AiTeam, FeatureDuos, FeatureLily, FeatureRooms, Ladder, Native, SafeByDesign, Stakes } from './duo/product'
+import { AiLoop, AiTeam, FeatureDuos, FeatureLily, FeatureRooms, SafeByDesign, Stakes, UnderTheHood } from './duo/product'
+import { Ask, Edge, Landscape } from './duo/market'
 import { DECK_NAME, type DeckName } from '../deck/whichDeck'
 
 export type SlideDef = {
@@ -89,25 +90,25 @@ const story: SlideDef[] = [
 
   { id: 'solution', title: 'Talk with Lily or a real learner', Component: Solution },
   { id: 'why', title: 'Why a real person', Component: Why },
+  { id: 'landscape', title: 'Everyone else is missing a piece', Component: Landscape },
 
   // The live demo follows the talk, so the product goes feature by feature here.
   { id: 'f-lily', title: 'Warm up with Lily', Component: FeatureLily },
   { id: 'f-duos', title: 'A real call, in character', Component: FeatureDuos },
   { id: 'f-rooms', title: 'Rooms: walk into a conversation', Component: FeatureRooms },
-
   { id: 'safe', title: 'Safe by design', Component: SafeByDesign },
-  { id: 'ladder', title: 'A ladder, not a leap', Component: Ladder },
-  { id: 'stakes', title: 'Built to lower the stakes', Component: Stakes },
-  { id: 'native', title: 'Feels like Duolingo, because it is', Component: Native },
+  { id: 'stakes', title: 'Every fear, designed out', Component: Stakes },
 
-  { id: 'position', title: 'Who it’s for', Component: Position },
-  { id: 'growth', title: 'Duos booths at the airport', Component: Booths },
   { id: 'launch', title: 'Launch in three phases', Component: Launch },
+  { id: 'edge', title: 'Only Duolingo can fill the room', Component: Edge },
+  { id: 'growth', title: 'Duos booths at the airport', Component: Booths },
   { id: 'measure', title: 'How we’d know it works', Component: Measure },
 
+  { id: 'hood', title: 'Your real voice never leaves your phone', Component: UnderTheHood },
   { id: 'ai-team', title: 'AI was our fifth teammate', Component: AiTeam },
   { id: 'ai-loop', title: 'This deck updates itself', Component: AiLoop },
 
+  { id: 'ask', title: 'A six-week beta', Component: Ask },
   { id: 'talks-back', title: 'Language learning talks back', Component: TalksBack },
   { id: 'ending', title: 'Thank you', Component: Ending },
 ]

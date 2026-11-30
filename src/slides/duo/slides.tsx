@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import { LilyAvatar, PeerAvatar } from './avatars'
+import { PeerAvatar } from './avatars'
 import { LiveConnect, Phone, type Screen } from './connect'
 import { Appear, Bubble, Card, Chip, cx, Field, Glyph, Head, hue, Owl, type Hue } from './primitives'
 import { useSteps } from './useSteps'
@@ -50,7 +50,7 @@ export function Cover() {
       </Appear>
       {/* Who you could be talking to: Lily (AI) and a real learner, as Duos draws them. */}
       <div className="cover-tile cover-lily">
-        <LilyAvatar isCardIcon />
+        <img className="lily-art" src="/assets/art/lily.png" alt="" />
       </div>
       <div className="cover-tile cover-peer">
         <PeerAvatar preset={0} />
@@ -223,7 +223,7 @@ export function Why() {
       </p>
       <div className={cx('why-row why-lily', step > 0 && 'is-past')}>
         <span className="why-tile">
-          <LilyAvatar isCardIcon />
+          <img className="lily-art" src="/assets/art/lily.png" alt="" />
         </span>
         <span>
           <span className="why-line">Lily gets you talking.</span>
@@ -240,10 +240,6 @@ export function Why() {
           </span>
           <span className="why-sub">Slang, humour, and someone counting on you.</span>
         </span>
-      </Appear>
-      {/* Duolingo's own art: the culture a language comes with, which only people pass on. */}
-      <Appear on={step > 0} delay={160} className="art why-art">
-        <img src="/assets/art/lunar-new-year.png" alt="" />
       </Appear>
     </Field>
   )
@@ -418,7 +414,9 @@ export function Launch() {
   const step = useSteps('launch', PHASES.length)
   return (
     <Field>
-      <Head kicker="Growth · Launch" color="fox" title={<>Launch in three <em>phases</em></>} width={1200} />
+      <Head kicker="Growth · Launch" color="fox" title={<>Launch in three <em>phases</em></>} width={1200}>
+        <p>From the app, to the airport, to a daily habit.</p>
+      </Head>
       <div className="phases" style={hue('fox')}>
         <div className="phase-bar">
           <span style={{ scale: `${step >= PHASES.length - 1 ? 1 : (2 * step + 1) / (2 * PHASES.length)} 1` }} />
@@ -435,10 +433,11 @@ export function Launch() {
   )
 }
 
-/** One headline target per stage, a click each; the rest of the doc's KPIs are spoken. */
+/** One headline target per stage, a click each; the rest of the doc's KPIs are spoken. Learn is ours: fewer hints means more speaking on your own. */
 const TARGETS: { stage: string; target: string; body: string }[] = [
   { stage: 'Activate', target: '7 days', body: 'to a first call' },
   { stage: 'Retain', target: '3+', body: 'calls in the first month' },
+  { stage: 'Learn', target: '½', body: 'the hints by your fifth call' },
   { stage: 'Stay safe', target: '<1%', body: 'of calls reported' },
 ]
 
@@ -447,7 +446,7 @@ export function Measure() {
   return (
     <Field>
       <Head kicker="Growth · Success" color="fox" title={<>How we’d know it <em>works</em></>} width={1200} />
-      <div className="targets">
+      <div className="targets" style={{ gridTemplateColumns: `repeat(${TARGETS.length}, 1fr)` }}>
         {TARGETS.map((item, i) => (
           <Appear key={item.stage} on={step >= i} className="target" style={hue('fox')}>
             <Chip color="fox" outline>

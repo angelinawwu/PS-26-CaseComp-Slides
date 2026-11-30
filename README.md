@@ -2,7 +2,7 @@
 
 The web slideshow for our Duolingo case competition pitch. **Duolingo Duos** (first built as Duolingo Connect) lets learners talk
 with Lily (AI), a real learner (a live call, in character), or a whole room. The prototype is
-Elisa and Ansu's, on the `codex/duos-render` branch of
+Elisa and Ansu's, on the `design/design-check` branch of
 [Duolingo-PS-2026-CaseComp](https://github.com/ansulee1216/Duolingo-PS-2026-CaseComp), and every
 phone on the slides is a photograph of its latest push. The team's research and
 problem statement are in [BRIEF.md](BRIEF.md),
@@ -36,11 +36,13 @@ stepped slide already finished.
 The repo holds two running orders over one set of slides, both in `src/slides/registry.ts`:
 
 - **Original** (`pitch`): the deck as first built, team and agenda up front.
-- **Story** (`story`): the cut in [SCRIPT.md](SCRIPT.md), about 9:30. It opens on the hook
+- **Story** (`story`): the cut in [SCRIPT.md](SCRIPT.md), about 9:05, built around the
+  judging rubric (value prop, MVP execution, technical fluency, delivery). It opens on the hook
   ("Language learning f\*cking sucks."), earns the problem statement through short statement
-  slides, then goes Features (one slide each), Design, Growth and Built with AI, and closes on a
-  callback to the first line that hands over to the live demo. Its own slides live in
-  `src/slides/duo/story.tsx` and `src/slides/duo/product.tsx`.
+  slides, shows every alternative missing a piece, then goes Product (features, safety, the
+  call), Growth, Built with AI (architecture first), and closes on the ask and a callback to
+  the first line that hands over to the live demo. Its own slides live in
+  `src/slides/duo/story.tsx`, `src/slides/duo/product.tsx` and `src/slides/duo/market.tsx`.
 
 `D` switches, staying on the same slide when both decks have it (or the nearest one before it that
 they share). The browser remembers the choice, and `?deck=story` or `?deck=pitch` in the address
@@ -65,7 +67,7 @@ teammates get the same run sheet on `git pull`.
 ## The prototype
 
 The phone screens on the slides are photographs of the prototype's latest push to
-`codex/duos-render`, so the deck follows whatever the team last pushed:
+`design/design-check`, so the deck follows whatever the team last pushed:
 
 - **`npm run dev` checks GitHub first** (`tools/prototype-check.mjs`). If the prototype has a
   commit the screens weren't shot from, it reshoots them before the deck opens (about a

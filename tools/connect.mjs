@@ -2,7 +2,7 @@
  * Pulls the latest Duos prototype from GitHub and photographs it for the slides.
  *
  * 1. Clones (or fetches) the prototype repo into .prototype/ and checks out the
- *    newest commit on PROTOTYPE_REF (codex/duos-render by default), so the
+ *    newest commit on PROTOTYPE_REF (design/design-check by default), so the
  *    slides follow whatever the team last pushed.
  * 2. Builds its Connect frontend and starts its server on a spare port. The
  *    server is what pairs a live Duos call, so this needs it running.
@@ -24,7 +24,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 export const REPO = 'https://github.com/ansulee1216/Duolingo-PS-2026-CaseComp.git'
-export const REF = process.env.PROTOTYPE_REF ?? 'codex/duos-render'
+export const REF = process.env.PROTOTYPE_REF ?? 'design/design-check'
 const DIR = fileURLToPath(new URL('../.prototype/', import.meta.url))
 const OUT = fileURLToPath(new URL('../public/assets/connect/', import.meta.url))
 
