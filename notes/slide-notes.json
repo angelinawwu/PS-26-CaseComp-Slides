@@ -10,10 +10,10 @@
     },
     "streak": {
       "narrator": "Angelina",
-      "time": "0:20",
+      "time": "0:15",
       "footage": [],
       "prototype": [],
-      "notes": "\"Raise your hand if you've kept a Duolingo streak.\" Click: \"Put us in a café in Madrid and we freeze at the counter.\" (Absorbs the old biblioteca beat.)"
+      "notes": "\"So we downloaded Duolingo. Some of us kept a streak going for years.\" Click: \"Put us in a café in Madrid and we freeze at the counter.\""
     },
     "game": {
       "narrator": "Annabella",
@@ -115,10 +115,10 @@
     },
     "growth": {
       "narrator": "Annabella",
-      "time": "0:25",
+      "time": "0:20",
       "footage": [],
       "prototype": [],
-      "notes": "Booths: ~20 linked, someone is always on. One line on the beta (30-day streaks + a friend) and creators. The booth is our Nano Banana mockup."
+      "notes": "Step two: ~20 linked booths, someone always on. The booth is our Nano Banana mockup."
     },
     "channels": {
       "narrator": "Annabella",
@@ -132,7 +132,7 @@
       "time": "0:25",
       "footage": [],
       "prototype": [],
-      "notes": ""
+      "notes": "Open the unit decisively: \"Here's how Duos launches, in three steps.\" Beta (30+ day streaks, a friend each), launch week (booths, creators), after (conversation streaks, quests)."
     },
     "measure": {
       "narrator": "Annabella",
@@ -188,14 +188,14 @@
       "time": "0:30",
       "footage": [],
       "prototype": [],
-      "notes": "Answers the second gap: unstructured. Four clicks, each a fear and its answer. Close: \"It's a tab next to Learn, and every call ends like a lesson.\""
+      "notes": "Four clicks, each a fear and its answer. End on the handoff: \"That's the product. Annabella, how does it reach people?\""
     },
     "ai-team": {
       "narrator": "Elisa",
       "time": "0:35",
       "footage": [],
       "prototype": [],
-      "notes": "Four clicks: Codex and Claude Code in Cursor (two prototypes on day one, robot test); the design tool; Granola; Nano Banana."
+      "notes": "Four clicks: Cursor, whose agent built two prototypes on day one and the robot test; the design tool, built in Cursor; Granola; Nano Banana."
     },
     "ai-loop": {
       "narrator": "Elisa",
@@ -206,17 +206,17 @@
     },
     "landscape": {
       "narrator": "Ansu",
-      "time": "0:30",
+      "time": "0:25",
       "footage": [],
       "prototype": [],
-      "notes": "Three rows: exchange apps have people but no safety or structure; tutors cost money and show your face; AI partners, Duolingo's own Lily call included, have no person. Click: Duos ticks all four. Frame the three gaps: unsafe, unstructured, empty."
+      "notes": "Three rows, one line each. Click: Duos ticks all four. Name the three gaps: unsafe, unstructured, empty."
     },
     "edge": {
       "narrator": "Annabella",
-      "time": "0:30",
+      "time": "0:25",
       "footage": [],
       "prototype": [],
-      "notes": "Answers the third gap: empty. Three clicks: 64.9M daily learners, 13.1M subscribers, Lily already built. Source: Q3 2026 shareholder letter."
+      "notes": "Step one works because only Duolingo can fill the room. Three clicks: 64.9M daily learners, 13.1M subscribers, Lily already built."
     },
     "hood": {
       "narrator": "Elisa",
@@ -231,6 +231,13 @@
       "footage": [],
       "prototype": [],
       "notes": "Six-week beta, 30+ day streaks plus a friend; we need Lily's AI and age pools, both exist; success is our targets, or we rethink it."
+    },
+    "biblioteca": {
+      "narrator": "Angelina",
+      "time": "0:15",
+      "footage": [],
+      "prototype": [],
+      "notes": "\"Raise your hand if you took a language in school.\" Click: the four years. \"We can find the library. We just can't talk to anyone once we're there.\""
     }
   }
 }
