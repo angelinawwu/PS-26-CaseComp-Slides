@@ -34,3 +34,6 @@ export
 .cursor
 .gemini
 .windsurf
+
+# The prototype, cloned by tools/connect.mjs
+.prototype
