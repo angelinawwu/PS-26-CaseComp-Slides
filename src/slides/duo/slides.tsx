@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { LilyAvatar, PeerAvatar } from './avatars'
 import { LiveConnect, Phone, type Screen } from './connect'
 import { Appear, Bubble, Card, Chip, cx, Field, Glyph, Head, hue, Owl, type Hue } from './primitives'
@@ -14,12 +15,12 @@ import './slides.css'
 
 // ---------------------------------------------------------------- Intro
 
-/** Edit to the real team. Colours run in Duo's order, one per person. */
-const TEAM: { name: string; role: string; color: Hue; avatar: string }[] = [
-  { name: 'Angelina', role: 'Product design', color: 'feather', avatar: '/assets/team/angelina.jpg' },
-  { name: 'Annabella', role: 'Product growth', color: 'macaw', avatar: '/assets/team/annabella.jpg' },
-  { name: 'Elisa', role: 'Product management', color: 'fox', avatar: '/assets/team/elisa.jpg' },
-  { name: 'Ansu', role: 'Product management', color: 'beetle', avatar: '/assets/team/ansu.jpg' },
+/** Each card takes its colour from the background in that person's avatar. */
+const TEAM: { name: string; role: string; color: string; avatar: string }[] = [
+  { name: 'Angelina', role: 'Product design', color: '#d55da5', avatar: '/assets/team/angelina.jpg' },
+  { name: 'Annabella', role: 'Product growth', color: '#faa3d6', avatar: '/assets/team/annabella.jpg' },
+  { name: 'Elisa', role: 'Product management', color: '#43b488', avatar: '/assets/team/elisa.jpg' },
+  { name: 'Ansu', role: 'Product management', color: '#2661ad', avatar: '/assets/team/ansu.jpg' },
 ]
 
 export function Cover() {
@@ -66,7 +67,7 @@ export function Team() {
         {TEAM.map((person, i) => (
           <Appear key={person.name} delay={60 * i}>
             <Card className="team-card">
-              <span className="team-avatar" style={hue(person.color)}>
+              <span className="team-avatar" style={{ '--hue': person.color } as CSSProperties}>
                 <img src={person.avatar} alt="" />
               </span>
               <h3>{person.name}</h3>

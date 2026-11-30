@@ -75,7 +75,7 @@
   margin-bottom: 28px;
   overflow: hidden;
   border-radius: 32px;
-  box-shadow: 0 8px 0 var(--hue);
+  box-shadow: 0 8px 0 color-mix(in srgb, var(--hue) 78%, black);
 }
 
 .team-avatar img {
