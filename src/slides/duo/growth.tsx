@@ -17,15 +17,15 @@ type GlyphName = Parameters<typeof Glyph>[0]['name']
 
 /** What the invite comes with: a reason to say yes to a first call. */
 const PERKS: { title: string; body: string; glyph: GlyphName }[] = [
-  { title: 'Early-caller badge', body: 'For the first to try it', glyph: 'gem' },
-  { title: '2× XP', body: 'On your first three calls', glyph: 'bolt' },
+  { title: 'A badge', body: 'For your first call', glyph: 'gem' },
+  { title: 'Double XP', body: 'On your first three calls', glyph: 'bolt' },
 ]
 
 export function InApp() {
   return (
     <Field>
-      <Head kicker="Step 1 · In the app" color="fox" title={<>Ask right after a <em>lesson</em></>} width={900}>
-        <p>When the words are fresh.</p>
+      <Head kicker="Step 1 · In the app" color="fox" title={<>Duo invites you after a <em>lesson</em></>} width={900}>
+        <p>To a real call, while the words are fresh.</p>
       </Head>
       <Marks items={PERKS} className="inapp-perks" />
       <Owl className="inapp-owl" size={420} look="left" />
@@ -38,7 +38,7 @@ export function InApp() {
 
 // ---------------------------------------------------------------- Social
 
-const TAGS = ['#SpeakYourStreak', '#LearnBetterInDuos']
+const TAGS = ['#SpeakYourStreak']
 
 /**
  * A creator's split screen (two learners, live), then the hashtags people
@@ -48,8 +48,8 @@ export function Social() {
   const step = useSteps('social', 2)
   return (
     <Field>
-      <Head kicker="Step 2 · Online" color="fox" title={<>Made to be <em>shared</em></>} width={800}>
-        <p>A first call is great to watch.</p>
+      <Head kicker="Step 2 · Online" color="fox" title={<>Creators film their <em>first call</em></>} width={800}>
+        <p>Then everyone posts their own.</p>
       </Head>
       <div className="split" style={hue('fox')}>
         <div className="split-tile split-a">
@@ -79,7 +79,7 @@ export function Social() {
 
 /** Partners in the order a trip meets them, one per click, on Duo's progress bar. */
 const TRIP: { title: string; when: string; glyph: GlyphName }[] = [
-  { title: 'Campus', when: 'Before you go', glyph: 'people' },
+  { title: 'Study abroad', when: 'Before you go', glyph: 'people' },
   { title: 'Airlines', when: 'On the way', glyph: 'plane' },
   { title: 'Tourism boards', when: 'When you land', glyph: 'flag' },
   { title: 'Festivals', when: 'While you’re there', glyph: 'heart' },
@@ -89,8 +89,8 @@ export function Partners() {
   const step = useSteps('partners', TRIP.length)
   return (
     <Field>
-      <Head kicker="Step 3 · All trip long" color="fox" title={<>Partners along the <em>trip</em></>} width={1200}>
-        <p>Each one reaches you right before you need to speak.</p>
+      <Head kicker="Step 3 · Through partners" color="fox" title={<>Partners who reach <em>travelers</em></>} width={1200}>
+        <p>Each one reaches people right before they need to speak.</p>
       </Head>
       <div className="trip" style={{ ...hue('fox'), gridTemplateColumns: `repeat(${TRIP.length}, 1fr)` }}>
         <div className="phase-bar">

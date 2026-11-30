@@ -79,17 +79,17 @@ export function Landscape() {
  * Duolingo already has the crowd, the subscribers and Lily's AI.
  */
 const EDGE: { n: string; title: string; body: string }[] = [
-  { n: '64.9M', title: 'learners, every day', body: 'Someone at your level is always on.' },
-  { n: '13.1M', title: 'paying subscribers', body: 'Rooms gives them a reason to go Super.' },
-  { n: 'Lily', title: 'already talks', body: 'Video Call ships in Max; Duos reuses it.' },
+  { n: '64.9M', title: 'people learn every day', body: 'Someone at your level is always online.' },
+  { n: '13.1M', title: 'already pay', body: 'Rooms gives them one more reason to.' },
+  { n: 'Lily', title: 'already talks', body: 'Duolingo’s AI can already hold a call.' },
 ]
 
 export function Edge() {
   const step = useSteps('edge', EDGE.length)
   return (
     <Field>
-      <Head kicker="Growth · The edge" color="fox" title={<>Only Duolingo can <em>fill the room</em></>} width={1400}>
-        <p>Talking apps die when nobody’s online at your level.</p>
+      <Head kicker="Growth · Why Duolingo" color="fox" title={<>Duolingo already has the <em>crowd</em></>} width={1400}>
+        <p>A talking app only works if someone’s there to talk to.</p>
       </Head>
       <div className="edge" style={hue('fox')}>
         {EDGE.map((item, i) => (

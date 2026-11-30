@@ -370,7 +370,7 @@ export function Booths() {
   return (
     <Field>
       <Head kicker="Step 2 · At the airport" color="fox" title={<>Duos booths at the <em>airport</em></>} width={800}>
-        <p>Turn your layover into a conversation.</p>
+        <p>Pick up the phone, talk to a learner at another airport.</p>
       </Head>
       <Appear delay={120} as="p" className="booth-fact" style={hue('fox')}>
         <span>~20</span>
@@ -405,16 +405,16 @@ export function Channels() {
  * where it meets you; the slides after it carry the same "Step N" kicker.
  */
 const PHASES: { title: string; body: string }[] = [
-  { title: 'In the app', body: 'Beta: 30+ day streaks' },
-  { title: 'At the airport', body: 'Launch week: booths open' },
-  { title: 'All trip long', body: 'After launch: partners' },
+  { title: 'In the app', body: 'Duo invites you after a lesson' },
+  { title: 'At the airport', body: 'Call booths, filmed and shared' },
+  { title: 'Through partners', body: 'Schools, airlines, cities' },
 ]
 
 export function Launch() {
   const step = useSteps('launch', PHASES.length)
   return (
     <Field>
-      <Head kicker="Growth · Launch" color="fox" title={<>Launch in three <em>steps</em></>} width={1200}>
+      <Head kicker="Growth · The plan" color="fox" title={<>Launch in three <em>steps</em></>} width={1200}>
         <p>Meet learners right before they need to speak.</p>
       </Head>
       <div className="phases" style={hue('fox')}>
@@ -435,10 +435,10 @@ export function Launch() {
 
 /** One headline target per stage, a click each; the rest of the doc's KPIs are spoken. Learn is ours: fewer hints means more speaking on your own. */
 const TARGETS: { stage: string; target: string; body: string }[] = [
-  { stage: 'Activate', target: '7 days', body: 'to a first call' },
-  { stage: 'Retain', target: '3+', body: 'calls in the first month' },
-  { stage: 'Learn', target: '½', body: 'the hints by your fifth call' },
-  { stage: 'Stay safe', target: '<1%', body: 'of calls reported' },
+  { stage: 'They try it', target: '7 days', body: 'from sign-up to a first call' },
+  { stage: 'They come back', target: '3+', body: 'calls in the first month' },
+  { stage: 'They improve', target: '50%', body: 'fewer hints by the fifth call' },
+  { stage: 'It’s safe', target: '<1%', body: 'of calls reported' },
 ]
 
 export function Measure() {

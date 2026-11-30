@@ -62,12 +62,12 @@ export const slides: SlideDef[] = [
   { id: 'stakes', title: 'Every fear, designed out', Component: Stakes },
 
   // Growth opens on the problem it solves (an empty room), then the plan, then one slide per step.
-  { id: 'edge', title: 'Only Duolingo can fill the room', Component: Edge },
+  { id: 'edge', title: 'Duolingo already has the crowd', Component: Edge },
   { id: 'launch', title: 'Launch in three steps', Component: Launch },
-  { id: 'in-app', title: 'Ask right after a lesson', Component: InApp },
+  { id: 'in-app', title: 'Duo invites you after a lesson', Component: InApp },
   { id: 'growth', title: 'Duos booths at the airport', Component: Booths },
-  { id: 'social', title: 'Made to be shared', Component: Social },
-  { id: 'partners', title: 'Partners along the trip', Component: Partners },
+  { id: 'social', title: 'Creators film their first call', Component: Social },
+  { id: 'partners', title: 'Partners who reach travelers', Component: Partners },
   { id: 'measure', title: 'How we’d know it works', Component: Measure },
 
   { id: 'hood', title: 'Your real voice never leaves your phone', Component: UnderTheHood },
