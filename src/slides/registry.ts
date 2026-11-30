@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react'
 import {
   Agenda,
+  Booths,
   Cover,
   Demo,
   Ending,
@@ -52,7 +53,7 @@ const pitch: SlideDef[] = [
 
   { id: 'demo', title: 'Live demo', Component: Demo },
 
-  { id: 'growth', title: 'Getting it in front of learners', Component: stubs.Growth },
+  { id: 'growth', title: 'Duos booths at the airport', Component: Booths },
   { id: 'measure', title: 'How we’d know it works', Component: stubs.Measure },
 
   { id: 'ending', title: 'Thank you', Component: Ending },
@@ -83,7 +84,7 @@ const story: SlideDef[] = [
 
   { id: 'demo', title: 'Live demo', Component: Demo },
 
-  { id: 'growth', title: 'Getting it in front of learners', Component: stubs.Growth },
+  { id: 'growth', title: 'Duos booths at the airport', Component: Booths },
   { id: 'measure', title: 'How we’d know it works', Component: stubs.Measure },
 
   { id: 'team', title: 'Who we are', Component: Team },

@@ -362,6 +362,48 @@ export function Demo() {
   )
 }
 
+// ---------------------------------------------------------------- Growth
+
+/**
+ * The launch: green call booths in international airports, each linked to the
+ * others, so whoever steps in is matched with a traveller somewhere else.
+ * The booth is drawn from deck pieces until the team's mockup lands.
+ */
+const BOOTH: { title: string; body: string }[] = [
+  { title: 'Step in', body: 'Design your avatar, or scan in and earn XP.' },
+  { title: 'Pick a language', body: 'The one you’re flying to.' },
+  { title: 'Talk to another airport', body: '~20 booths worldwide, so someone’s always on.' },
+  { title: 'Take it with you', body: 'Leave with Duos on your phone.' },
+]
+
+export function Booths() {
+  return (
+    <Field>
+      <Head kicker="Growth · Launch" color="fox" title={<>Duos booths at the <em>airport</em></>} width={1000}>
+        <p>Where travellers need the language, with time to kill.</p>
+      </Head>
+      <ol className="how-list booth-steps">
+        {BOOTH.map((item, i) => (
+          <Appear as="li" key={item.title} delay={80 * i} style={hue('fox')}>
+            <span className="how-n">{i + 1}</span>
+            <span>
+              <b>{item.title}</b>
+              {item.body}
+            </span>
+          </Appear>
+        ))}
+      </ol>
+      <div className="booth">
+        <Owl className="booth-owl" size={190} look="left" />
+        <p className="booth-sign">Learn better in Duos</p>
+        <div className="booth-window">
+          <Phone screen="call" width={250} />
+        </div>
+      </div>
+    </Field>
+  )
+}
+
 // ---------------------------------------------------------------- Stubs
 
 /**
@@ -391,12 +433,6 @@ export const stubs = {
     'Duolingo cut its branching paths for one linear path',
     'Example of the game winning over the learning',
     '“Pretty-looking trash”: the costume comes off on the next slide',
-  ]),
-  Growth: stub('Growth', 'fox', 'Getting it in front of learners', [
-    'A popup after a lesson invites you to a call',
-    'Win back lapsed streaks with a call instead of a lesson',
-    '“42,810 learners online” on the Duos tab: show the crowd',
-    'Competitor to beat: HelloTalk',
   ]),
   Measure: stub('Growth', 'fox', 'How we’d know it works', [
     'Time speaking, phrases learned, live calls (the profile stats in the MVP)',
