@@ -273,6 +273,16 @@
   top: 560px;
 }
 
+/* The evidence, small and quiet under the claim. */
+.fear-source {
+  left: 120px;
+  top: 900px;
+  margin: 0;
+  font-size: var(--text);
+  font-weight: 700;
+  color: var(--wolf);
+}
+
 /* ---------- talks back ---------- */
 
 /* The hook, quoted in its own type: the one place plain Helvetica sits on a Duo slide. */
