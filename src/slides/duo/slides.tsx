@@ -1,4 +1,4 @@
-import { LilyAvatar, PeerAvatar } from './avatars'
+import { LilyAvatar, PeerAvatar, TeamAvatar, type TeamMember } from './avatars'
 import { LiveConnect, Phone, type Screen } from './connect'
 import { Appear, Bubble, Card, Chip, cx, Field, Glyph, Head, hue, Owl, type Hue } from './primitives'
 import { useSteps } from './useSteps'
@@ -14,11 +14,11 @@ import './slides.css'
 // ---------------------------------------------------------------- Intro
 
 /** Edit to the real team. Colours run in Duo's order, one per person. */
-const TEAM: { name: string; role: string; color: Hue }[] = [
-  { name: 'Angelina', role: 'Role', color: 'feather' },
-  { name: 'Annabella', role: 'Role', color: 'macaw' },
-  { name: 'Elisa', role: 'Role', color: 'fox' },
-  { name: 'Ansu', role: 'Role', color: 'beetle' },
+const TEAM: { name: string; role: string; color: Hue; avatar: TeamMember }[] = [
+  { name: 'Angelina', role: 'Role', color: 'feather', avatar: 'angelina' },
+  { name: 'Annabella', role: 'Role', color: 'macaw', avatar: 'annabella' },
+  { name: 'Elisa', role: 'Role', color: 'fox', avatar: 'elisa' },
+  { name: 'Ansu', role: 'Role', color: 'beetle', avatar: 'ansu' },
 ]
 
 export function Cover() {
@@ -66,7 +66,7 @@ export function Team() {
           <Appear key={person.name} delay={60 * i}>
             <Card className="team-card">
               <span className="team-avatar" style={hue(person.color)}>
-                {person.name[0]}
+                <TeamAvatar who={person.avatar} />
               </span>
               <h3>{person.name}</h3>
               <p>{person.role}</p>
