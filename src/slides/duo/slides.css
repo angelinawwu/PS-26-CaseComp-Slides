@@ -15,6 +15,8 @@
 .cover-bubble {
   left: 1300px;
   top: 150px;
+  /* Pops out of its tail, toward the owl. */
+  transform-origin: 50% 100%;
 }
 
 /* Who you could be talking to, as Duos draws them: Lily and a real learner, each on a lip a shade darker than their backdrop. */
@@ -539,9 +541,12 @@
   top: 250px;
 }
 
+/* Centred over the owl, so the tail lands between its ear tufts. */
 .ending-bubble {
-  left: 1090px;
+  left: 960px;
   top: 130px;
+  translate: -50% 0;
+  transform-origin: 50% 100%;
 }
 
 .ending .head {
