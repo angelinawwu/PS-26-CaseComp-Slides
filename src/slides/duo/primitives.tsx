@@ -157,9 +157,9 @@ export function Owl({ size = 320, look = 'ahead', className, style }: { size?: n
         <ellipse cx="78" cy="188" rx="15" ry="8" />
         <ellipse cx="122" cy="188" rx="15" ry="8" />
       </g>
-      {/* Body with ear tufts. */}
+      {/* Body with ear tufts: short, soft points, not a cat's ears. */}
       <path
-        d="M36 78 C34 44 48 30 62 28 L64 8 L86 26 C95 24 105 24 114 26 L136 8 L138 28 C152 30 166 44 164 78 L166 136 C166 170 140 186 100 186 C60 186 34 170 34 136 Z"
+        d="M36 78 C34 46 46 32 58 29 C58 22 60 15 66 10 C74 15 81 21 86 26 C95 24 105 24 114 26 C119 21 126 15 134 10 C140 15 142 22 142 29 C154 32 166 46 164 78 L166 136 C166 170 140 186 100 186 C60 186 34 170 34 136 Z"
         fill="var(--feather)"
       />
       {/* Wings. */}
@@ -169,18 +169,18 @@ export function Owl({ size = 320, look = 'ahead', className, style }: { size?: n
       </g>
       {/* Belly. */}
       <ellipse cx="100" cy="146" rx="46" ry="34" fill="var(--mask)" />
-      {/* Eyes. */}
+      {/* Eyes: big and almost touching, the way Duo looks at you. */}
       <g fill="#fff">
-        <circle cx="70" cy="80" r="27" />
-        <circle cx="130" cy="80" r="27" />
+        <circle cx="70" cy="80" r="30" />
+        <circle cx="130" cy="80" r="30" />
       </g>
       <g fill="var(--eel)">
-        <circle cx={73 + dx} cy={82 + dy} r="13" />
-        <circle cx={127 + dx} cy={82 + dy} r="13" />
+        <circle cx={74 + dx} cy={83 + dy} r="15" />
+        <circle cx={126 + dx} cy={83 + dy} r="15" />
       </g>
       <g fill="#fff">
-        <circle cx={77 + dx} cy={77 + dy} r="4" />
-        <circle cx={131 + dx} cy={77 + dy} r="4" />
+        <circle cx={79 + dx} cy={77 + dy} r="5" />
+        <circle cx={131 + dx} cy={77 + dy} r="5" />
       </g>
       {/* Beak. */}
       <path d="M86 104 C92 98 108 98 114 104 L103 122 C101 125 99 125 97 122 Z" fill="var(--fox)" />
