@@ -397,18 +397,18 @@ export function Booths() {
   )
 }
 
-/** After the airports: the other places travellers already are, and the app itself. */
+/** After the airports: the app itself, then the other places travellers already are (GTM doc). */
 const CHANNELS: { title: string; body: string; glyph: Parameters<typeof Glyph>[0]['name'] }[] = [
-  { title: 'Campus pop-ups', body: 'For study abroad: “Going to Spain? Going to Italy?” Meet people headed your way.', glyph: 'flag' },
-  { title: 'Airlines', body: 'A pre-flight email: check in, then warm up the language.', glyph: 'plane' },
-  { title: 'Travel creators', body: 'Micro-influencers and TikToks from the booths, before launch.', glyph: 'heart' },
-  { title: 'Inside the app', body: 'After a Lily chat, a nudge to try a real person.', glyph: 'chat' },
+  { title: 'Inside the app', body: 'A nudge after a lesson or a Lily chat. Double XP on your first three calls.', glyph: 'chat' },
+  { title: 'Creators', body: 'Travel and language creators test their Duolingo live. #SpeakYourStreak', glyph: 'heart' },
+  { title: 'Airlines', body: 'A pre-flight email, and Duos in the in-flight entertainment.', glyph: 'plane' },
+  { title: 'Campus & culture', body: 'Study-abroad programs, language departments, tourism boards, festivals.', glyph: 'flag' },
 ]
 
 export function Channels() {
   return (
     <Field>
-      <Head kicker="Growth" color="fox" title={<>Then, wherever <em>travellers</em> are</>} width={1200}>
+      <Head kicker="Growth · Channels" color="fox" title={<>Then, wherever <em>travellers</em> are</>} width={1200}>
         <p>Families, business trips, study abroad: not just college students.</p>
       </Head>
       <div className="channels">
