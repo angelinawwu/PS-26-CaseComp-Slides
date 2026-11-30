@@ -91,14 +91,18 @@ const open = async (url) => {
   const context = await browser.newContext({ viewport: { width: 640, height: 1000 }, deviceScaleFactor: 2, permissions: ['microphone'] })
   const page = await context.newPage()
   await page.goto(url)
+  await dress(page)
+  return page
+}
+// The phone alone: no presenter panel, nothing behind its rounded corners, and
+// no shadow (it would fill the corners of the cut-out; the deck draws its own).
+// A reload drops it, so it goes on again after one.
+async function dress(page) {
   await page.waitForTimeout(1200)
-  // The phone alone: no presenter panel, nothing behind its rounded corners, and
-  // no shadow (it would fill the corners of the cut-out; the deck draws its own).
   await page.addStyleTag({
     content:
       'aside, .fixed { display: none !important } body, #root > div { background: transparent !important } [class*="rounded-[56px]"] { box-shadow: none !important }',
   })
-  return page
 }
 const shot = async (page, name, wait = 300) => {
   await page.waitForTimeout(wait)
@@ -132,7 +136,7 @@ let server = await serve(3107, 180)
   await page.getByRole('button', { name: 'Enter the living room' }).click()
   await shot(page, 'room', 5000)
   await page.reload()
-  await page.waitForTimeout(1200)
+  await dress(page)
 
   await page.getByRole('button', { name: /safety/i }).last().click()
   await shot(page, 'safety', 800)
