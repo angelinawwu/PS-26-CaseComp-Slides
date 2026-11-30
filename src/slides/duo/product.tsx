@@ -174,6 +174,10 @@ export function Ladder() {
           </Appear>
         ))}
       </div>
+      {/* Duolingo's own art: whoever reaches the top rung. */}
+      <Appear on={step >= LADDER.length - 1} delay={160} className="art ladder-art">
+        <img src="/assets/art/hiker.png" alt="" />
+      </Appear>
     </Field>
   )
 }

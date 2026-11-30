@@ -113,6 +113,13 @@
   color: var(--wolf);
 }
 
+/* The climber at the top, on the bottom edge where the drawing is cut off. */
+.ladder-art {
+  left: 1380px;
+  top: 648px;
+  width: 500px;
+}
+
 /* ---------- design: the call, annotated ---------- */
 
 .stakes {
