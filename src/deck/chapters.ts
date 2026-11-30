@@ -18,9 +18,11 @@ const BY_DECK: Record<DeckName, { label: string; from: string; to: string; color
   story: [
     { label: 'Hook', from: 'cover', to: 'streak', color: 'feather' },
     { label: 'Problem', from: 'keep', to: 'problem', color: 'beetle' },
-    { label: 'Solution', from: 'solution', to: 'safety', color: 'macaw' },
-    { label: 'Demo', from: 'demo', to: 'demo', color: 'cardinal' },
-    { label: 'Growth', from: 'position', to: 'next', color: 'fox' },
+    { label: 'Solution', from: 'solution', to: 'why', color: 'macaw' },
+    { label: 'Features', from: 'f-lily', to: 'f-rooms', color: 'cardinal' },
+    { label: 'Design', from: 'safe', to: 'native', color: 'humpback' },
+    { label: 'Growth', from: 'position', to: 'measure', color: 'fox' },
+    { label: 'Built with AI', from: 'ai-team', to: 'ai-loop', color: 'beetle' },
     { label: 'Close', from: 'talks-back', to: 'ending', color: 'feather' },
   ],
 }
