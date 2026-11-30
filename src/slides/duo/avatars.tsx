@@ -1,5 +1,5 @@
 /*
- * The characters from Ansu's Duolingo Connect prototype (src/App.jsx), so the
+ * The characters from Ansu's Duolingo Duos prototype (first built as Duolingo Connect) (src/App.jsx), so the
  * slides and the live demo show the same people: Lily, the AI partner, and the
  * three avatars a learner can call as (Maya, the learner, and you). Copied as
  * drawn, typed for the deck; keep them in step with the prototype.
@@ -162,4 +162,174 @@ export function PeerAvatar({ preset = 0, isSpeaking = false }: { preset?: 0 | 1 
       </g>
     </svg>
   );
+}
+
+
+/*
+ * The team, drawn from our photos in the learners' build above: the same head,
+ * eyes, nose and mouth, the same collar and shirt, so we look like people you
+ * could call on Duos.
+ */
+
+export type TeamMember = 'angelina' | 'annabella' | 'elisa' | 'ansu'
+
+/** Eyes and nose, as the learners have them. */
+function Face({ iris, nose }: { iris: string; nose: string }) {
+  return (
+    <>
+      <rect x="108" y="132" width="28" height="40" rx="14" fill="#FFFFFF" />
+      <rect x="144" y="132" width="28" height="40" rx="14" fill="#FFFFFF" />
+      <rect x="118" y="142" width="13" height="23" rx="6.5" fill={iris} />
+      <circle cx="117" cy="151" r="4.5" fill="#FFFFFF" />
+      <rect x="154" y="142" width="13" height="23" rx="6.5" fill={iris} />
+      <circle cx="153" cy="151" r="4.5" fill="#FFFFFF" />
+      <path d="M140 163 C135 172, 131 183, 140 183 C149 183, 145 172, 140 163 Z" fill={nose} />
+    </>
+  )
+}
+
+/** The learners' mouth: a small round one with a curve beside it; it talks the same way. */
+function Mouth({ isSpeaking, fill, line }: { isSpeaking: boolean; fill: string; line: string }) {
+  return (
+    <>
+      {isSpeaking ? (
+        <ellipse cx="150" cy="197" rx="9" ry="11" fill={fill}>
+          <animate attributeName="ry" values="4;12;5;11;4" dur="0.22s" repeatCount="indefinite" />
+        </ellipse>
+      ) : (
+        <circle cx="150" cy="197" r="8" fill={fill} />
+      )}
+      <path d="M152 210 Q163 209 165 197" stroke={line} strokeWidth="4" strokeLinecap="round" fill="none" />
+    </>
+  )
+}
+
+/** The learners' shirt, and the collar band under the chin. */
+function Shirt({ fill, collar }: { fill: string; collar: string }) {
+  return (
+    <>
+      <path d="M68 320 L88 242 Q140 234 192 242 L212 320 Z" fill={fill} />
+      <rect x="98" y="218" width="84" height="30" rx="12" fill={collar} />
+    </>
+  )
+}
+
+/** Long waves with a centre part, behind the shoulders: dark at the root, `ends` below. */
+function WavesBack({ root, ends }: { root: string; ends: string }) {
+  return (
+    <>
+      <path d="M72 150 C62 74, 218 74, 208 150 L212 180 Q228 200 214 222 Q230 246 212 270 Q226 292 210 320 L70 320 Q54 292 68 270 Q50 246 66 222 Q52 200 68 180 Z" fill={root} />
+      <path d="M66 222 Q50 246 68 270 Q54 292 70 320 L210 320 Q226 292 212 270 Q230 246 214 222 Z" fill={ends} />
+    </>
+  )
+}
+
+/** The same waves in front: the part over the forehead, and a length over each shoulder. */
+function WavesFront({ root, ends }: { root: string; ends: string }) {
+  return (
+    <>
+      <path d="M140 100 C104 98, 80 118, 78 178 L94 170 Q100 126 140 112 Z" fill={root} />
+      <path d="M140 100 C176 98, 200 118, 202 178 L186 170 Q180 126 140 112 Z" fill={root} />
+      <path d="M78 170 Q66 200 80 228 L102 228 Q92 200 96 166 Z" fill={root} />
+      <path d="M202 170 Q214 200 200 228 L178 228 Q188 200 184 166 Z" fill={root} />
+      <path d="M80 228 Q68 258 84 292 L104 290 Q94 258 102 228 Z" fill={ends} />
+      <path d="M200 228 Q212 258 196 292 L176 290 Q186 258 178 228 Z" fill={ends} />
+    </>
+  )
+}
+
+export function TeamAvatar({ who, isSpeaking = false }: { who: TeamMember; isSpeaking?: boolean }) {
+  // Angelina: long straight black hair, full bangs, a black top and a pendant on a cord.
+  if (who === 'angelina') {
+    return (
+      <svg className="avatar-art" viewBox="0 0 280 320" fill="none">
+        <rect width="280" height="320" fill="#D7FFB8" />
+        <g className={isSpeaking ? 'duo-talk' : ''}>
+          <path d="M70 150 C62 70, 218 70, 210 150 L224 320 L56 320 Z" fill="#26211F" />
+          <Shirt fill="#3A3238" collar="#2E2A30" />
+          <path d="M110 246 Q140 292 170 246" stroke="#1E1E1E" strokeWidth="3" fill="none" />
+          <circle cx="140" cy="272" r="7" fill="#C9CED6" />
+          <circle cx="138" cy="270" r="2.5" fill="#FFFFFF" />
+          <rect x="82" y="108" width="116" height="118" rx="34" fill="#F6C9A6" />
+          <Face iris="#3B2314" nose="#D9926E" />
+          <Mouth isSpeaking={isSpeaking} fill="#6E261E" line="#D9926E" />
+          <path d="M80 146 C74 82, 206 82, 200 146 L196 128 Q182 134 170 126 Q156 134 140 126 Q124 134 110 126 Q98 134 84 128 Z" fill="#26211F" />
+          <path d="M82 128 Q72 200 78 300 L102 300 Q92 210 96 132 Z" fill="#26211F" />
+          <path d="M198 128 Q208 200 202 300 L178 300 Q188 210 184 132 Z" fill="#26211F" />
+          <path d="M112 96 Q134 88 158 94" stroke="#4A4140" strokeWidth="4" strokeLinecap="round" />
+        </g>
+      </svg>
+    )
+  }
+
+  // Annabella: long waves, dark at the root with caramel lengths, a black blazer and a red clover.
+  if (who === 'annabella') {
+    return (
+      <svg className="avatar-art" viewBox="0 0 280 320" fill="none">
+        <rect width="280" height="320" fill="#DDF4FF" />
+        <g className={isSpeaking ? 'duo-talk' : ''}>
+          <WavesBack root="#5A3A28" ends="#B97A45" />
+          <Shirt fill="#232129" collar="#F4EBDD" />
+          <path d="M112 240 L140 296 L168 240 Z" fill="#F4EBDD" />
+          <path d="M116 246 Q140 270 164 246" stroke="#D8AE5A" strokeWidth="2.5" fill="none" />
+          <g fill="#C8202F">
+            <circle cx="136" cy="266" r="4.5" />
+            <circle cx="144" cy="266" r="4.5" />
+            <circle cx="136" cy="274" r="4.5" />
+            <circle cx="144" cy="274" r="4.5" />
+          </g>
+          <rect x="82" y="108" width="116" height="118" rx="34" fill="#F3C5A0" />
+          <Face iris="#4A2E1F" nose="#D58C68" />
+          <path d="M104 140 L98 134 M106 134 L102 126" stroke="#2A1A12" strokeWidth="3" strokeLinecap="round" />
+          <path d="M176 140 L182 134 M174 134 L178 126" stroke="#2A1A12" strokeWidth="3" strokeLinecap="round" />
+          <Mouth isSpeaking={isSpeaking} fill="#6E261E" line="#D58C68" />
+          <WavesFront root="#5A3A28" ends="#B97A45" />
+        </g>
+      </svg>
+    )
+  }
+
+  // Ansu: short dark hair with a heavy fringe, a dark jacket with a fleece collar, headphones round the neck.
+  if (who === 'ansu') {
+    return (
+      <svg className="avatar-art" viewBox="0 0 280 320" fill="none">
+        <rect width="280" height="320" fill="#F3E3FF" />
+        <g className={isSpeaking ? 'duo-talk' : ''}>
+          <Shirt fill="#1F2633" collar="#F4F4F4" />
+          <path d="M116 244 L164 244 L160 320 L120 320 Z" fill="#F4F4F4" />
+          <path d="M88 244 Q102 234 118 240 L112 286 Q94 270 88 244 Z" fill="#33302E" />
+          <path d="M192 244 Q178 234 162 240 L168 286 Q186 270 192 244 Z" fill="#33302E" />
+          <path d="M86 236 Q140 268 194 236" stroke="#D2D4D8" strokeWidth="9" strokeLinecap="round" fill="none" />
+          <rect x="66" y="220" width="40" height="48" rx="18" fill="#E3E5E8" />
+          <rect x="174" y="220" width="40" height="48" rx="18" fill="#E3E5E8" />
+          <rect x="76" y="230" width="20" height="28" rx="10" fill="#C3C6CB" />
+          <rect x="184" y="230" width="20" height="28" rx="10" fill="#C3C6CB" />
+          <circle cx="76" cy="166" r="18" fill="#EFC3A0" />
+          <circle cx="204" cy="166" r="18" fill="#EFC3A0" />
+          <rect x="82" y="108" width="116" height="118" rx="34" fill="#EFC3A0" />
+          <Face iris="#2A1C14" nose="#D08C68" />
+          <Mouth isSpeaking={isSpeaking} fill="#6E261E" line="#D08C68" />
+          <path d="M74 158 C58 60, 222 60, 206 158 L200 132 Q188 140 176 128 Q162 142 148 128 Q132 142 118 128 Q104 140 90 130 L82 158 Z" fill="#1E1B1D" />
+        </g>
+      </svg>
+    )
+  }
+
+  // Elisa: long dark waves warming to auburn, a black blazer over a white blouse, small hoops.
+  return (
+    <svg className="avatar-art" viewBox="0 0 280 320" fill="none">
+      <rect width="280" height="320" fill="#FFEBCC" />
+      <g className={isSpeaking ? 'duo-talk' : ''}>
+        <WavesBack root="#3B241A" ends="#7C3F26" />
+        <Shirt fill="#1E1D22" collar="#FFFFFF" />
+        <path d="M110 240 L140 302 L170 240 Z" fill="#FFFFFF" />
+        <circle cx="76" cy="186" r="9" stroke="#E2C27A" strokeWidth="3" />
+        <circle cx="204" cy="186" r="9" stroke="#E2C27A" strokeWidth="3" />
+        <rect x="82" y="108" width="116" height="118" rx="34" fill="#ECBC98" />
+        <Face iris="#3B2314" nose="#CF8664" />
+        <Mouth isSpeaking={isSpeaking} fill="#B8343C" line="#CF8664" />
+        <WavesFront root="#3B241A" ends="#7C3F26" />
+      </g>
+    </svg>
+  )
 }

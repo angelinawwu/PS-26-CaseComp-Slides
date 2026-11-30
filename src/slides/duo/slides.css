@@ -15,15 +15,17 @@
 .cover-bubble {
   left: 1300px;
   top: 150px;
+  /* Pops out of its tail, toward the owl. */
+  transform-origin: 50% 100%;
 }
 
-/* Who you could be talking to, as Connect draws them: Lily and a real learner, on tiles with a lip. */
+/* Who you could be talking to, as Duos draws them: Lily and a real learner, each on a lip a shade darker than their backdrop. */
 .cover-tile {
   width: 250px;
   height: 280px;
   overflow: hidden;
   border-radius: 32px;
-  box-shadow: 0 8px 0 rgb(0 0 0 / 0.12);
+  box-shadow: 0 8px 0 var(--tile-lip);
 }
 
 .cover-tile .avatar-art {
@@ -33,12 +35,14 @@
 }
 
 .cover-lily {
+  --tile-lip: #c9b8f5;
   left: 1590px;
   top: 740px;
   rotate: -6deg;
 }
 
 .cover-peer {
+  --tile-lip: #ead46c;
   left: 960px;
   top: 760px;
   rotate: 6deg;
@@ -49,7 +53,7 @@
 .team {
   left: 120px;
   right: 120px;
-  top: 380px;
+  top: 340px;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 40px;
@@ -63,18 +67,21 @@
   text-align: center;
 }
 
+/* Each of us as a Duos avatar, on a tile whose lip is our colour. */
 .team-avatar {
-  display: grid;
-  place-items: center;
-  width: 180px;
-  height: 180px;
+  display: block;
+  width: 240px;
+  height: 274px;
   margin-bottom: 28px;
-  border-radius: 50%;
-  background: var(--hue);
-  box-shadow: 0 8px 0 var(--hue-lip);
-  color: #fff;
-  font-size: 92px;
-  font-weight: 900;
+  overflow: hidden;
+  border-radius: 32px;
+  box-shadow: 0 8px 0 var(--hue);
+}
+
+.team-avatar .avatar-art {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 /* ---------- agenda: the lesson path ---------- */
@@ -133,60 +140,47 @@
 }
 
 .heard-card {
-  min-height: 300px;
+  height: 100%;
+  padding-bottom: 36px;
 }
 
 .heard-card .glyph {
   margin-bottom: 18px;
 }
 
-/* ---------- strengths (not .keep-*: the cut panel owns those) ---------- */
+/* ---------- marks: big glyphs with a word or two, no cards ---------- */
 
-.strengths {
+.marks {
   left: 120px;
   right: 120px;
-  top: 470px;
+  top: 480px;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 40px;
+  gap: 48px;
 }
 
-.strength-card {
-  min-height: 420px;
-  padding-top: 48px;
+.mark .glyph {
+  display: block;
+  margin-bottom: 28px;
 }
 
-.strength-card .glyph {
-  margin-bottom: 30px;
+.mark h3 {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--eel);
+}
+
+.mark p {
+  margin: 10px 0 0;
+  font-size: var(--text);
+  font-weight: 600;
+  color: var(--wolf);
 }
 
 /* ---------- solution ---------- */
 
-/* Numbered steps, each number a small lesson node in the unit's colour. */
-.how-list {
-  left: 120px;
-  top: 470px;
-  width: 760px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 34px;
-}
-
-.how-list li {
-  display: flex;
-  align-items: center;
-  gap: 28px;
-  font-size: var(--text-small);
-  font-weight: 700;
-  color: var(--wolf);
-}
-
-.how-list b,
 .guardian b {
-  display: block;
   font-size: var(--text);
   font-weight: 900;
   color: var(--eel);
@@ -217,6 +211,85 @@
   top: 220px;
   rotate: -7deg;
   opacity: 0.95;
+}
+
+/* ---------- why a real person: two statements, as on Fear ---------- */
+
+/* A unit label with no title under it, for the statement-style content slides. */
+.say-kicker {
+  left: 120px;
+  top: 110px;
+  margin: 0;
+}
+
+.why-row {
+  left: 120px;
+  display: flex;
+  align-items: center;
+  gap: 56px;
+}
+
+.why-lily {
+  top: 190px;
+}
+
+.why-peer {
+  top: 580px;
+}
+
+.why-tile {
+  flex: none;
+  width: 240px;
+  height: 270px;
+  overflow: hidden;
+  border-radius: 32px;
+  box-shadow: 0 8px 0 var(--tile-lip);
+}
+
+.why-lily .why-tile {
+  --tile-lip: #c9b8f5;
+  rotate: -4deg;
+}
+
+.why-peer .why-tile {
+  --tile-lip: #b2ea86;
+  rotate: 4deg;
+}
+
+.why-tile .avatar-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.why-line {
+  display: block;
+  font-size: 120px;
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: var(--eel);
+  white-space: nowrap;
+  transition: color 300ms ease;
+}
+
+.why-line em {
+  font-style: normal;
+  color: var(--hue);
+}
+
+.why-sub {
+  display: block;
+  margin-top: 18px;
+  font-size: var(--text);
+  font-weight: 600;
+  color: var(--wolf);
+  transition: color 300ms ease;
+}
+
+.why-lily.is-past .why-line,
+.why-lily.is-past .why-sub {
+  color: var(--hare);
 }
 
 /* ---------- how a call works ---------- */
@@ -330,6 +403,218 @@
   top: 60px;
 }
 
+/* ---------- growth: who it's for (two statements, then the pillars) ---------- */
+
+.position-first {
+  top: 190px;
+  transition: color 300ms ease;
+}
+
+.position-first.is-past {
+  color: var(--hare);
+}
+
+.position-second {
+  top: 330px;
+}
+
+.position-pillars {
+  top: 600px;
+}
+
+/* ---------- growth: the airport booth ---------- */
+
+/* The one number on the slide, in the streak count's manner. */
+.booth-fact {
+  left: 120px;
+  top: 600px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-size: 52px;
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--eel);
+}
+
+.booth-fact span {
+  font-size: 120px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--hue);
+}
+
+/* The mockup, framed like a card: a Swan border on its lip, no shadow. */
+.booth-photo {
+  left: 960px;
+  top: 130px;
+  width: 840px;
+  height: auto;
+  box-sizing: border-box;
+  border: 3px solid var(--swan);
+  border-bottom-width: 7px;
+  border-radius: 28px;
+}
+
+/* ---------- growth: channels ---------- */
+
+.channel-marks {
+  top: 420px;
+}
+
+/* ---------- growth: launch, on Duo's progress bar ---------- */
+
+.phases {
+  left: 120px;
+  right: 120px;
+  top: 440px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* Runs through the middle of the nodes; the fill reaches each stop on its click. */
+.phase-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 51px;
+  height: 28px;
+  border-radius: 14px;
+  background: var(--swan);
+}
+
+.phase-bar span {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  background: var(--hue);
+  transform-origin: left;
+  transition: scale 500ms var(--motion-ease-out);
+}
+
+.phase {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.phase .lesson-node {
+  width: 130px;
+  height: 130px;
+  background: var(--swan);
+  box-shadow: 0 10px 0 var(--hare);
+  transition: background-color 200ms ease, box-shadow 200ms ease;
+}
+
+.phase.is-reached .lesson-node {
+  background: var(--hue);
+  box-shadow: 0 10px 0 var(--hue-lip);
+}
+
+.phase h3 {
+  margin: 40px 0 10px;
+  font-size: 34px;
+  font-weight: 900;
+  color: var(--hare);
+  transition: color 200ms ease;
+}
+
+.phase p {
+  margin: 0;
+  font-size: var(--text);
+  font-weight: 600;
+  color: var(--hare);
+  transition: color 200ms ease;
+}
+
+.phase.is-reached h3 {
+  color: var(--eel);
+}
+
+.phase.is-reached p {
+  color: var(--wolf);
+}
+
+/* ---------- growth: the targets ---------- */
+
+.targets {
+  left: 120px;
+  right: 120px;
+  top: 420px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+}
+
+.target {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.target-n {
+  margin-top: 40px;
+  font-size: 120px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--hue);
+}
+
+.target p {
+  margin: 16px 0 0;
+  font-size: var(--text);
+  font-weight: 600;
+  color: var(--wolf);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phase-bar span {
+    transition: none;
+  }
+}
+
+/* ---------- growth: what's next (the agenda's lesson path, three stops) ---------- */
+
+.next-path {
+  left: 160px;
+  top: 420px;
+  width: 1180px;
+}
+
+.next-path .lesson-stop {
+  position: relative;
+  width: 340px;
+  gap: 20px;
+}
+
+/* Locked, the way Duo greys out a lesson you haven't reached. */
+.lesson-node.is-locked {
+  background: var(--swan);
+  box-shadow: 0 12px 0 var(--hare);
+}
+
+.lesson-node.is-locked .glyph rect {
+  fill: var(--hare);
+  stroke: none;
+}
+
+.next-body {
+  margin: 0;
+  font-size: var(--text-small);
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  color: var(--wolf);
+}
+
+.next-owl {
+  left: 1520px;
+  top: 700px;
+}
+
 /* ---------- stubs ---------- */
 
 .stub-seeds {
@@ -371,9 +656,12 @@
   top: 250px;
 }
 
+/* Centred over the owl, so the tail lands between its ear tufts. */
 .ending-bubble {
-  left: 1090px;
+  left: 960px;
   top: 130px;
+  translate: -50% 0;
+  transform-origin: 50% 100%;
 }
 
 .ending .head {

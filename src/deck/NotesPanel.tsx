@@ -21,7 +21,7 @@ const KIND: Record<ClipKind, { title: string; hint: string; add: string; placeho
   },
   prototype: {
     title: 'MVP',
-    hint: 'Duolingo Connect screen recordings. Always inside the phone.',
+    hint: 'Duolingo Duos screen recordings. Always inside the phone.',
     add: 'Add MVP clip',
     placeholder: 'P1',
   },

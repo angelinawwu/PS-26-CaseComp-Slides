@@ -15,18 +15,23 @@ not a deck about them.
   cardinal, Growth fox, Close feather.
 - **Depth comes from the lip, not shadows:** cards, chips and nodes sit on a darker band of their
   own colour (`--x-lip`), like Duo's buttons. White cards get a 3px Swan border with a 7px Swan
-  bottom.
+  bottom. A card that's picked out (`<Card color>`) looks like Duo's selected answer: a pale wash
+  and a border in the same colour. Glyphs stand on a lip too, a darker copy of themselves just
+  below, and never get an outline. Avatar tiles sit on a darker shade of their own backdrop, not
+  on grey.
 - **Characters:** the owl (`<Owl>`) is our own drawing in Duo's colours. Swap in the real mascot if
   Duolingo gives us brand assets. Lily and the learner avatars are Ansu's drawings from the
-  Duolingo Connect prototype (`avatars.tsx`), so the slides and the demo show the same people.
+  Duolingo Duos prototype (`avatars.tsx`), so the slides and the demo show the same people.
   Characters speak in `<Bubble>`s, as they do in lessons.
 - **The product:** always show it as the real prototype in its phone, either a photographed
   `<Phone>` or the live `<LiveConnect>`, never a redrawn mock. The phone is the one thing on a slide
   that gets a soft drop shadow, because it's an object in the room and not a piece of the page.
+  The one photo in the deck is the team's booth mockup on the growth slide, framed like a card
+  (Swan border on its lip), with no shadow.
 - **Statement slides** (the story deck): one sentence at 120px, weight 900, left on the 120px
   margin, with no kicker. A second sentence can arrive on a click; the first then steps back to
   Hare, so there is only ever one thing to read. The only sizes past that are the cover's 148 (also
-  the streak count and the tones) and the freeze's 400px "Uh…", which is the picture, not text.
+  the streak count) and the freeze's 400px "Uh…", which is the picture, not text.
 - **Serious slides:** these drop all of the above for plain Helvetica, light weight, black on white,
   with no colour. Use one or two, at the turn where we stop being playful (the problem
   statement). The contrast does the work, so don't dilute it. The story deck uses both: the hook

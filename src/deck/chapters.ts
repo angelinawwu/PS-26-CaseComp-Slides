@@ -12,7 +12,7 @@ const BY_DECK: Record<DeckName, { label: string; from: string; to: string; color
     { label: 'Problem', from: 'heard', to: 'problem', color: 'beetle' },
     { label: 'Solution', from: 'solution', to: 'safety', color: 'macaw' },
     { label: 'Demo', from: 'demo', to: 'demo', color: 'cardinal' },
-    { label: 'Growth', from: 'growth', to: 'measure', color: 'fox' },
+    { label: 'Growth', from: 'position', to: 'next', color: 'fox' },
     { label: 'Close', from: 'ending', to: 'ending', color: 'feather' },
   ],
   story: [
@@ -20,8 +20,8 @@ const BY_DECK: Record<DeckName, { label: string; from: string; to: string; color
     { label: 'Problem', from: 'keep', to: 'problem', color: 'beetle' },
     { label: 'Solution', from: 'solution', to: 'safety', color: 'macaw' },
     { label: 'Demo', from: 'demo', to: 'demo', color: 'cardinal' },
-    { label: 'Growth', from: 'growth', to: 'measure', color: 'fox' },
-    { label: 'Close', from: 'team', to: 'ending', color: 'feather' },
+    { label: 'Growth', from: 'position', to: 'next', color: 'fox' },
+    { label: 'Close', from: 'talks-back', to: 'ending', color: 'feather' },
   ],
 }
 

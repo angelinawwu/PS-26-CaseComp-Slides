@@ -41,7 +41,7 @@
 .story-tile {
   overflow: hidden;
   border-radius: 32px;
-  box-shadow: 0 8px 0 rgb(0 0 0 / 0.12);
+  box-shadow: 0 8px 0 var(--tile-lip);
 }
 
 .story-tile .avatar-art {
@@ -53,6 +53,7 @@
 /* ---------- biblioteca ---------- */
 
 .bib-you {
+  --tile-lip: #ead46c;
   left: 120px;
   top: 250px;
   width: 280px;
@@ -177,6 +178,7 @@
 /* ---------- freeze ---------- */
 
 .freeze-them {
+  --tile-lip: #b2ea86;
   left: 1560px;
   top: 110px;
   width: 240px;
@@ -253,94 +255,6 @@
 @media (prefers-reduced-motion: reduce) {
   .freeze-word {
     translate: 0 0;
-  }
-}
-
-/* ---------- tones ---------- */
-
-.tones-marks {
-  left: 120px;
-  top: 340px;
-  margin: 0;
-  font-size: 148px;
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: -0.02em;
-  color: var(--eel);
-}
-
-.tones-marks i {
-  font-style: normal;
-  color: var(--swan);
-}
-
-/* Duo's "correct" banner: a pale green band along the bottom, slid up from below it. */
-.tones-banner {
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 230px;
-  box-sizing: border-box;
-  padding: 0 120px;
-  display: flex;
-  align-items: center;
-  gap: 36px;
-  background: color-mix(in srgb, var(--feather) 22%, var(--snow));
-  color: var(--feather-lip);
-  font-size: 76px;
-  font-weight: 900;
-  translate: 0 100%;
-  /* Going back, it gets out of the way faster than it came. */
-  transition: translate 200ms var(--motion-ease-out);
-}
-
-.tones-banner.is-up {
-  translate: 0 0;
-  transition-duration: 360ms;
-}
-
-.tones-tick {
-  display: grid;
-  place-items: center;
-  width: 110px;
-  height: 110px;
-  border-radius: 50%;
-  background: var(--feather);
-  box-shadow: 0 8px 0 var(--feather-lip);
-}
-
-.tones-family {
-  left: 1520px;
-  top: 440px;
-  width: 240px;
-  height: 270px;
-  rotate: 4deg;
-}
-
-.tones-huh {
-  left: 1555px;
-  top: 250px;
-  /* Pops out of its tail, toward the person saying it. */
-  transform-origin: 50% 100%;
-}
-
-.tones-huh .bubble {
-  font-size: 76px;
-  font-weight: 900;
-  line-height: 1;
-  padding: 26px 34px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tones-banner {
-    translate: 0 0;
-    opacity: 0;
-    transition: opacity 200ms ease;
-  }
-
-  .tones-banner.is-up {
-    opacity: 1;
-    transition-duration: 200ms;
   }
 }
 
