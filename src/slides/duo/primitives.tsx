@@ -189,72 +189,86 @@ export function Owl({ size = 320, look = 'ahead', className, style }: { size?: n
   )
 }
 
+/**
+ * A glyph's body on its own lip: the same shape again in the darker band,
+ * dropped a few units, the way Duo's buttons and icons get their depth (no
+ * outlines).
+ */
+function Lipped({ d, color }: { d: string; color: Hue }) {
+  return (
+    <>
+      <path d={d} fill={`var(--${color}-lip)`} transform="translate(0 3)" />
+      <path d={d} fill={`var(--${color})`} />
+    </>
+  )
+}
+
+/** A soft white shine, top left, as on Duo's hearts and gems. */
+const shine = { fill: '#fff', fillOpacity: 0.4 }
+
 /** Small glyphs for Duo's game pieces, drawn in the palette. */
 export function Glyph({ name, size = 56 }: { name: 'flame' | 'bolt' | 'heart' | 'gem' | 'mic' | 'mask' | 'chat' | 'shield' | 'lock' | 'flag' | 'plane'; size?: number }) {
   const shapes: Record<typeof name, ReactNode> = {
     flame: (
       <>
-        <path d="M24 4c3 9 14 13 14 26a14 14 0 0 1-28 0c0-7 4-11 6-14 1 4 3 6 5 6 0-7 0-13 3-18Z" fill="var(--fox)" />
+        <Lipped d="M24 4c3 9 14 13 14 26a14 14 0 0 1-28 0c0-7 4-11 6-14 1 4 3 6 5 6 0-7 0-13 3-18Z" color="fox" />
         <path d="M24 26c2 4 7 6 7 11a7 7 0 0 1-14 0c0-4 4-6 7-11Z" fill="var(--bee)" />
       </>
     ),
-    bolt: <path d="M27 3 9 27h13l-3 18 18-25H24l3-17Z" fill="var(--bee)" stroke="var(--bee-lip)" strokeWidth="2.5" strokeLinejoin="round" />,
+    bolt: <Lipped d="M27 3 9 27h13l-3 18 18-25H24l3-17Z" color="bee" />,
     heart: (
-      <path d="M24 42S5 30 5 17a10 10 0 0 1 19-4 10 10 0 0 1 19 4c0 13-19 25-19 25Z" fill="var(--cardinal)" stroke="var(--cardinal-lip)" strokeWidth="2.5" />
+      <>
+        <Lipped d="M24 42S5 30 5 17a10 10 0 0 1 19-4 10 10 0 0 1 19 4c0 13-19 25-19 25Z" color="cardinal" />
+        <ellipse cx="13" cy="15" rx="3.5" ry="2.5" transform="rotate(-35 13 15)" {...shine} />
+      </>
     ),
     gem: (
       <>
-        <path d="M24 44 4 18l8-12h24l8 12-20 26Z" fill="var(--macaw)" stroke="var(--macaw-lip)" strokeWidth="2.5" strokeLinejoin="round" />
+        <Lipped d="M24 44 4 18l8-12h24l8 12-20 26Z" color="macaw" />
         <path d="M12 6l6 12h12l6-12M4 18h40M18 18l6 26 6-26" fill="none" stroke="#fff" strokeOpacity="0.45" strokeWidth="2" strokeLinejoin="round" />
       </>
     ),
     mic: (
       <>
-        <rect x="16" y="4" width="16" height="26" rx="8" fill="var(--beetle)" />
         <path d="M10 22a14 14 0 0 0 28 0M24 36v8M16 44h16" fill="none" stroke="var(--beetle-lip)" strokeWidth="4" strokeLinecap="round" />
+        <Lipped d="M16 12a8 8 0 0 1 16 0v10a8 8 0 0 1-16 0Z" color="beetle" />
+        <rect x="19" y="8" width="3.5" height="8" rx="1.75" {...shine} />
       </>
     ),
     mask: (
       <>
-        <path d="M4 14c10-4 30-4 40 0 0 14-6 22-14 22-3 0-4-5-6-5s-3 5-6 5C10 36 4 28 4 14Z" fill="var(--beetle)" stroke="var(--beetle-lip)" strokeWidth="2.5" strokeLinejoin="round" />
+        <Lipped d="M4 14c10-4 30-4 40 0 0 14-6 22-14 22-3 0-4-5-6-5s-3 5-6 5C10 36 4 28 4 14Z" color="beetle" />
         <ellipse cx="15" cy="21" rx="5" ry="4" fill="#fff" />
         <ellipse cx="33" cy="21" rx="5" ry="4" fill="#fff" />
       </>
     ),
     chat: (
       <>
-        <path d="M6 8h28a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H18l-8 7v-7H6a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4Z" fill="var(--macaw)" />
         <path d="M44 18v12a4 4 0 0 1-4 4h-2v6l-7-6" fill="none" stroke="var(--macaw-lip)" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
+        <Lipped d="M6 8h28a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H18l-8 7v-7H6a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4Z" color="macaw" />
       </>
     ),
     shield: (
       <>
-        <path d="M24 3 6 10v12c0 12 8 20 18 23 10-3 18-11 18-23V10L24 3Z" fill="var(--feather)" stroke="var(--feather-lip)" strokeWidth="2.5" strokeLinejoin="round" />
+        <Lipped d="M24 3 6 10v12c0 12 8 20 18 23 10-3 18-11 18-23V10L24 3Z" color="feather" />
         <path d="m16 23 6 6 11-12" fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
       </>
     ),
     lock: (
       <>
         <path d="M15 21v-6a9 9 0 0 1 18 0v6" fill="none" stroke="var(--hare)" strokeWidth="5" strokeLinecap="round" />
-        <rect x="8" y="20" width="32" height="24" rx="6" fill="var(--cardinal)" stroke="var(--cardinal-lip)" strokeWidth="2.5" />
-        <circle cx="24" cy="31" r="3.5" fill="#fff" />
+        <rect x="8" y="23" width="32" height="21" rx="6" fill="var(--cardinal-lip)" />
+        <rect x="8" y="20" width="32" height="21" rx="6" fill="var(--cardinal)" />
+        <circle cx="24" cy="30" r="3.5" fill="#fff" />
       </>
     ),
     flag: (
       <>
         <path d="M11 6v38" stroke="var(--eel)" strokeWidth="4" strokeLinecap="round" />
-        <path d="M13 8h24l-6 9 6 9H13Z" fill="var(--bee)" stroke="var(--bee-lip)" strokeWidth="2.5" strokeLinejoin="round" />
+        <Lipped d="M13 8h24l-6 9 6 9H13Z" color="bee" />
       </>
     ),
-    plane: (
-      <path
-        d="M24 3c2 0 3.5 2 3.5 5v11l15 9v5l-15-4v9l5 4v4L24 44l-8.5 2v-4l5-4v-9l-15 4v-5l15-9V8c0-3 1.5-5 3.5-5Z"
-        fill="var(--macaw)"
-        stroke="var(--macaw-lip)"
-        strokeWidth="2.5"
-        strokeLinejoin="round"
-      />
-    ),
+    plane: <Lipped d="M24 2c2 0 3.5 2 3.5 5v11l15 9v5l-15-4v9l5 4v4L24 43l-8.5 2v-4l5-4v-9l-15 4v-5l15-9V7c0-3 1.5-5 3.5-5Z" color="macaw" />,
   }
   return (
     <svg className="glyph" width={size} height={size} viewBox="0 0 48 48" aria-hidden="true">

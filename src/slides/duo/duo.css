@@ -194,6 +194,13 @@
   color: var(--hue);
 }
 
+/* ---------- glyph ---------- */
+
+/* A glyph's lip sits a few units under its body, so it may reach past the box. */
+.glyph {
+  overflow: visible;
+}
+
 /* ---------- speech bubble ---------- */
 
 .bubble {
