@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { slides } from '../slides/registry'
+import { ChapterTag } from './ChapterTag'
 import { ClipTags } from './ClipTags'
 import { useCompact } from './compact'
 import { EditProvider, useEdit } from './EditContext'
@@ -156,6 +157,7 @@ function DeckInner() {
           <SlideAdvance advance={advance}>
             <Stage>
               <SlidePresence slide={slide} />
+              <ChapterTag slide={slide} />
               <ClipTags slideId={slide.id} />
             </Stage>
           </SlideAdvance>

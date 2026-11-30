@@ -44,6 +44,15 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   pointer-events: none;
+  z-index: 2;
+  animation: chapter-in 240ms ease-out 180ms both;
+}
+
+/* A new chapter: the name fades in once the page has mostly landed. */
+@keyframes chapter-in {
+  from {
+    opacity: 0;
+  }
 }
 
 .slide-shell-leave {

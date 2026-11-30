@@ -1,6 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import type { SlideDef } from '../slides/registry'
-import { chapterOf } from './chapters'
 import { isSeamlessPair, SlideNavProvider } from './SlideNavContext'
 import { TURN_STYLE } from './config'
 import { blend, drift, fadesOf, iris, irisTop, kindOf, LAND_BY_KIND, morph, progressOf, sharedPins, slide as turn, travel, tuck, TURN, type Vec } from './turn'
@@ -128,7 +127,6 @@ export function SlidePresence({ slide }: SlidePresenceProps) {
             aria-hidden={leaving || undefined}
           >
             <Slide />
-            <ChapterTag def={shell.slide} />
           </div>
         )
       })}
@@ -136,13 +134,3 @@ export function SlidePresence({ slide }: SlidePresenceProps) {
   )
 }
 
-/** The slide's chapter, small in its corner, in the chapter's colour, so the kickers can stay off. */
-function ChapterTag({ def }: { def: SlideDef }) {
-  const chapter = def.bare ? null : chapterOf(def.id)
-  if (!chapter) return null
-  return (
-    <p className="chapter-tag" style={{ color: `var(--${chapter.color})` }}>
-      {chapter.label}
-    </p>
-  )
-}
