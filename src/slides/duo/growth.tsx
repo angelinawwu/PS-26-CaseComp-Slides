@@ -17,14 +17,14 @@ type GlyphName = Parameters<typeof Glyph>[0]['name']
 
 /** What the invite comes with: a reason to say yes to a first call. */
 const PERKS: { title: string; body: string; glyph: GlyphName }[] = [
-  { title: 'DuoConnect badge', body: 'For early callers', glyph: 'gem' },
+  { title: 'Early-caller badge', body: 'For the first to try it', glyph: 'gem' },
   { title: '2× XP', body: 'On your first three calls', glyph: 'bolt' },
 ]
 
 export function InApp() {
   return (
     <Field>
-      <Head kicker="Growth · In the app" color="fox" title={<>Ask right after a <em>lesson</em></>} width={900}>
+      <Head kicker="Step 1 · In the app" color="fox" title={<>Ask right after a <em>lesson</em></>} width={900}>
         <p>When the words are fresh.</p>
       </Head>
       <Marks items={PERKS} className="inapp-perks" />
@@ -48,7 +48,7 @@ export function Social() {
   const step = useSteps('social', 2)
   return (
     <Field>
-      <Head kicker="Growth · Social" color="fox" title={<>Made to be <em>shared</em></>} width={800}>
+      <Head kicker="Step 2 · Online" color="fox" title={<>Made to be <em>shared</em></>} width={800}>
         <p>A first call is great to watch.</p>
       </Head>
       <div className="split" style={hue('fox')}>
@@ -89,7 +89,7 @@ export function Partners() {
   const step = useSteps('partners', TRIP.length)
   return (
     <Field>
-      <Head kicker="Growth · Partners" color="fox" title={<>Partners along the <em>trip</em></>} width={1200}>
+      <Head kicker="Step 3 · All trip long" color="fox" title={<>Partners along the <em>trip</em></>} width={1200}>
         <p>Each one reaches you right before you need to speak.</p>
       </Head>
       <div className="trip" style={{ ...hue('fox'), gridTemplateColumns: `repeat(${TRIP.length}, 1fr)` }}>

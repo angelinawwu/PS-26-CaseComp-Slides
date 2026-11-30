@@ -326,11 +326,11 @@ when nobody's online at your level." Three numbers, one per click: 64.9M learner
 
 **[CLICK]**
 
-### 20 · Launch in three phases · Annabella (0:25)
-**On the slide:** "Growth · Launch." "Launch in three *phases*," "From the app, to the airport,
-to a daily habit." Duo's progress bar with three stops, filling one per click: Beta (30+ day
-streaks, and their friends), Launch week (Booths open, creators livestream), After launch
-(Conversation streaks and quests).
+### 20 · Launch in three steps · Annabella (0:25)
+**On the slide:** "Growth · Launch." "Launch in three *steps*," "Meet learners right before
+they need to speak." Duo's progress bar with three stops, filling one per click: In the app
+(Beta: 30+ day streaks), At the airport (Launch week: booths open), All trip long (After
+launch: partners).
 
 > Here's how Duos launches, in three steps. First, a beta inside the app, for learners on a
 > 30-day streak, and a friend each.
@@ -346,8 +346,9 @@ streaks, and their friends), Launch week (Booths open, creators livestream), Aft
 **[CLICK]**
 
 ### 21 · Ask right after a lesson · Annabella (0:20)
-**On the slide:** "Growth · In the app." "Ask right after a *lesson*," "When the words are
-fresh." Two perks: DuoConnect badge (For early callers), 2× XP (On your first three calls). Duo
+**On the slide:** "Step 1 · In the app." "Ask right after a *lesson*," "When the words are
+fresh." Two perks: Early-caller badge (For the first to try it), 2× XP (On your first three
+calls). Duo
 says "Now say it out loud!"
 
 > And step one starts inside the app. Right after you finish a lesson, or a chat with Lily, Duo
@@ -361,7 +362,7 @@ nothing, and badges and XP are what they already play for.)*
 **[CLICK]**
 
 ### 22 · Duos booths at the airport · Annabella (0:20)
-**On the slide:** "Duos booths at the *airport*," "Turn your layover into a conversation." "~20
+**On the slide:** "Step 2 · At the airport." "Duos booths at the *airport*," "Turn your layover into a conversation." "~20
 booths, all linked." The team's booth mockup.
 
 > Step two takes it where people need a language most: airports. Pick up the phone at your
@@ -373,7 +374,7 @@ booths, all linked." The team's booth mockup.
 **[CLICK]**
 
 ### 23 · Made to be shared · Annabella (0:20)
-**On the slide:** "Growth · Social." "Made to be *shared*," "A first call is great to watch." A
+**On the slide:** "Step 2 · Online." "Made to be *shared*," "A first call is great to watch." A
 creator's split screen: two learners, live. On the click: #SpeakYourStreak, #LearnBetterInDuos.
 
 > Which is the point. We partner with travel vloggers and language creators to film
@@ -388,7 +389,7 @@ creator's split screen: two learners, live. On the click: #SpeakYourStreak, #Lea
 **[CLICK]**
 
 ### 24 · Partners along the trip · Annabella (0:20)
-**On the slide:** "Growth · Partners." "Partners along the *trip*," "Each one reaches you right
+**On the slide:** "Step 3 · All trip long." "Partners along the *trip*," "Each one reaches you right
 before you need to speak." Duo's progress bar with four stops, one per click: Campus (Before
 you go), Airlines (On the way), Tourism boards (When you land), Festivals (While you're there).
 

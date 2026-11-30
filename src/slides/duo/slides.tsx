@@ -369,7 +369,7 @@ export function Position() {
 export function Booths() {
   return (
     <Field>
-      <Head kicker="Growth · Airports" color="fox" title={<>Duos booths at the <em>airport</em></>} width={800}>
+      <Head kicker="Step 2 · At the airport" color="fox" title={<>Duos booths at the <em>airport</em></>} width={800}>
         <p>Turn your layover into a conversation.</p>
       </Head>
       <Appear delay={120} as="p" className="booth-fact" style={hue('fox')}>
@@ -401,20 +401,21 @@ export function Channels() {
 
 /**
  * The rollout as Duo's progress bar: three stops, and the bar fills to the
- * next one on each click, all the way on the last.
+ * next one on each click, all the way on the last. Each stop is named for
+ * where it meets you; the slides after it carry the same "Step N" kicker.
  */
 const PHASES: { title: string; body: string }[] = [
-  { title: 'Beta', body: '30+ day streaks, and their friends' },
-  { title: 'Launch week', body: 'Booths open, creators livestream' },
-  { title: 'After launch', body: 'Conversation streaks and quests' },
+  { title: 'In the app', body: 'Beta: 30+ day streaks' },
+  { title: 'At the airport', body: 'Launch week: booths open' },
+  { title: 'All trip long', body: 'After launch: partners' },
 ]
 
 export function Launch() {
   const step = useSteps('launch', PHASES.length)
   return (
     <Field>
-      <Head kicker="Growth · Launch" color="fox" title={<>Launch in three <em>phases</em></>} width={1200}>
-        <p>From the app, to the airport, to a daily habit.</p>
+      <Head kicker="Growth · Launch" color="fox" title={<>Launch in three <em>steps</em></>} width={1200}>
+        <p>Meet learners right before they need to speak.</p>
       </Head>
       <div className="phases" style={hue('fox')}>
         <div className="phase-bar">
