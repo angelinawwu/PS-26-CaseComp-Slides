@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, type CSSProperties, type ReactNode } from '
 import { slides } from '../slides/registry'
 import { useEdit } from './EditContext'
 import { useKeep } from './KeepContext'
+import { script, type Line, type Run } from './script'
+import { useStepAt } from './SlideStepsContext'
 import { clock, parseDuration, useTimeline } from './timing'
 import './ScriptView.css'
 
@@ -31,10 +33,29 @@ const LINE = TOP + 28
 /** A slide with no time yet still gets a sliver of the strip. */
 const UNTIMED = 10
 
+function text(runs: Run[]) {
+  return runs.map((run, i) =>
+    run.em ? <em key={i}>{run.text}</em> : run.strong ? <strong key={i}>{run.text}</strong> : run.text,
+  )
+}
+
+function line(item: Line, i: number) {
+  if (item.kind === 'cue') return <span className="script-cue-line" key={i}>{text(item.runs)}</span>
+  return (
+    <span className="script-say" key={i}>
+      {item.who ? (
+        <b className="script-say-who" style={{ '--who': colourOf(item.who) } as CSSProperties}>
+          {item.who}
+        </b>
+      ) : null}
+      {text(item.runs)}
+    </span>
+  )
+}
+
 /**
- * The notes mix stage directions with lines to say. Quoted text is the line,
- * and reads bright; everything else is a direction, and reads quiet. `Click:`
- * marks a step on the slide.
+ * A slide SCRIPT.md doesn't cover yet falls back to its run-sheet note, which
+ * mixes directions with lines: quoted text is the line, the rest is quiet.
  */
 function words(text: string): ReactNode[] {
   return text.split(/("[^"]+"|“[^”]+”|\bClick:)/).map((part, i) => {
@@ -53,16 +74,18 @@ type ScriptViewProps = {
 }
 
 /**
- * The deck on a phone: the run sheet as one long script under the slide.
+ * The deck on a phone: SCRIPT.md as one long script under the slide.
  *
- * The two are tied both ways. Turn the slide and the script glides to its
- * lines; scroll the script and the slide follows whichever entry crosses the
- * reading line. A tap on an entry, or on its piece of the strip, jumps there.
+ * The two are tied both ways. Turn the slide, or click through a step on it,
+ * and the script glides to the lines for it; scroll the script and the slide
+ * follows whichever entry crosses the reading line. A tap on an entry, or on
+ * its piece of the strip, jumps there.
  */
 export function ScriptView({ index, onPick }: ScriptViewProps) {
   const { note } = useEdit()
   const { hidden } = useKeep()
   const timeline = useTimeline()
+  const stepAt = useStepAt()
   const scroller = useRef<HTMLDivElement>(null)
   const items = useRef(new Map<number, HTMLLIElement>())
   const indexRef = useRef(index)
@@ -79,13 +102,16 @@ export function ScriptView({ index, onPick }: ScriptViewProps) {
       slides.flatMap((def, i) => {
         if (hidden.has(def.id)) return []
         const current = note(def.id)
-        return [{ def, i, note: current, colour: colourOf(current.narrator) }]
+        return [{ def, i, note: current, colour: colourOf(current.narrator), lines: script.get(def.id) }]
       }),
     [hidden, note],
   )
 
   const now = entries.find((entry) => entry.i === index)
   const at = now ? timeline.at.get(now.def.id) : undefined
+  /** The beat of the script the slide on stage is showing. */
+  const beatNow =
+    now?.lines && stepAt?.id === now.def.id ? Math.min(stepAt.step, now.lines.beats.length - 1) : 0
 
   // Slide → script.
   useEffect(() => {
@@ -94,8 +120,11 @@ export function ScriptView({ index, onPick }: ScriptViewProps) {
       return
     }
     const box = scroller.current
-    const el = items.current.get(index)
-    if (!box || !el) return
+    const entry = items.current.get(index)
+    if (!box || !entry) return
+    // Past the first step, the beat being said comes to the top, under a sliver of the one before.
+    const beat = beatNow > 0 ? entry.querySelectorAll<HTMLElement>('.script-beat')[beatNow] : undefined
+    const top = beat ? beat.offsetTop - TOP - 36 : entry.offsetTop - TOP
 
     const first = !placed.current
     placed.current = true
@@ -103,7 +132,7 @@ export function ScriptView({ index, onPick }: ScriptViewProps) {
     const release = () => {
       steering.current = false
     }
-    box.scrollTo({ top: el.offsetTop - TOP, behavior: first || calm() ? 'auto' : 'smooth' })
+    box.scrollTo({ top, behavior: first || calm() ? 'auto' : 'smooth' })
     // `scrollend` ends the glide; the timer covers a scroll that had nowhere to go.
     box.addEventListener('scrollend', release, { once: true })
     const timer = window.setTimeout(release, 700)
@@ -112,7 +141,7 @@ export function ScriptView({ index, onPick }: ScriptViewProps) {
       box.removeEventListener('scrollend', release)
     }
     // `entries` too: once the notes load, every line moves.
-  }, [index, entries])
+  }, [index, beatNow, entries])
 
   // Script → slide.
   useEffect(() => {
@@ -199,7 +228,7 @@ export function ScriptView({ index, onPick }: ScriptViewProps) {
 
       <div className="script-scroll" ref={scroller}>
         <ol className="script-list">
-          {entries.map(({ def, i, note: n, colour }, at) => {
+          {entries.map(({ def, i, note: n, colour, lines }, at) => {
             const next = entries[at + 1]
             const handoff =
               next && next.note.narrator.trim() && next.note.narrator.trim() !== n.narrator.trim()
@@ -222,9 +251,31 @@ export function ScriptView({ index, onPick }: ScriptViewProps) {
                     {n.time ? <span className="script-time">{n.time}</span> : null}
                   </span>
                   <span className="script-title">{def.title}</span>
-                  <span className="script-words">
-                    {n.notes.trim() ? words(n.notes) : <span className="script-cue">No script yet.</span>}
-                  </span>
+                  {lines ? (
+                    lines.beats.map((beat, k) => (
+                      <span
+                        key={k}
+                        className={
+                          i !== index ? 'script-beat' : k === beatNow ? 'script-beat is-now' : 'script-beat is-off'
+                        }
+                      >
+                        {k > 0 ? <span className="script-click">Click</span> : null}
+                        {beat.screen.length ? (
+                          <span className="script-screen" aria-label="On the slide">
+                            {beat.screen.map((words, w) => (
+                              <q key={w}>{words}</q>
+                            ))}
+                          </span>
+                        ) : null}
+                        {beat.lines.map(line)}
+                      </span>
+                    ))
+                  ) : (
+                    <span className="script-words">
+                      {n.notes.trim() ? words(n.notes) : <span className="script-cue">No script yet.</span>}
+                      <span className="script-missing">Not in SCRIPT.md yet</span>
+                    </span>
+                  )}
                   {handoff ? (
                     <span className="script-handoff" style={{ '--who': handoff.colour } as CSSProperties}>
                       Hand to <b>{handoff.note.narrator}</b>

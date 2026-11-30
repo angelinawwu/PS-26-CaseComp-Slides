@@ -229,7 +229,84 @@
   text-wrap: pretty;
 }
 
-/* What to say: bright. How to say it: quiet. */
+/*
+ * SCRIPT.md's beats, one per step of the slide, split by a Click key. The
+ * lines to say are the biggest thing on the phone; the slide's own words sit
+ * above them as white slips, like the page they're printed on; directions are
+ * small and quiet. On the slide in play, the beat being said is lit.
+ */
+.script-beat {
+  display: block;
+  transition: opacity 0.2s ease;
+}
+
+.script-line.is-now .script-beat.is-off {
+  opacity: 0.4;
+}
+
+.script-beat .script-click {
+  display: block;
+  width: fit-content;
+  margin: 16px 0 0;
+}
+
+.script-say {
+  display: block;
+  margin-top: 10px;
+  color: var(--text);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.script-say strong {
+  font-weight: 900;
+}
+
+.script-say-who {
+  display: block;
+  color: var(--who);
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.script-cue-line {
+  display: block;
+  margin-top: 8px;
+  color: var(--text-2);
+  font-size: 14px;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.script-screen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.script-screen q {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--snow);
+  color: var(--eel);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.4;
+  quotes: none;
+}
+
+.script-missing {
+  display: block;
+  margin-top: 10px;
+  color: var(--text-2);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* A run-sheet note standing in for SCRIPT.md: what to say, bright; how, quiet. */
 .script-words q {
   color: var(--text);
   font-weight: 700;

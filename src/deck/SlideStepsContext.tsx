@@ -4,6 +4,7 @@ import {
   useEffect,
   useMemo,
   useRef,
+  useState,
   type ReactNode,
 } from 'react'
 
@@ -22,12 +23,16 @@ export type SlideSteps = {
  * entirely. Only the current owner may clear the slot.
  */
 type Registry = {
-  claim: (steps: SlideSteps | null) => void
+  claim: (steps: SlideSteps | null, at?: StepAt) => void
   release: (steps: SlideSteps | null) => void
 }
 
+/** Which step the stepped slide on stage is showing, for the phone's script to follow. */
+export type StepAt = { id: string; step: number }
+
 const RegisterContext = createContext<Registry>({ claim: () => {}, release: () => {} })
 const StepsContext = createContext<SlideSteps | null>(null)
+const StepAtContext = createContext<StepAt | null>(null)
 
 export function SlideStepsProvider({
   children,
@@ -35,10 +40,12 @@ export function SlideStepsProvider({
   children: ReactNode
 }) {
   const stepsRef = useRef<SlideSteps | null>(null)
+  const [stepAt, setStepAt] = useState<StepAt | null>(null)
   const registry = useMemo<Registry>(
     () => ({
-      claim: (steps) => {
+      claim: (steps, at) => {
         stepsRef.current = steps
+        if (at) setStepAt(at)
       },
       release: (steps) => {
         if (stepsRef.current === steps) stepsRef.current = null
@@ -47,20 +54,31 @@ export function SlideStepsProvider({
     [],
   )
 
-  const api: SlideSteps = {
-    tryNext: () => stepsRef.current?.tryNext() ?? false,
-    tryPrev: () => stepsRef.current?.tryPrev() ?? false,
-  }
+  // Stable, so a step changing doesn't re-render the deck through it.
+  const api = useMemo<SlideSteps>(
+    () => ({
+      tryNext: () => stepsRef.current?.tryNext() ?? false,
+      tryPrev: () => stepsRef.current?.tryPrev() ?? false,
+    }),
+    [],
+  )
 
   return (
     <RegisterContext.Provider value={registry}>
-      <StepsContext.Provider value={api}>{children}</StepsContext.Provider>
+      <StepsContext.Provider value={api}>
+        <StepAtContext.Provider value={stepAt}>{children}</StepAtContext.Provider>
+      </StepsContext.Provider>
     </RegisterContext.Provider>
   )
 }
 
 export function useSlideSteps() {
   return useContext(StepsContext)
+}
+
+/** The last step a stepped slide reported. Check `id`: a slide without steps reports nothing. */
+export function useStepAt() {
+  return useContext(StepAtContext)
 }
 
 /**
@@ -119,13 +137,15 @@ export function useSlidePreview() {
 }
 
 /** Register next/prev handlers for the active slide. Returns true when consumed. */
-export function useRegisterSlideSteps(steps: SlideSteps | null) {
+export function useRegisterSlideSteps(steps: SlideSteps | null, at?: StepAt) {
   const registry = useContext(RegisterContext)
   const preview = useContext(PreviewContext)
+  const id = at?.id
+  const step = at?.step
 
   useEffect(() => {
     if (preview) return
-    registry.claim(steps)
+    registry.claim(steps, id === undefined || step === undefined ? undefined : { id, step })
     return () => registry.release(steps)
-  }, [preview, registry, steps])
+  }, [preview, registry, steps, id, step])
 }
