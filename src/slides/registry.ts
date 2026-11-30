@@ -11,7 +11,7 @@ import {
   Team,
   Why,
 } from './duo/slides'
-import { Biblioteca, Fear, Freeze, Game, Hook, Streak, TalksBack } from './duo/story'
+import { Biblioteca, Enter, Fear, Freeze, Game, Hook, Streak, TalksBack } from './duo/story'
 import { AiLoop, AiTeam, FeatureDuos, FeatureLily, FeatureRooms, SafeByDesign, Stakes, UnderTheHood } from './duo/product'
 import { Ask, Edge, Landscape } from './duo/market'
 import { InApp, Partners, Social } from './duo/growth'
@@ -39,9 +39,9 @@ export type SlideDef = {
 export const slides: SlideDef[] = [
   { id: 'cover', title: 'Duolingo Duos', Component: Cover },
   { id: 'hook', title: 'Language learning sucks', serious: true, Component: Hook },
-  { id: 'team', title: 'Who we are', Component: Team },
   { id: 'biblioteca', title: '¿Dónde está la biblioteca?', Component: Biblioteca },
   { id: 'streak', title: 'A 1,000-day streak', Component: Streak },
+  { id: 'team', title: 'Who we are', Component: Team },
 
   { id: 'keep', title: 'What Duolingo gets right', Component: Keep },
   { id: 'game', title: 'A great game, for a different skill', Component: Game },
@@ -49,6 +49,7 @@ export const slides: SlideDef[] = [
   { id: 'fear', title: 'Talking to strangers is scary', Component: Fear },
   { id: 'problem', title: 'The problem', serious: true, Component: Problem },
 
+  { id: 'enter', title: 'Enter: Duolingo Duos', Component: Enter },
   { id: 'solution', title: 'Talk with Lily or a real learner', Component: Solution },
   { id: 'why', title: 'Why a real person', Component: Why },
   { id: 'landscape', title: 'Everyone else is missing a piece', Component: Landscape },

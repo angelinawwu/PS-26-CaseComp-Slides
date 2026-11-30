@@ -6,9 +6,9 @@ import { slides, type SlideDef } from '../slides/registry'
  * the way Duolingo colours the units of a course.
  */
 export const CHAPTERS: { label: string; from: string; to: string; color: Unit }[] = [
-  { label: 'Hook', from: 'cover', to: 'streak', color: 'feather' },
+  { label: 'Hook', from: 'cover', to: 'team', color: 'feather' },
   { label: 'Problem', from: 'keep', to: 'problem', color: 'beetle' },
-  { label: 'Solution', from: 'solution', to: 'landscape', color: 'macaw' },
+  { label: 'Solution', from: 'enter', to: 'landscape', color: 'macaw' },
   { label: 'Product', from: 'f-lily', to: 'stakes', color: 'cardinal' },
   { label: 'Growth', from: 'edge', to: 'measure', color: 'fox' },
   { label: 'Built with AI', from: 'hood', to: 'ai-loop', color: 'beetle' },
