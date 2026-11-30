@@ -24,8 +24,8 @@ Each of us takes the part we worked on.
 | --- | --- | --- | --- |
 | **Angelina** | Product design | 1–5, 13–14, 22–23 | The hook, how a call works, safety, the close |
 | **Annabella** | Product growth | 6–7, 16–20 | What Duolingo gets right, then all of growth |
-| **Elisa** | Product management | 8–10, 21 | The freeze, the fear, the problem, the roadmap |
-| **Ansu** | Product management | 11–12, 15 | The solution, why a real person, the live demo |
+| **Elisa** | Product management | 8–10, 21 | The freeze, the fear, the problem, the roadmap (and co-built the prototype) |
+| **Ansu** | Product management | 11–12, 15 | The solution, why a real person, the live demo (and co-built the prototype) |
 
 The handoffs, in order: Angelina → Annabella (6) → Elisa (8) → Ansu (11) → Angelina (13) →
 Ansu (15) → Annabella (16) → Elisa (21) → Angelina (22).
@@ -59,7 +59,7 @@ Ansu (15) → Annabella (16) → Elisa (21) → Angelina (22).
 >
 > **Elisa:** I'm Elisa, product management.
 >
-> **Ansu:** And I'm Ansu, also product management. I built the prototype you'll see today.
+> **Ansu:** And I'm Ansu, also product management. Elisa and I built the prototype you'll see today.
 >
 > **Angelina:** And we've all been there.
 
@@ -356,7 +356,7 @@ Step 2: a line strikes through "f\*cking sucks.", and Duo's green answers: "talk
 > Thank you. We'd love your questions.
 
 *(For Q&A, questions go to the part each of us presented: design and safety to Angelina,
-growth to Annabella, the problem and roadmap to Elisa, the product and prototype to Ansu.)*
+growth to Annabella, the problem and roadmap to Elisa, the product to Ansu, and the prototype to Elisa and Ansu, who built it together.)*
 
 ---
 
@@ -372,8 +372,8 @@ growth to Annabella, the problem and roadmap to Elisa, the product and prototype
   If a teammate has a real long streak, use theirs. It lands harder.
 - **"18–24-year-olds are 31% of users"** (Ansu's framing) isn't in the deck because it has no
   source. It would fit on slide 9 once it's sourced.
-- **The demo lines on slide 15** follow the prototype's shortcuts (`L`, `P`, `G`, `Esc`). Ansu:
-  check that Maya's Instagram line is what the `G` filter actually shows, and that the recap
+- **The demo lines on slide 15** follow the prototype's shortcuts (`L`, `P`, `G`, `Esc`). Elisa and
+  Ansu: check that Maya's Instagram line is what the `G` filter actually shows, and that the recap
   lists a slang phrase before calling back to the barista.
 - **The airport booth** on slide 17 is the team's AI-generated mockup, and it shows Duolingo's
   real logo and owl. Say it's a concept if anyone asks.
@@ -386,7 +386,7 @@ growth to Annabella, the problem and roadmap to Elisa, the product and prototype
 - **The Duolingo Café.** Hannah says Duolingo ran a real-life language café about ten years ago
   and shut it down. Find out why before the booths go on stage; a judge may know.
 - **The phone screens** still say "Duolingo Connect" (the home screen's header and the tab bar),
-  on the Solution slide and in the live demo, until Ansu's prototype is renamed. Rerun
+  on the Solution slide and in the live demo, until Elisa and Ansu's prototype is renamed. Rerun
   `npm run connect` after it is.
 - **The freeze plays for about 2.5 seconds** after the page lands. Wait for the last dot before
   speaking.
