@@ -362,6 +362,34 @@ export function Demo() {
 
 // ---------------------------------------------------------------- Growth
 
+/** Who Duos is for, and the three things every message says (GTM doc's pillars). */
+const PILLARS: { title: string; body: string; glyph: Parameters<typeof Glyph>[0]['name'] }[] = [
+  { title: 'Speak your streak', body: 'Take what you learned in lessons, and use it with real people.', glyph: 'flame' },
+  { title: 'Safety first', body: 'Verified accounts and age guardrails, on every call.', glyph: 'shield' },
+  { title: 'From the app to the airport', body: 'Real practice for travel, study abroad and work.', glyph: 'plane' },
+]
+
+export function Position() {
+  return (
+    <Field>
+      <Head kicker="Growth · Who it’s for" color="fox" title={<>Learners who know the words, but have never <em>used</em> them</>} width={1400}>
+        <p>Our own active learners first. Then travellers, students going abroad and work trips.</p>
+      </Head>
+      <div className="strengths pillars">
+        {PILLARS.map((item, i) => (
+          <Appear key={item.title} delay={80 * i}>
+            <Card className="strength-card">
+              <Glyph name={item.glyph} size={96} />
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </Card>
+          </Appear>
+        ))}
+      </div>
+    </Field>
+  )
+}
+
 /**
  * The launch: green call booths in international airports, each linked to the
  * others, so whoever steps in is matched with a traveller somewhere else.
@@ -418,6 +446,119 @@ export function Channels() {
               <Glyph name={item.glyph} size={64} />
               <h3>{item.title}</h3>
               <p>{item.body}</p>
+            </Card>
+          </Appear>
+        ))}
+      </div>
+    </Field>
+  )
+}
+
+/** The rollout in three phases, one per click. Launch week is the picked-out card. */
+const PHASES: { phase: string; title: string; color?: Hue; points: string[] }[] = [
+  {
+    phase: 'Phase 1',
+    title: 'Pre-launch',
+    points: [
+      '“Learn better in Duos” teasers on TikTok, Instagram and X',
+      'A beta for 30+ day streaks, who invite friends',
+      'Tune matching and call quality on their feedback',
+    ],
+  },
+  {
+    phase: 'Phase 2',
+    title: 'Launch week',
+    color: 'fox',
+    points: [
+      'An in-app countdown',
+      'The airport booths open, livestreamed by creators',
+      'A push: “You know 1,200 words. Now use them.”',
+    ],
+  },
+  {
+    phase: 'Phase 3',
+    title: 'After launch',
+    points: [
+      'Conversation streaks, on top of the daily one',
+      'Weekly speaking quests and friend challenges',
+      'More airlines, and more tuning',
+    ],
+  },
+]
+
+export function Launch() {
+  const step = useSteps('launch', PHASES.length)
+  return (
+    <Field>
+      <Head kicker="Growth · Launch" color="fox" title={<>Launch in three <em>phases</em></>} width={1200} />
+      <div className="phases">
+        {PHASES.map((item, i) => (
+          <Appear key={item.phase} on={step >= i}>
+            <Card color={item.color} className="phase-card">
+              <Chip color="fox">{item.phase}</Chip>
+              <h3>{item.title}</h3>
+              <ul>
+                {item.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            </Card>
+          </Appear>
+        ))}
+      </div>
+    </Field>
+  )
+}
+
+/** The funnel we'd watch, each stage as a question, with the doc's targets. */
+const FUNNEL: { stage: string; question: string; metrics: { target: string; body: string }[] }[] = [
+  {
+    stage: 'Acquire',
+    question: 'Do they try it?',
+    metrics: [
+      { target: 'Opt-in', body: 'daily learners who set up Duos in launch month' },
+      { target: 'Invites', body: 'new and returning learners from beta codes and booth QR scans' },
+      { target: 'Reach', body: 'views on #SpeakYourStreak and the booth content' },
+    ],
+  },
+  {
+    stage: 'Activate',
+    question: 'Does the first call land?',
+    metrics: [
+      { target: '7 days', body: 'to a first call, after setup' },
+      { target: '< 30 s', body: 'to match with a partner at your level' },
+      { target: '3–5 min', body: 'per call, rated 4+ stars by both people' },
+    ],
+  },
+  {
+    stage: 'Retain',
+    question: 'Do they come back?',
+    metrics: [
+      { target: '3+', body: 'calls in the first 30 days' },
+      { target: 'Lift', body: 'in 30-day retention, Duos learners vs. the rest' },
+      { target: '< 1%', body: 'of calls reported or blocked' },
+    ],
+  },
+]
+
+export function Measure() {
+  return (
+    <Field>
+      <Head kicker="Growth · Success" color="fox" title={<>How we’d know it <em>works</em></>} width={1200} />
+      <div className="funnel">
+        {FUNNEL.map((item, i) => (
+          <Appear key={item.stage} delay={80 * i}>
+            <Card className="funnel-card">
+              <Chip color="fox">{`${i + 1} · ${item.stage}`}</Chip>
+              <h3>{item.question}</h3>
+              <ul>
+                {item.metrics.map((metric) => (
+                  <li key={metric.body}>
+                    <b>{metric.target}</b>
+                    {metric.body}
+                  </li>
+                ))}
+              </ul>
             </Card>
           </Appear>
         ))}
@@ -487,12 +628,6 @@ export const stubs = {
     'Duolingo cut its branching paths for one linear path',
     'Example of the game winning over the learning',
     '“Pretty-looking trash”: the costume comes off on the next slide',
-  ]),
-  Measure: stub('Growth', 'fox', 'How we’d know it works', [
-    'Time speaking, phrases learned, live calls (the profile stats in the MVP)',
-    'Speaking scores before and after',
-    'Calls completed, and calls repeated',
-    'Streak recovery among lapsed learners',
   ]),
 }
 

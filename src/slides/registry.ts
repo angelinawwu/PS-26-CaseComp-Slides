@@ -9,7 +9,10 @@ import {
   Heard,
   How,
   Keep,
+  Launch,
+  Measure,
   Next,
+  Position,
   Problem,
   Safety,
   Solution,
@@ -55,10 +58,12 @@ const pitch: SlideDef[] = [
 
   { id: 'demo', title: 'Live demo', Component: Demo },
 
+  { id: 'position', title: 'Who it’s for', Component: Position },
   { id: 'growth', title: 'Duos booths at the airport', Component: Booths },
   { id: 'channels', title: 'Then, wherever travellers are', Component: Channels },
-  { id: 'measure', title: 'How we’d know it works', Component: stubs.Measure },
+  { id: 'launch', title: 'Launch in three phases', Component: Launch },
   { id: 'next', title: 'One on one first, then groups', Component: Next },
+  { id: 'measure', title: 'How we’d know it works', Component: Measure },
 
   { id: 'ending', title: 'Thank you', Component: Ending },
 ]
@@ -88,10 +93,12 @@ const story: SlideDef[] = [
 
   { id: 'demo', title: 'Live demo', Component: Demo },
 
+  { id: 'position', title: 'Who it’s for', Component: Position },
   { id: 'growth', title: 'Duos booths at the airport', Component: Booths },
   { id: 'channels', title: 'Then, wherever travellers are', Component: Channels },
-  { id: 'measure', title: 'How we’d know it works', Component: stubs.Measure },
+  { id: 'launch', title: 'Launch in three phases', Component: Launch },
   { id: 'next', title: 'One on one first, then groups', Component: Next },
+  { id: 'measure', title: 'How we’d know it works', Component: Measure },
 
   { id: 'talks-back', title: 'Language learning talks back', Component: TalksBack },
   { id: 'ending', title: 'Thank you', Component: Ending },

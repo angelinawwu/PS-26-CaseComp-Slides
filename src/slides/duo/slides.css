@@ -435,6 +435,66 @@
   margin-bottom: 26px;
 }
 
+/* ---------- growth: who it's for (the strengths grid, under a two-line title) ---------- */
+
+.pillars {
+  top: 520px;
+}
+
+/* ---------- growth: launch phases and the funnel ---------- */
+
+.phases,
+.funnel {
+  left: 120px;
+  right: 120px;
+  top: 330px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+
+.phase-card,
+.funnel-card {
+  height: 100%;
+  padding: 36px 40px 44px;
+}
+
+.phase-card h3,
+.funnel-card h3 {
+  margin: 30px 0 26px;
+}
+
+.phase-card ul,
+.funnel-card ul {
+  margin: 0;
+  padding: 0 0 0 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  font-size: var(--text-small);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--wolf);
+}
+
+.phase-card li::marker {
+  color: var(--fox);
+}
+
+/* Metrics lead with their target, the number in the unit's colour. */
+.funnel-card ul {
+  padding: 0;
+  list-style: none;
+  gap: 26px;
+}
+
+.funnel-card b {
+  display: block;
+  font-size: var(--text);
+  font-weight: 900;
+  color: var(--fox);
+}
+
 /* ---------- growth: what's next (the agenda's lesson path, three stops) ---------- */
 
 .next-path {
