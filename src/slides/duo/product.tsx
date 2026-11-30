@@ -229,7 +229,7 @@ export function Native() {
           { title: 'A tab next to Learn, not a new app', glyph: 'chat' },
           { title: 'Duo’s buttons, colours, type and sounds', glyph: 'heart' },
           { title: 'Ends like a lesson: XP and a phrase', glyph: 'bolt' },
-          { title: 'Your streak counts here too', glyph: 'flame' },
+          { title: 'Streak, gems and hearts stay in view', glyph: 'flame' },
         ]}
       />
       <Phone screen="duos-recap" width={330} className="native-back" />
