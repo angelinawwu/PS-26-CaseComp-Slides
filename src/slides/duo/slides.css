@@ -36,6 +36,7 @@
 
 .cover-lily {
   --tile-lip: #c9b8f5;
+  background: #e6deff;
   left: 1590px;
   top: 740px;
   rotate: -6deg;
@@ -256,12 +257,27 @@
 
 .why-lily .why-tile {
   --tile-lip: #c9b8f5;
+  background: #e6deff;
   rotate: -4deg;
 }
 
 .why-peer .why-tile {
   --tile-lip: #b2ea86;
   rotate: 4deg;
+}
+
+/* Lily's portrait sits on a tall transparent canvas: frame her head and shoulders like the other avatars. */
+.why-tile {
+  position: relative;
+}
+
+.lily-art {
+  position: absolute;
+  left: 50%;
+  top: -3%;
+  width: 160%;
+  max-width: none;
+  translate: -50% 0;
 }
 
 .why-tile .avatar-art {

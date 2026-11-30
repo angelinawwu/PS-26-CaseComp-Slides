@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import { LilyAvatar, PeerAvatar } from './avatars'
+import { PeerAvatar } from './avatars'
 import { LiveConnect, Phone, type Screen } from './connect'
 import { Appear, Bubble, Card, Chip, cx, Field, Glyph, Head, hue, Owl, type Hue } from './primitives'
 import { useSteps } from './useSteps'
@@ -50,7 +50,7 @@ export function Cover() {
       </Appear>
       {/* Who you could be talking to: Lily (AI) and a real learner, as Duos draws them. */}
       <div className="cover-tile cover-lily">
-        <LilyAvatar isCardIcon />
+        <img className="lily-art" src="/assets/art/lily.png" alt="" />
       </div>
       <div className="cover-tile cover-peer">
         <PeerAvatar preset={0} />
@@ -223,7 +223,7 @@ export function Why() {
       </p>
       <div className={cx('why-row why-lily', step > 0 && 'is-past')}>
         <span className="why-tile">
-          <LilyAvatar isCardIcon />
+          <img className="lily-art" src="/assets/art/lily.png" alt="" />
         </span>
         <span>
           <span className="why-line">Lily gets you talking.</span>
@@ -240,10 +240,6 @@ export function Why() {
           </span>
           <span className="why-sub">Slang, humour, and someone counting on you.</span>
         </span>
-      </Appear>
-      {/* Duolingo's own art: the culture a language comes with, which only people pass on. */}
-      <Appear on={step > 0} delay={160} className="art why-art">
-        <img src="/assets/art/lunar-new-year.png" alt="" />
       </Appear>
     </Field>
   )
