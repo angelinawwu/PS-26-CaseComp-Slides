@@ -129,7 +129,7 @@ const AT_LAUNCH: Point[] = [
 export function SafeByDesign() {
   return (
     <Field>
-      <Head kicker="Product · Safety" color="cardinal" title="Safe by design" width={900}>
+      <Head color="cardinal" title="Safe by design" width={900}>
         <p>The biggest barrier, so we built it first.</p>
       </Head>
       <div className="safe-cols">
@@ -166,7 +166,7 @@ export function Stakes() {
   const width = 400
   return (
     <Field>
-      <Head kicker="Product · The call" color="cardinal" title={<>Every fear, <em>designed out</em></>} width={1000} />
+      <Head color="cardinal" title={<>Every fear, <em>designed out</em></>} width={1000} />
       <ol className="stakes" style={hue('cardinal')}>
         {STAKES.map((item, i) => (
           <Appear as="li" key={item.title} on={step >= i}>
@@ -201,7 +201,7 @@ export function UnderTheHood() {
   const step = useSteps('hood', 3)
   return (
     <Field>
-      <Head kicker="Built with AI · Under the hood" color="beetle" title={<>Your real voice <em>never leaves your phone</em></>} width={1600} />
+      <Head color="beetle" title={<>Your real voice <em>never leaves your phone</em></>} width={1600} />
       <div className="hood" style={hue('beetle')}>
         <Card className="hood-phone">
           <p className="ai-area">Your phone</p>
@@ -280,7 +280,7 @@ export function AiTeam() {
   const step = useSteps('ai-team', AI_WORK.length)
   return (
     <Field>
-      <Head kicker="Built with AI" color="beetle" title={<>AI was our <em>fifth teammate</em></>} width={1400} />
+      <Head color="beetle" title={<>AI was our <em>fifth teammate</em></>} width={1400} />
       <ol className="ai-list" style={hue('beetle')}>
         {AI_WORK.map((item, i) => (
           <Appear as="li" key={item.tool} on={step >= i} className={cx(step === i && 'is-current')}>
@@ -317,7 +317,7 @@ export function AiLoop() {
   const step = useSteps('ai-loop', LOOP.length)
   return (
     <Field>
-      <Head kicker="Built with AI" color="beetle" title={<>This deck <em>updates itself</em></>} width={1400}>
+      <Head color="beetle" title={<>This deck <em>updates itself</em></>} width={1400}>
         <p>Every phone you saw today came from the latest push.</p>
       </Head>
       <div className="loop" style={hue('beetle')}>

@@ -39,7 +39,7 @@ export function Landscape() {
   const step = useSteps('landscape', 2)
   return (
     <Field>
-      <Head kicker="Solution · The landscape" color="macaw" title={<>Everyone else is <em>missing a piece</em></>} width={1400} />
+      <Head color="macaw" title={<>Everyone else is <em>missing a piece</em></>} width={1400} />
       <div className="grid" style={hue('macaw')}>
         <span />
         {NEEDS.map((need) => (
@@ -88,7 +88,7 @@ export function Edge() {
   const step = useSteps('edge', EDGE.length)
   return (
     <Field>
-      <Head kicker="Growth · Why Duolingo" color="fox" title={<>Duolingo already has the <em>crowd</em></>} width={1400}>
+      <Head color="fox" title={<>Duolingo already has the <em>crowd</em></>} width={1400}>
         <p>A talking app only works if someone’s there to talk to.</p>
       </Head>
       <div className="edge" style={hue('fox')}>

@@ -7,6 +7,7 @@ everything else is spoken from here. Same conventions as the svsd and DESMA 141 
 **How to read this:**
 - **[CLICK]** = press → once (a step on the same slide, or the next slide).
 - **On the slide** = the only words the slide shows. If it isn't listed, it isn't on the slide.
+  (Content slides also carry their chapter, small in the bottom-left corner: Problem, Growth…)
 - The **name** in each slide's heading is who speaks it. Whoever is speaking holds the clicker.
 - **→ Name** = handoff. Pass the clicker, and the next speaker starts on the next slide.
 - **(0:20)** = the time budget for that slide. The whole talk is budgeted at 10:25, which is
@@ -264,7 +265,7 @@ others with what you know; A reason to go Super. The room setup and the living r
 **→ Angelina** **[CLICK]**
 
 ### 18 · Safe by design · Angelina (0:25)
-**On the slide:** "Product · Safety." "Safe by design," "The biggest barrier, so we built it
+**On the slide:** "Safe by design," "The biggest barrier, so we built it
 first." In the prototype: Avatars, never cameras; Voice disguised on your phone; Filter fails?
 The call ends; No audio recorded. At launch (in grey): Age-verified pools; Personal info muted
 live; One-tap report & block. The Safety screen on a phone.
@@ -277,7 +278,7 @@ live; One-tap report & block. The Safety screen on a phone.
 **[CLICK]**
 
 ### 19 · Every fear, designed out · Angelina (0:30)
-**On the slide:** "Product · The call." "Every fear, *designed out*." Four choices, one per
+**On the slide:** "Every fear, *designed out*." Four choices, one per
 click, each with the fear it answers and a numbered pin on the live call screen: An avatar,
 not a camera ("They'll see me."); Half the plan each ("I won't know what to say."); Help only
 you can see ("I'll sound stupid."); Three minutes, then done ("I don't have time.").
@@ -311,7 +312,7 @@ Overview.pdf`. It opens on why Duolingo can win this, then the three-step plan, 
 per step. Each step's slide says "Step N" in its kicker, so the room can follow the map.)*
 
 ### 20 · Duolingo already has the crowd · Annabella (0:25)
-**On the slide:** "Growth · Why Duolingo." "Duolingo already has the *crowd*," "A talking app
+**On the slide:** "Duolingo already has the *crowd*," "A talking app
 only works if someone's there to talk to." Three numbers, one per click: 64.9M people learn
 every day (Someone at your level is always online); 13.1M already pay (Rooms gives them one
 more reason to); Lily already talks (Duolingo's AI can already hold a call). Source: Duolingo
@@ -332,7 +333,7 @@ Q3 2026 shareholder letter.
 **[CLICK]**
 
 ### 21 · Launch in three steps · Annabella (0:25)
-**On the slide:** "Growth · The plan." "Launch in three *steps*," "Meet learners right before
+**On the slide:** "Launch in three *steps*," "Meet learners right before
 they need to speak." Duo's progress bar with three stops, filling one per click: In the app
 (Duo invites you after a lesson), At the airport (Call booths, filmed and shared), Through
 partners (Schools, airlines, cities).

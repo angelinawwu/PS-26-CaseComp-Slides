@@ -26,7 +26,6 @@ export function Cover() {
   return (
     <Field className="cover">
       <Head
-        kicker="Duolingo case competition · 2026"
         title={
           <>
             Duolingo
@@ -61,7 +60,7 @@ export function Cover() {
 export function Team() {
   return (
     <Field>
-      <Head kicker="Intro" title="Who we are" />
+      <Head title="Who we are" />
       <div className="team">
         {TEAM.map((person, i) => (
           <Appear key={person.name} delay={60 * i}>
@@ -166,7 +165,7 @@ const KEEP: { title: string; glyph: GlyphName }[] = [
 export function Keep() {
   return (
     <Field>
-      <Head kicker="Problem" color="beetle" title="What Duolingo gets right">
+      <Head color="beetle" title="What Duolingo gets right">
         <p>Whatever we add has to keep all three.</p>
       </Head>
       <Marks items={KEEP} />
@@ -199,7 +198,7 @@ export function Problem() {
 export function Solution() {
   return (
     <Field>
-      <Head kicker="Solution" color="macaw" title={<>Talk with Lily or a <em>real learner</em></>} y={330} width={860}>
+      <Head color="macaw" title={<>Talk with Lily or a <em>real learner</em></>} y={330} width={860}>
         <p>Your avatar does the talking. Then, when you’re ready, a whole room.</p>
       </Head>
       <Phone screen="lily" width={330} className="solution-back" />
@@ -217,9 +216,6 @@ export function Why() {
   const step = useSteps('why', 2)
   return (
     <Field className="why">
-      <p className="t-kicker say-kicker" style={hue('macaw')}>
-        Solution · Why a real person
-      </p>
       <div className={cx('why-row why-lily', step > 0 && 'is-past')}>
         <span className="why-tile">
           <img className="lily-art" src="/assets/art/lily.png" alt="" />
@@ -414,7 +410,7 @@ export function Launch() {
   const step = useSteps('launch', PHASES.length)
   return (
     <Field>
-      <Head kicker="Growth · The plan" color="fox" title={<>Launch in three <em>steps</em></>} width={1200}>
+      <Head color="fox" title={<>Launch in three <em>steps</em></>} width={1200}>
         <p>Meet learners right before they need to speak.</p>
       </Head>
       <div className="phases" style={hue('fox')}>
@@ -445,7 +441,7 @@ export function Measure() {
   const step = useSteps('measure', TARGETS.length)
   return (
     <Field>
-      <Head kicker="Growth · Success" color="fox" title={<>How we’d know it <em>works</em></>} width={1200} />
+      <Head color="fox" title={<>How we’d know it <em>works</em></>} width={1200} />
       <div className="targets" style={{ gridTemplateColumns: `repeat(${TARGETS.length}, 1fr)` }}>
         {TARGETS.map((item, i) => (
           <Appear key={item.stage} on={step >= i} className="target" style={hue('fox')}>
