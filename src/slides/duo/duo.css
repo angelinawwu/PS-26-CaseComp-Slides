@@ -135,8 +135,10 @@
   background: var(--snow);
 }
 
+/* Picked out, the way Duo marks a selected answer: a pale wash and a border of the same colour. */
 .card.has-hue {
-  border-color: color-mix(in srgb, var(--hue) 45%, var(--swan));
+  border-color: color-mix(in srgb, var(--hue) 50%, var(--snow));
+  background: color-mix(in srgb, var(--hue) 12%, var(--snow));
 }
 
 .card.is-filled {
