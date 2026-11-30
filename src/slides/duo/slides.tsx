@@ -136,10 +136,30 @@ export function Heard() {
   )
 }
 
-const KEEP: { title: string; body: string; glyph: Parameters<typeof Glyph>[0]['name'] }[] = [
-  { title: 'Instant rewards', body: 'XP the moment a lesson ends.', glyph: 'bolt' },
-  { title: 'A clear reason to come back', body: 'Streaks, leagues, gems.', glyph: 'flame' },
-  { title: 'The owl', body: 'A mascot people actually like.', glyph: 'heart' },
+type GlyphName = Parameters<typeof Glyph>[0]['name']
+
+/**
+ * A row of big glyphs, each with a word or two under it and no card around
+ * it: the content slides' answer to the story deck's statement slides.
+ */
+function Marks({ items, on = true, className }: { items: { title: string; body?: string; glyph: GlyphName }[]; on?: boolean; className?: string }) {
+  return (
+    <div className={cx('marks', className)} style={{ gridTemplateColumns: `repeat(${items.length}, 1fr)` }}>
+      {items.map((item, i) => (
+        <Appear key={item.title} on={on} delay={80 * i} className="mark">
+          <Glyph name={item.glyph} size={128} />
+          <h3>{item.title}</h3>
+          {item.body ? <p>{item.body}</p> : null}
+        </Appear>
+      ))}
+    </div>
+  )
+}
+
+const KEEP: { title: string; glyph: GlyphName }[] = [
+  { title: 'Instant rewards', glyph: 'bolt' },
+  { title: 'A reason to come back', glyph: 'flame' },
+  { title: 'The owl', glyph: 'heart' },
 ]
 
 export function Keep() {
@@ -148,17 +168,7 @@ export function Keep() {
       <Head kicker="Problem" color="beetle" title="What Duolingo gets right">
         <p>Whatever we add has to keep all three.</p>
       </Head>
-      <div className="strengths">
-        {KEEP.map((item, i) => (
-          <Appear key={item.title} delay={80 * i}>
-            <Card className="strength-card">
-              <Glyph name={item.glyph} size={96} />
-              <h3>{item.title}</h3>
-              <p>{item.body}</p>
-            </Card>
-          </Appear>
-        ))}
-      </div>
+      <Marks items={KEEP} />
     </Field>
   )
 }
@@ -184,29 +194,13 @@ export function Problem() {
 
 // ---------------------------------------------------------------- Solution
 
-const HOW: { title: string; body: string }[] = [
-  { title: 'Open Duos', body: 'Pick Lily (AI) or a real learner.' },
-  { title: 'Your avatar speaks for you', body: 'Face hidden by default.' },
-  { title: 'Your voice, your call', body: 'Real or synthetic, switch anytime.' },
-]
-
+/** The product in one line and two phones; How a call works has the steps. */
 export function Solution() {
   return (
     <Field>
-      <Head kicker="Solution" color="macaw" title={<>Talk with Lily or a <em>real learner</em></>} width={860}>
+      <Head kicker="Solution" color="macaw" title={<>Talk with Lily or a <em>real learner</em></>} y={330} width={860}>
         <p>Your avatar does the talking.</p>
       </Head>
-      <ol className="how-list">
-        {HOW.map((item, i) => (
-          <Appear as="li" key={item.title} delay={80 * i} style={hue('macaw')}>
-            <span className="how-n">{i + 1}</span>
-            <span>
-              <b>{item.title}</b>
-              {item.body}
-            </span>
-          </Appear>
-        ))}
-      </ol>
       <Phone screen="lily" width={330} className="solution-back" />
       <Phone screen="home" width={390} className="solution-front" />
     </Field>
@@ -214,62 +208,37 @@ export function Solution() {
 }
 
 /**
- * The judges asked why a person beats the AI. Side by side: Lily first, then
- * the real learner on a click. Lily stays in the product as the warm-up.
+ * The judges asked why a person beats the AI. Two statements, the way the
+ * story deck's Fear slide runs: Lily first, then the real learner on a click,
+ * and Lily's line steps back. Lily stays in the product as the warm-up.
  */
-const VERSUS: { who: string; tag: string; color?: Hue; points: string[] }[] = [
-  {
-    who: 'Lily (AI)',
-    tag: 'The warm-up',
-    points: [
-      'Always there, no pressure',
-      'The same style, every call',
-      'Too agreeable to challenge you',
-      'Easy to coast through',
-    ],
-  },
-  {
-    who: 'A real learner',
-    tag: 'The point',
-    color: 'macaw',
-    points: [
-      'Slang, humour and the culture behind them',
-      'A new voice and new habits every call',
-      'Someone counting on you to show up',
-      'A real human connection',
-    ],
-  },
-]
-
 export function Why() {
-  const step = useSteps('why', VERSUS.length)
+  const step = useSteps('why', 2)
   return (
-    <Field>
-      <Head kicker="Solution" color="macaw" title={<>Why a <em>real person</em>?</>} width={1200}>
-        <p>Lily gets you talking. People get you fluent.</p>
-      </Head>
-      <div className="versus">
-        {VERSUS.map((side, i) => (
-          <Appear key={side.who} on={step >= i}>
-            <Card color={side.color} className="versus-card">
-              <div className="versus-who">
-                <span className="versus-avatar">{i === 0 ? <LilyAvatar isCardIcon /> : <PeerAvatar preset={1} />}</span>
-                <span>
-                  <h3>{side.who}</h3>
-                  <Chip color="macaw" outline={!side.color}>
-                    {side.tag}
-                  </Chip>
-                </span>
-              </div>
-              <ul>
-                {side.points.map((point) => (
-                  <li key={point}>{point}</li>
-                ))}
-              </ul>
-            </Card>
-          </Appear>
-        ))}
+    <Field className="why">
+      <p className="t-kicker why-kicker" style={hue('macaw')}>
+        Solution · Why a real person
+      </p>
+      <div className={cx('why-row why-lily', step > 0 && 'is-past')}>
+        <span className="why-tile">
+          <LilyAvatar isCardIcon />
+        </span>
+        <span>
+          <span className="why-line">Lily gets you talking.</span>
+          <span className="why-sub">Always there, but too agreeable to push you.</span>
+        </span>
       </div>
+      <Appear on={step > 0} className="why-row why-peer" style={hue('macaw')}>
+        <span className="why-tile">
+          <PeerAvatar preset={1} />
+        </span>
+        <span>
+          <span className="why-line">
+            People get you <em>fluent</em>.
+          </span>
+          <span className="why-sub">Slang, humour, and someone counting on you.</span>
+        </span>
+      </Appear>
     </Field>
   )
 }
@@ -299,28 +268,26 @@ export function How() {
   )
 }
 
-const GUARDIAN: { title: string; body: string; glyph: Parameters<typeof Glyph>[0]['name'] }[] = [
-  { title: 'Age-verified matching', body: 'Adults, teens and kids in separate pools.', glyph: 'shield' },
-  { title: 'Face hidden by default', body: 'Your Duolingo avatar talks for you.', glyph: 'mask' },
-  { title: 'Your voice, your choice', body: 'Real or synthetic, even mid-call.', glyph: 'mic' },
-  { title: 'Personal info filter', body: 'Numbers, addresses and handles muted live.', glyph: 'lock' },
-  { title: 'One-tap report & block', body: 'Reviewed by the safety team.', glyph: 'flag' },
+/** Five protections, a few words each; the details are spoken. */
+const GUARDIAN: { title: string; glyph: GlyphName }[] = [
+  { title: 'Age-verified pools', glyph: 'shield' },
+  { title: 'Face hidden by default', glyph: 'mask' },
+  { title: 'Real or synthetic voice', glyph: 'mic' },
+  { title: 'Personal info muted live', glyph: 'lock' },
+  { title: 'One-tap report & block', glyph: 'flag' },
 ]
 
 export function Safety() {
   return (
     <Field>
       <Head kicker="Solution · Duo Guardian" color="macaw" title="Safe by design" width={900}>
-        <p>Safety comes first. Talking to strangers is the biggest barrier, so we remove it.</p>
+        <p>Safety comes first.</p>
       </Head>
       <ul className="guardian">
         {GUARDIAN.map((item, i) => (
           <Appear as="li" key={item.title} delay={60 * i}>
-            <Glyph name={item.glyph} size={48} />
-            <span>
-              <b>{item.title}</b>
-              {item.body}
-            </span>
+            <Glyph name={item.glyph} size={56} />
+            <b>{item.title}</b>
           </Appear>
         ))}
       </ul>
@@ -362,63 +329,48 @@ export function Demo() {
 
 // ---------------------------------------------------------------- Growth
 
-/** Who Duos is for, and the three things every message says (GTM doc's pillars). */
-const PILLARS: { title: string; body: string; glyph: Parameters<typeof Glyph>[0]['name'] }[] = [
-  { title: 'Speak your streak', body: 'Take what you learned in lessons, and use it with real people.', glyph: 'flame' },
-  { title: 'Safety first', body: 'Verified accounts and age guardrails, on every call.', glyph: 'shield' },
-  { title: 'From the app to the airport', body: 'Real practice for travel, study abroad and work.', glyph: 'plane' },
+/**
+ * Who Duos is for, as two statements (the story deck's Fear slide): the words
+ * you already have, then the push to use them. The GTM doc's three messaging
+ * pillars arrive with the second line.
+ */
+const PILLARS: { title: string; glyph: GlyphName }[] = [
+  { title: 'Speak your streak', glyph: 'flame' },
+  { title: 'Safety first', glyph: 'shield' },
+  { title: 'From the app to the airport', glyph: 'plane' },
 ]
 
 export function Position() {
+  const step = useSteps('position', 2)
   return (
-    <Field>
-      <Head kicker="Growth · Who it’s for" color="fox" title={<>Learners who know the words, but have never <em>used</em> them</>} width={1400}>
-        <p>Our own active learners first. Then travellers, students going abroad and work trips.</p>
-      </Head>
-      <div className="strengths pillars">
-        {PILLARS.map((item, i) => (
-          <Appear key={item.title} delay={80 * i}>
-            <Card className="strength-card">
-              <Glyph name={item.glyph} size={96} />
-              <h3>{item.title}</h3>
-              <p>{item.body}</p>
-            </Card>
-          </Appear>
-        ))}
-      </div>
+    <Field className="position">
+      <p className="t-kicker say-kicker" style={hue('fox')}>
+        Growth · Who it’s for
+      </p>
+      <p className={cx('say-line position-first', step > 0 && 'is-past')}>You learned the words.</p>
+      <Appear on={step > 0} as="p" className="say-line position-second" style={hue('fox')}>
+        Now <em>use</em> them.
+      </Appear>
+      <Marks items={PILLARS} on={step > 0} className="position-pillars" />
     </Field>
   )
 }
 
 /**
  * The launch: green call booths in international airports, each linked to the
- * others, so whoever steps in is matched with a traveller somewhere else.
- * The steps follow the sign in the team's mockup (GTM doc).
+ * others, so whoever steps in is matched with a traveller somewhere else. The
+ * team's mockup carries the steps on its own sign, so the slide doesn't repeat them.
  */
-const BOOTH: { title: string; body: string }[] = [
-  { title: 'Scan', body: 'Log in with the QR code, or make an account.' },
-  { title: 'Choose', body: 'The language you’re flying to.' },
-  { title: 'Call', body: 'Pick up the phone: a traveller at another airport.' },
-  { title: 'Practice', body: 'Both avatars on screen, and bonus XP after.' },
-]
-
 export function Booths() {
   return (
     <Field>
-      <Head kicker="Growth · Airports" color="fox" title={<>Duos booths at the <em>airport</em></>} width={900}>
+      <Head kicker="Growth · Airports" color="fox" title={<>Duos booths at the <em>airport</em></>} width={800}>
         <p>Turn your layover into a conversation.</p>
       </Head>
-      <ol className="how-list booth-steps">
-        {BOOTH.map((item, i) => (
-          <Appear as="li" key={item.title} delay={80 * i} style={hue('fox')}>
-            <span className="how-n">{i + 1}</span>
-            <span>
-              <b>{item.title}</b>
-              {item.body}
-            </span>
-          </Appear>
-        ))}
-      </ol>
+      <Appear delay={120} as="p" className="booth-fact" style={hue('fox')}>
+        <span>~20</span>
+        booths, all linked
+      </Appear>
       {/* The team's mockup (AI-generated): the booth, and the sign beside it. */}
       <img className="booth-photo" src="/assets/growth/booth.jpg" alt="A green Duolingo call booth in an airport, with a sign explaining the four steps" />
     </Field>
@@ -426,64 +378,30 @@ export function Booths() {
 }
 
 /** After the airports: the app itself, then the other places travellers already are (GTM doc). */
-const CHANNELS: { title: string; body: string; glyph: Parameters<typeof Glyph>[0]['name'] }[] = [
-  { title: 'Inside the app', body: 'A nudge after a lesson or a Lily chat. Double XP on your first three calls.', glyph: 'chat' },
-  { title: 'Creators', body: 'Travel and language creators test their Duolingo live. #SpeakYourStreak', glyph: 'heart' },
-  { title: 'Airlines', body: 'A pre-flight email, and Duos in the in-flight entertainment.', glyph: 'plane' },
-  { title: 'Campus & culture', body: 'Study-abroad programs, language departments, tourism boards, festivals.', glyph: 'flag' },
+const CHANNELS: { title: string; body: string; glyph: GlyphName }[] = [
+  { title: 'Inside the app', body: 'Right after a lesson', glyph: 'chat' },
+  { title: 'Creators', body: '#SpeakYourStreak', glyph: 'heart' },
+  { title: 'Airlines', body: 'Before you fly', glyph: 'plane' },
+  { title: 'Campus & culture', body: 'Study abroad, festivals', glyph: 'flag' },
 ]
 
 export function Channels() {
   return (
     <Field>
-      <Head kicker="Growth · Channels" color="fox" title={<>Then, wherever <em>travellers</em> are</>} width={1200}>
-        <p>Families, business trips, study abroad: not just college students.</p>
-      </Head>
-      <div className="channels">
-        {CHANNELS.map((item, i) => (
-          <Appear key={item.title} delay={70 * i}>
-            <Card className="channel-card">
-              <Glyph name={item.glyph} size={64} />
-              <h3>{item.title}</h3>
-              <p>{item.body}</p>
-            </Card>
-          </Appear>
-        ))}
-      </div>
+      <Head kicker="Growth · Channels" color="fox" title={<>Then, wherever <em>travellers</em> are</>} width={1200} />
+      <Marks items={CHANNELS} className="channel-marks" />
     </Field>
   )
 }
 
-/** The rollout in three phases, one per click. Launch week is the picked-out card. */
-const PHASES: { phase: string; title: string; color?: Hue; points: string[] }[] = [
-  {
-    phase: 'Phase 1',
-    title: 'Pre-launch',
-    points: [
-      '“Learn better in Duos” teasers on TikTok, Instagram and X',
-      'A beta for 30+ day streaks, who invite friends',
-      'Tune matching and call quality on their feedback',
-    ],
-  },
-  {
-    phase: 'Phase 2',
-    title: 'Launch week',
-    color: 'fox',
-    points: [
-      'An in-app countdown',
-      'The airport booths open, livestreamed by creators',
-      'A push: “You know 1,200 words. Now use them.”',
-    ],
-  },
-  {
-    phase: 'Phase 3',
-    title: 'After launch',
-    points: [
-      'Conversation streaks, on top of the daily one',
-      'Weekly speaking quests and friend challenges',
-      'More airlines, and more tuning',
-    ],
-  },
+/**
+ * The rollout as Duo's progress bar: three stops, and the bar fills to the
+ * next one on each click, all the way on the last.
+ */
+const PHASES: { title: string; body: string }[] = [
+  { title: 'Beta', body: '30+ day streaks, and their friends' },
+  { title: 'Launch week', body: 'Booths open, creators livestream' },
+  { title: 'After launch', body: 'Conversation streaks and quests' },
 ]
 
 export function Launch() {
@@ -491,75 +409,42 @@ export function Launch() {
   return (
     <Field>
       <Head kicker="Growth · Launch" color="fox" title={<>Launch in three <em>phases</em></>} width={1200} />
-      <div className="phases">
+      <div className="phases" style={hue('fox')}>
+        <div className="phase-bar">
+          <span style={{ scale: `${step >= PHASES.length - 1 ? 1 : (2 * step + 1) / (2 * PHASES.length)} 1` }} />
+        </div>
         {PHASES.map((item, i) => (
-          <Appear key={item.phase} on={step >= i}>
-            <Card color={item.color} className="phase-card">
-              <Chip color="fox">{item.phase}</Chip>
-              <h3>{item.title}</h3>
-              <ul>
-                {item.points.map((point) => (
-                  <li key={point}>{point}</li>
-                ))}
-              </ul>
-            </Card>
-          </Appear>
+          <div key={item.title} className={cx('phase', step >= i && 'is-reached')}>
+            <span className="lesson-node">{i + 1}</span>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </div>
         ))}
       </div>
     </Field>
   )
 }
 
-/** The funnel we'd watch, each stage as a question, with the doc's targets. */
-const FUNNEL: { stage: string; question: string; metrics: { target: string; body: string }[] }[] = [
-  {
-    stage: 'Acquire',
-    question: 'Do they try it?',
-    metrics: [
-      { target: 'Opt-in', body: 'daily learners who set up Duos in launch month' },
-      { target: 'Invites', body: 'new and returning learners from beta codes and booth QR scans' },
-      { target: 'Reach', body: 'views on #SpeakYourStreak and the booth content' },
-    ],
-  },
-  {
-    stage: 'Activate',
-    question: 'Does the first call land?',
-    metrics: [
-      { target: '7 days', body: 'to a first call, after setup' },
-      { target: '< 30 s', body: 'to match with a partner at your level' },
-      { target: '3–5 min', body: 'per call, rated 4+ stars by both people' },
-    ],
-  },
-  {
-    stage: 'Retain',
-    question: 'Do they come back?',
-    metrics: [
-      { target: '3+', body: 'calls in the first 30 days' },
-      { target: 'Lift', body: 'in 30-day retention, Duos learners vs. the rest' },
-      { target: '< 1%', body: 'of calls reported or blocked' },
-    ],
-  },
+/** One headline target per stage, a click each; the rest of the doc's KPIs are spoken. */
+const TARGETS: { stage: string; target: string; body: string }[] = [
+  { stage: 'Activate', target: '7 days', body: 'to a first call' },
+  { stage: 'Retain', target: '3+', body: 'calls in the first month' },
+  { stage: 'Stay safe', target: '<1%', body: 'of calls reported' },
 ]
 
 export function Measure() {
+  const step = useSteps('measure', TARGETS.length)
   return (
     <Field>
       <Head kicker="Growth · Success" color="fox" title={<>How we’d know it <em>works</em></>} width={1200} />
-      <div className="funnel">
-        {FUNNEL.map((item, i) => (
-          <Appear key={item.stage} delay={80 * i}>
-            <Card className="funnel-card">
-              <Chip color="fox">{`${i + 1} · ${item.stage}`}</Chip>
-              <h3>{item.question}</h3>
-              <ul>
-                {item.metrics.map((metric) => (
-                  <li key={metric.body}>
-                    <b>{metric.target}</b>
-                    {metric.body}
-                  </li>
-                ))}
-              </ul>
-            </Card>
+      <div className="targets">
+        {TARGETS.map((item, i) => (
+          <Appear key={item.stage} on={step >= i} className="target" style={hue('fox')}>
+            <Chip color="fox" outline>
+              {item.stage}
+            </Chip>
+            <span className="target-n">{item.target}</span>
+            <p>{item.body}</p>
           </Appear>
         ))}
       </div>
@@ -581,7 +466,7 @@ export function Next() {
   return (
     <Field>
       <Head kicker="Growth · Next" color="fox" title={<>One on one first, then <em>groups</em></>} width={1200}>
-        <p>A room full of strangers is a lot on day one, so you earn your way in.</p>
+        <p>You earn your way into a room full of strangers.</p>
       </Head>
       <div className="lesson next-path">
         {NEXT.map((item, i) => (
