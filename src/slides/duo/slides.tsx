@@ -7,7 +7,7 @@ import './slides.css'
 
 /*
  * The deck, in registry order. Intro and problem slides are drafted from the
- * team's research notes, the solution and demo from Ansu's Duolingo Connect
+ * team's research notes, the solution and demo from Ansu's Duolingo Duos
  * prototype (BRIEF.md). The rest are stubs: a title, the ideas already on the
  * table, and a "to build" sticker so nobody presents one by accident.
  */
@@ -31,7 +31,7 @@ export function Cover() {
           <>
             Duolingo
             <br />
-            <em>Connect</em>
+            <em>Duos</em>
           </>
         }
         y={250}
@@ -47,7 +47,7 @@ export function Cover() {
       <Appear draw className="cover-bubble" delay={150}>
         <Bubble toward="down">¡Hola!</Bubble>
       </Appear>
-      {/* Who you could be talking to: Lily (AI) and a real learner, as Connect draws them. */}
+      {/* Who you could be talking to: Lily (AI) and a real learner, as Duos draws them. */}
       <div className="cover-tile cover-lily">
         <LilyAvatar isCardIcon />
       </div>
@@ -187,7 +187,7 @@ export function Problem() {
 // ---------------------------------------------------------------- Solution
 
 const HOW: { title: string; body: string }[] = [
-  { title: 'Tap Connect', body: 'Pick Lily (AI) or a real learner.' },
+  { title: 'Open Duos', body: 'Pick Lily (AI) or a real learner.' },
   { title: 'Your avatar speaks for you', body: 'Face hidden by default.' },
   { title: 'Your voice, your call', body: 'Real or synthetic, switch anytime.' },
 ]
@@ -334,7 +334,7 @@ export const stubs = {
   Growth: stub('Growth', 'fox', 'Getting it in front of learners', [
     'A popup after a lesson invites you to a call',
     'Win back lapsed streaks with a call instead of a lesson',
-    '“42,810 learners online” on the Connect tab: show the crowd',
+    '“42,810 learners online” on the Duos tab: show the crowd',
     'Competitor to beat: HelloTalk',
   ]),
   Measure: stub('Growth', 'fox', 'How we’d know it works', [

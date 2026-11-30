@@ -1,6 +1,6 @@
-# Duolingo Connect deck
+# Duolingo Duos deck
 
-The web slideshow for our Duolingo case competition pitch. **Duolingo Connect** lets learners talk
+The web slideshow for our Duolingo case competition pitch. **Duolingo Duos** (first built as Duolingo Connect) lets learners talk
 with Lily (AI) or a real learner, and their avatar does the talking. The MVP is Ansu's prototype in
 `Duolingo-PS-2026-CaseComp/Ansu's MVP`, and it runs live inside the deck. The team's research and
 problem statement are in [BRIEF.md](BRIEF.md),
@@ -60,7 +60,7 @@ teammates get the same run sheet on `git pull`.
 
 ## The prototype
 
-The demo slide runs Ansu's Duolingo Connect prototype live. Click into the phone and drive it:
+The demo slide runs Ansu's Duolingo Duos prototype live. Click into the phone and drive it:
 `L` calls Lily, `P` starts a real-person call, `G` fires the safety filter, `N` skips to the next
 partner, `Esc` ends the call, and `1`–`3` switch language. The arrow keys still move the deck while
 the phone has focus. Keep a mouse handy to click back into it.

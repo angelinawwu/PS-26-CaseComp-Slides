@@ -1,4 +1,4 @@
-# Duolingo Connect: presentation script (v1, the story deck)
+# Duolingo Duos: presentation script (v1, the story deck)
 
 Read-along script for the **Story** deck (`npm run dev` → localhost:5196, then `D` or
 `?deck=story`). The slides carry a line or two;
@@ -20,7 +20,7 @@ and the last line answers the first.
 ## Opening · ~1:45
 
 ### 1 · Cover · 0:00
-**On the slide:** the cover (Duolingo Connect, the owl, Lily and a learner).
+**On the slide:** the cover (Duolingo Duos, the owl, Lily and a learner).
 
 > Hi, we're [team]. Before we show you anything, we want to say something about language learning.
 
@@ -88,7 +88,7 @@ dots one at a time.
 > speed, in slang you've never seen, and they're waiting for you to answer. That's what every
 > learner is working toward, and it's the one thing Duolingo never lets you practice.
 
-*(The answer he's waiting for is "Me pones un café, porfa." That's the slang Connect's topic
+*(The answer he's waiting for is "Me pones un café, porfa." That's the slang Duos' topic
 suggestions teach. If the demo shows it, call back to this slide.)*
 
 **[CLICK]**
@@ -153,7 +153,7 @@ Step 2: a line strikes through "f\*cking sucks.", and Duo's green answers: "talk
 
 **[CLICK]**
 
-> It doesn't have to. With Connect, language learning finally talks back.
+> It doesn't have to. With Duos, language learning finally talks back.
 
 **[CLICK]**
 

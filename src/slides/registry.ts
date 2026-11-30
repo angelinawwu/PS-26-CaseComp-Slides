@@ -35,7 +35,7 @@ export type SlideDef = {
  * are slices of this list, so a new slide goes in here and nowhere else.
  */
 const pitch: SlideDef[] = [
-  { id: 'cover', title: 'Duolingo Connect', Component: Cover },
+  { id: 'cover', title: 'Duolingo Duos', Component: Cover },
   { id: 'team', title: 'Who we are', Component: Team },
   { id: 'agenda', title: 'Today’s lesson', Component: Agenda },
 
@@ -62,7 +62,7 @@ const pitch: SlideDef[] = [
  * keep their ids, so they keep their notes too.
  */
 const story: SlideDef[] = [
-  { id: 'cover', title: 'Duolingo Connect', Component: Cover },
+  { id: 'cover', title: 'Duolingo Duos', Component: Cover },
   { id: 'hook', title: 'Language learning sucks', serious: true, Component: Hook },
   { id: 'biblioteca', title: '¿Dónde está la biblioteca?', Component: Biblioteca },
   { id: 'streak', title: 'A 1,000-day streak', Component: Streak },

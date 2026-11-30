@@ -1,5 +1,5 @@
 /*
- * The characters from Ansu's Duolingo Connect prototype (src/App.jsx), so the
+ * The characters from Ansu's Duolingo Duos prototype (first built as Duolingo Connect) (src/App.jsx), so the
  * slides and the live demo show the same people: Lily, the AI partner, and the
  * three avatars a learner can call as (Maya, the learner, and you). Copied as
  * drawn, typed for the deck; keep them in step with the prototype.

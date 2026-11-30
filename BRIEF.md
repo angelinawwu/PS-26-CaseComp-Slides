@@ -11,12 +11,12 @@ This is the team's research, gathered in one place so the slides can follow it.
 The slide version (the "problem" slide) is: *Real speaking skill — natural conversation, slang,
 confidence — is hard to build without losing what makes Duolingo fun.*
 
-## Solution: Duolingo Connect (Ansu's MVP)
+## Solution: Duolingo Duos (Ansu's MVP, first built as "Duolingo Connect")
 
 *Real speaking practice, without the fear of talking to strangers.* The MVP is
 `Duolingo-PS-2026-CaseComp/Ansu's MVP`, which runs live in the deck.
 
-- **Tap Connect** and pick **Lily (AI)**, who is always available and offers low-pressure practice
+- **Open Duos** and pick **Lily (AI)**, who is always available and offers low-pressure practice
   with real slang at natural speed. Or pick **a real learner**, matched with a learner or native
   speaker.
 - **Your avatar speaks for you.** Your face is hidden by default.

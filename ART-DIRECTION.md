@@ -18,7 +18,7 @@ not a deck about them.
   bottom.
 - **Characters:** the owl (`<Owl>`) is our own drawing in Duo's colours. Swap in the real mascot if
   Duolingo gives us brand assets. Lily and the learner avatars are Ansu's drawings from the
-  Duolingo Connect prototype (`avatars.tsx`), so the slides and the demo show the same people.
+  Duolingo Duos prototype (`avatars.tsx`), so the slides and the demo show the same people.
   Characters speak in `<Bubble>`s, as they do in lessons.
 - **The product:** always show it as the real prototype in its phone, either a photographed
   `<Phone>` or the live `<LiveConnect>`, never a redrawn mock. The phone is the one thing on a slide
