@@ -10,7 +10,7 @@
     },
     "biblioteca": {
       "narrator": "Angelina",
-      "time": "0:10",
+      "time": "0:15",
       "footage": [],
       "prototype": [],
       "notes": "\"Raise your hand if you took a language in school.\" Click: the four years. \"We can find the library. We just can't talk to anyone once we're there.\""
@@ -24,70 +24,70 @@
     },
     "game": {
       "narrator": "Annabella",
-      "time": "0:10",
+      "time": "0:15",
       "footage": [],
       "prototype": [],
       "notes": "\"Tapping word tiles, matching pairs, keeping the streak alive.\" Click: \"It trains you to recognize a language, not to speak it.\""
     },
     "freeze": {
       "narrator": "Elisa",
-      "time": "0:10",
+      "time": "0:20",
       "footage": [],
       "prototype": [],
       "notes": "Plays by itself (~2.5s): wait for the last dot. \"The one moment Duolingo never lets you practice.\" The answer is \"Me pones un café, porfa\": the slang Duos teaches."
     },
     "fear": {
       "narrator": "Elisa",
-      "time": "0:15",
+      "time": "0:20",
       "footage": [],
       "prototype": [],
-      "notes": "\"Apps like HelloTalk exist, but you sound like a five-year-old.\" Click: \"And it can be unsafe.\" (Verify the kids'-accounts claim.)"
+      "notes": "\"Face and voice in front of a stranger, while you sound like a five-year-old.\" Click: \"And it can be unsafe.\" (The kids'-accounts line is cut until verified.)"
     },
     "talks-back": {
       "narrator": "Angelina",
       "time": "0:10",
       "footage": [],
       "prototype": [],
-      "notes": "\"We started by saying language learning sucks.\" Click: \"It doesn't have to. With Duos, language learning finally talks back.\""
+      "notes": "\"We started by saying language learning sucks.\" Click: \"With Duos, it finally talks back.\""
     },
     "cover": {
       "narrator": "Angelina",
-      "time": "",
+      "time": "0:10",
       "footage": [],
       "prototype": [],
-      "notes": ""
+      "notes": "\"Before we show you anything, we want to say something about language learning.\" Click: hard cut."
     },
     "team": {
       "narrator": "Everyone",
-      "time": "",
+      "time": "0:20",
       "footage": [],
       "prototype": [],
-      "notes": ""
+      "notes": "In card order: Angelina design, Annabella growth, Elisa PM, Ansu PM (\"Elisa and I built the prototype\")."
     },
     "keep": {
       "narrator": "Annabella",
-      "time": "",
+      "time": "0:20",
       "footage": [],
       "prototype": [],
-      "notes": ""
+      "notes": "\"Whatever we add has to keep all three.\" Design slide 19 calls back to this."
     },
     "problem": {
       "narrator": "Elisa",
-      "time": "",
+      "time": "0:20",
       "footage": [],
       "prototype": [],
-      "notes": ""
+      "notes": "Read the statement. \"What if you could practice the scary part, without the scary part?\""
     },
     "solution": {
       "narrator": "Ansu",
-      "time": "",
+      "time": "0:25",
       "footage": [],
       "prototype": [],
-      "notes": ""
+      "notes": "A Connect tab next to your lessons; three ways to talk: Lily (AI), Duos (a real learner), Rooms (a group). Never show your face."
     },
     "why": {
       "narrator": "Ansu",
-      "time": "",
+      "time": "0:25",
       "footage": [],
       "prototype": [],
       "notes": ""
@@ -115,17 +115,17 @@
     },
     "position": {
       "narrator": "Annabella",
-      "time": "",
+      "time": "0:25",
       "footage": [],
       "prototype": [],
       "notes": ""
     },
     "growth": {
       "narrator": "Annabella",
-      "time": "",
+      "time": "0:25",
       "footage": [],
       "prototype": [],
-      "notes": ""
+      "notes": "Airport booths, ~20 linked. One line on what carries it further: creators, airlines, study abroad (the Channels slide is cut)."
     },
     "channels": {
       "narrator": "Annabella",
@@ -136,17 +136,17 @@
     },
     "launch": {
       "narrator": "Annabella",
-      "time": "",
+      "time": "0:25",
       "footage": [],
       "prototype": [],
       "notes": ""
     },
     "measure": {
       "narrator": "Annabella",
-      "time": "",
+      "time": "0:25",
       "footage": [],
       "prototype": [],
-      "notes": ""
+      "notes": "7 days to a first call; 3+ calls in month one; <1% reported. \"Safety is a metric, not a promise.\""
     },
     "next": {
       "narrator": "Elisa",
@@ -157,10 +157,73 @@
     },
     "ending": {
       "narrator": "Angelina",
-      "time": "",
+      "time": "0:05",
       "footage": [],
       "prototype": [],
-      "notes": ""
+      "notes": "\"Thank you. Now let's make a real call.\" Hand over to the demo."
+    },
+    "f-lily": {
+      "narrator": "Ansu",
+      "time": "0:20",
+      "footage": [],
+      "prototype": [],
+      "notes": "Feature 1. Always on, natural speed, real slang; topic chips when you blank. \"In the demo, you'll hear her.\""
+    },
+    "f-duos": {
+      "narrator": "Elisa",
+      "time": "0:35",
+      "footage": [],
+      "prototype": [],
+      "notes": "Feature 2, three clicks: pick a character; voice filtered on your phone, a shared scenario with hints; XP and a phrase. \"In the demo, we'll make this call live, between two phones.\""
+    },
+    "f-rooms": {
+      "narrator": "Ansu",
+      "time": "0:25",
+      "footage": [],
+      "prototype": [],
+      "notes": "Feature 3, Super. Set language, level, what you can teach; walk up to someone. A reason to upgrade, and the last step up (hand to Angelina)."
+    },
+    "safe": {
+      "narrator": "Angelina",
+      "time": "0:30",
+      "footage": [],
+      "prototype": [],
+      "notes": "Built: avatars only, voice disguised on-device, filter fails = call ends, nothing recorded. At launch (say it): age pools, live PII muting, report & block."
+    },
+    "ladder": {
+      "narrator": "Angelina",
+      "time": "0:20",
+      "footage": [],
+      "prototype": [],
+      "notes": "Three clicks: Lily (nobody listening), Duos (one person, in character), Rooms (a crowd). No jump from word tiles to strangers."
+    },
+    "stakes": {
+      "narrator": "Angelina",
+      "time": "0:35",
+      "footage": [],
+      "prototype": [],
+      "notes": "Four clicks, a pin each: character not camera; half the plan each (home by 8 / after 7); hints only you see; three minutes."
+    },
+    "native": {
+      "narrator": "Angelina",
+      "time": "0:20",
+      "footage": [],
+      "prototype": [],
+      "notes": "A tab not an app; Duo's buttons, colours, sounds; ends like a lesson. Calls back to Annabella's three."
+    },
+    "ai-team": {
+      "narrator": "Elisa",
+      "time": "0:35",
+      "footage": [],
+      "prototype": [],
+      "notes": "Lily is AI in the product; AI was also on the team: meeting notes into a brief, Codex built the live call, image models drew Lily and Zari, the booth mockup, a robot test of every call, Claude Code built the deck. (Confirm each, SCRIPT.md.)"
+    },
+    "ai-loop": {
+      "narrator": "Elisa",
+      "time": "0:20",
+      "footage": [],
+      "prototype": [],
+      "notes": "Four clicks: push, build, call, shoot. Point at the commit line: \"That's the commit you're looking at.\""
     }
   }
 }
