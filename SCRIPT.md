@@ -1,4 +1,4 @@
-# Duolingo Duos: presentation script (v2, the story deck, four voices)
+# Duolingo Duos: presentation script (v3, the story deck, ~9:30)
 
 Read-along script for the **Story** deck (`npm run dev` → localhost:5196, then `D` or
 `?deck=story`). The slides carry a line or two;
@@ -9,39 +9,58 @@ everything else is spoken from here. Same conventions as the svsd and DESMA 141 
 - **On the slide** = the only words the slide shows. If it isn't listed, it isn't on the slide.
 - The **name** in each slide's heading is who speaks it. Whoever is speaking holds the clicker.
 - **→ Name** = handoff. Pass the clicker, and the next speaker starts on the next slide.
+- **(0:20)** = the time budget for that slide. The whole talk is budgeted at 9:30, which leaves
+  30 seconds of slack under 10 minutes.
 - ⚠ = check before presenting (list at the bottom).
 
-**The shape:** start blunt, make the room nod, give Duolingo its due, find the one moment it
-never practices (the freeze), explain why nobody practices it (fear), then state the problem. The
-product, demo and growth slides are shared with the Original deck. The team comes right after the
-hook, and the last line answers the first.
+**The shape:** start blunt, make the room nod, find the one moment Duolingo never practices
+(the freeze), and state the problem. Then show the product **feature by feature**, explain the
+**design choices** behind it, show how we'd **grow** it, and show how **AI** got us here.
+Close on the callback, and hand over to the live demo.
+
+**The demo is its own section, after this talk.** So the slides don't drive the prototype.
+Each feature gets one slide with a "Live in the demo" tag, and the talk names what to watch
+for. Don't demo on the slides. The phones on the slides are photographs of the prototype's
+latest push (see "The screens update themselves" below).
+
+**What we're scored on, and where it lands:**
+
+| Judged on | Where |
+| --- | --- |
+| Product management | The problem (6–10), why a real person (12), the features (13–15), the metrics (23) |
+| Product design | The Design unit (16–19), plus the call flow on 14 |
+| Product marketing | The Growth unit (20–23) |
+| Use of AI | Built with AI (24–25), plus Lily in the product (13) |
 
 ## Who says what
 
 Each of us takes the part we worked on.
 
-| Speaker | Role | Slides | Their part |
-| --- | --- | --- | --- |
-| **Angelina** | Product design | 1–5, 13–14, 22–23 | The hook, how a call works, safety, the close |
-| **Annabella** | Product growth | 6–7, 16–20 | What Duolingo gets right, then all of growth |
-| **Elisa** | Product management | 8–10, 21 | The freeze, the fear, the problem, the roadmap (and co-built the prototype) |
-| **Ansu** | Product management | 11–12, 15 | The solution, why a real person, the live demo (and co-built the prototype) |
+| Speaker | Role | Slides | Their part | Time |
+| --- | --- | --- | --- | --- |
+| **Angelina** | Product design | 1–5, 16–19, 26–27 | The hook, the design choices, the close | ~3:10 |
+| **Annabella** | Product growth | 6–7, 20–23 | What Duolingo gets right, then all of growth | ~2:15 |
+| **Elisa** | Product management | 8–10, 14, 24–25 | The freeze, the problem, the live call, how we built with AI | ~2:30 |
+| **Ansu** | Product management | 11–13, 15 | The solution, why a real person, Lily, Rooms | ~1:35 |
 
-The handoffs, in order: Angelina → Annabella (6) → Elisa (8) → Ansu (11) → Angelina (13) →
-Ansu (15) → Annabella (16) → Elisa (21) → Angelina (22).
+Elisa and Ansu built the prototype together: Elisa presents the live call, Ansu presents Lily
+and Rooms.
+
+The handoffs, in order: Angelina → Annabella (6) → Elisa (8) → Ansu (11) → Elisa (14) →
+Ansu (15) → Angelina (16) → Annabella (20) → Elisa (24) → Angelina (26).
 
 ---
 
-## Opening · Angelina
+## Hook · Angelina (1:10)
 
-### 1 · Cover · Angelina
+### 1 · Cover · Angelina (0:10)
 **On the slide:** the cover (Duolingo Duos, the owl, Lily and a learner).
 
 > Hi. Before we show you anything, we want to say something about language learning.
 
 **[CLICK]** *(a hard cut: no page turn, the Duo colours are simply gone)*
 
-### 2 · The hook (serious) · Angelina
+### 2 · The hook (serious) · Angelina (0:10)
 **On the slide:** "Language learning f\*cking sucks." Plain Helvetica, black on white.
 
 > *(Let it sit for a beat. Don't read it out.)*
@@ -50,22 +69,22 @@ Ansu (15) → Annabella (16) → Elisa (21) → Angelina (22).
 
 **[CLICK]** *(the colour rises back up from below)*
 
-### 3 · Who we are · everyone, in card order *(shared slide, `team`)*
+### 3 · Who we are · everyone, in card order (0:20)
 **On the slide:** the four of us as Duolingo avatars, each with a role.
 
-> **Angelina:** I'm Angelina. I designed the product.
+> **Angelina:** I'm Angelina, product design.
 >
-> **Annabella:** I'm Annabella, and I led growth.
+> **Annabella:** Annabella, growth.
 >
-> **Elisa:** I'm Elisa, product management.
+> **Elisa:** Elisa, product management.
 >
-> **Ansu:** And I'm Ansu, also product management. Elisa and I built the prototype you'll see today.
+> **Ansu:** And Ansu, also PM. Elisa and I built the prototype.
 >
 > **Angelina:** And we've all been there.
 
 **[CLICK]**
 
-### 4 · ¿Dónde está la biblioteca? · Angelina
+### 4 · ¿Dónde está la biblioteca? · Angelina (0:15)
 **On the slide:** a learner, saying "¿Dónde está la biblioteca?"
 Step 2: four finished lesson nodes, "4 years of high school Spanish"
 
@@ -73,16 +92,15 @@ Step 2: four finished lesson nodes, "4 years of high school Spanish"
 
 **[CLICK]** *(the four years tick in)*
 
-> Most of us got about one sentence out of it. We can find the library. We just can't talk to
-> anyone once we're there.
+> We can find the library. We just can't talk to anyone once we're there.
 
 **[CLICK]**
 
-### 5 · The streak · Angelina
+### 5 · The streak · Angelina (0:15)
 **On the slide:** Duo's flame, "1,000 day streak"
 Step 2: "Still can't order a coffee."
 
-> So we got smarter about it. We downloaded Duolingo. Some of us kept a streak going for years.
+> So we downloaded Duolingo. Some of us kept a streak going for years.
 
 **[CLICK]**
 
@@ -92,23 +110,23 @@ Step 2: "Still can't order a coffee."
 
 ---
 
-## Problem · Annabella, then Elisa
+## Problem · Annabella, then Elisa (1:35)
 
-### 6 · What Duolingo gets right · Annabella *(shared slide, `keep`)*
+### 6 · What Duolingo gets right · Annabella (0:20)
 **On the slide:** "What Duolingo gets right," "Whatever we add has to keep all three." Three
 glyphs: Instant rewards, A reason to come back, The owl.
 
-> To be clear, the owl isn't the problem. Duolingo did what no textbook ever did: it made people
-> *want* to practice, every day, for free. XP the moment a lesson ends, a streak to protect, and
-> a mascot people actually like. We don't want to lose any of that.
+> To be clear, the owl isn't the problem. Duolingo made people *want* to practice, every day.
+> XP the moment a lesson ends, a streak to protect, a mascot people love. Whatever we add has
+> to keep all three.
 
 **[CLICK]**
 
-### 7 · A great game · Annabella
+### 7 · A great game · Annabella (0:15)
 **On the slide:** "A great game." over a Duo word bank (Un · café · por · favor · leche · té)
 Step 2: the tiles go grey, "…for a *different* skill."
 
-> But a lot of that time goes into tapping word tiles, matching pairs and keeping the streak alive.
+> But most of that time goes into tapping word tiles.
 
 **[CLICK]**
 
@@ -116,38 +134,33 @@ Step 2: the tiles go grey, "…for a *different* skill."
 
 **→ Elisa** **[CLICK]**
 
-### 8 · The freeze · Elisa
+### 8 · The freeze · Elisa (0:20)
 **On the slide:** a barista: "¡Buenas! ¿Qué te pongo?" Then, by itself, a giant "Uh", and the
 dots one at a time.
 
-> *(Let the dots finish.)* This is the moment that matters. A real person talks to you at full
-> speed, in slang you've never seen, and they're waiting for you to answer. That's what every
-> learner is working toward, and it's the one thing Duolingo never lets you practice.
-
-*(The answer he's waiting for is "Me pones un café, porfa." That's the slang Duos' topic
-suggestions teach. Ansu can call back to it in the demo.)*
+> *(Let the dots finish.)* This is the moment that matters. A real person, at full speed, in
+> slang you've never seen, waiting for you. It's the one thing Duolingo never lets you practice.
 
 **[CLICK]**
 
-### 9 · Why nobody practices it · Elisa
+### 9 · Why nobody practices it · Elisa (0:20)
 **On the slide:** "Talking to strangers is scary."
 Step 2: the first line steps back; "Talking *badly* to strangers is scarier."
 
-> So why not just go find someone to talk to? Apps like HelloTalk exist. But you're putting your face
-> and your voice in front of a stranger, while you sound like a five-year-old.
+> So why not just find someone to talk to? Because you're putting your face and voice in
+> front of a stranger, while you sound like a five-year-old.
 
 **[CLICK]**
 
-> And it can be unsafe. On Duolingo today, adults can follow accounts that belong to kids. ⚠ So
-> most learners never get past the "uh."
+> And it can be unsafe. ⚠ So most learners never get past the "uh."
 
 **[CLICK]** *(drops in from above: the serious page)*
 
-### 10 · The problem (serious) · Elisa *(shared slide, `problem`)*
+### 10 · The problem (serious) · Elisa (0:20)
 **On the slide:** the problem statement.
 
-> So here's the problem we set out to solve: real speaking skill, meaning natural conversation,
-> slang and confidence, is hard to build without losing what makes Duolingo fun.
+> So here's our problem: real speaking skill, meaning natural conversation, slang and
+> confidence, is hard to build without losing what makes Duolingo fun.
 >
 > What if you could practice the scary part, without the scary part?
 
@@ -155,192 +168,265 @@ Step 2: the first line steps back; "Talking *badly* to strangers is scarier."
 
 ---
 
-## Solution and demo · Ansu, then Angelina, then Ansu
+## Solution · Ansu (0:50)
 
-*(Slides 11–21 are shared with the Original deck.)*
+### 11 · Talk with Lily or a real learner · Ansu (0:25)
+**On the slide:** "Talk with Lily or a *real learner*," "Your avatar does the talking. Then,
+when you're ready, a whole room." Two phones: the Connect home screen, and a call with Lily.
 
-### 11 · Talk with Lily or a real learner · Ansu
-**On the slide:** "Talk with Lily or a *real learner*," "Your avatar does the talking." Two
-phones: the Duos home screen, and a call with Lily behind it.
-
-> That's Duolingo Duos. It's a new tab in the app where you actually talk. You can call Lily, our
-> AI, whenever you like, or get matched with a real learner or native speaker. Either way, your
-> Duolingo avatar does the talking. Your face never has to be on screen.
+> That's Duolingo Duos. It lives in a new Connect tab, right next to your lessons, and it
+> gives you three ways to talk: Lily, our AI; Duos, a real learner; and Rooms, a whole group.
+> You never have to show your face.
 
 **[CLICK]**
 
-### 12 · Why a real person · Ansu
+### 12 · Why a real person · Ansu (0:25)
 **On the slide:** Lily's tile, "Lily gets you talking." "Always there, but too agreeable to push
 you."
 Step 2: Lily's line steps back; a learner's tile, "People get you *fluent*." "Slang, humour, and
 someone counting on you."
 
-> Why not just talk to an AI? Lily is always there, and she's a great warm-up. But she talks
-> the same way every time, and she's too agreeable to really challenge you.
+> Why not just talk to an AI? Lily is a great warm-up. But she's too agreeable to push you.
 
 **[CLICK]**
 
-> A real person brings slang, humour and the culture behind them. Every call is a new voice.
-> And someone is counting on you to show up. Lily gets you talking. People get you fluent.
+> A real person brings slang, humour and someone counting on you to show up. Lily gets you
+> talking. People get you fluent.
 
-**→ Angelina** **[CLICK]**
-
-### 13 · How a call works · Angelina
-**On the slide:** three phones, one per click: "Choose how you look and sound," "Talk; your
-avatar speaks for you," "Earn XP for a real conversation."
-
-> We designed every call to take the fear out, step by step. Before you connect, you choose how
-> you look and sound: your avatar, and your real voice or a synthetic one.
-
-**[CLICK]**
-
-> On the call, your avatar speaks for you. If you get stuck, topic suggestions give you
-> something to say, in the slang people actually use.
-
-**[CLICK]**
-
-> And when you hang up, you get a recap: how long you talked, the new phrases you used, and XP.
-> It feels like finishing a lesson, because we kept the part of Duolingo that works.
-
-**[CLICK]**
-
-### 14 · Safe by design · Angelina
-**On the slide:** "Safe by design," "Safety comes first." Five lines: Age-verified pools, Face
-hidden by default, Real or synthetic voice, Personal info muted live, One-tap report & block.
-The Duo Guardian screen on a phone.
-
-> Safety came first in every design decision, because talking to strangers is the biggest
-> barrier. Adults, teens and kids are matched in separate, age-verified pools. Your face is
-> hidden by default, and you can switch to a synthetic voice at any point, even mid-call. If
-> someone tries to share a phone number, an address or a social handle, Duo Guardian mutes it
-> live. And you can report and block anyone with one tap.
-
-**→ Ansu** **[CLICK]**
-
-### 15 · Live demo · Ansu
-**On the slide:** the live prototype in a phone, and its keyboard shortcuts.
-
-> Let me show you. *(Click into the phone.)*
->
-> *(`L`)* This is a call with Lily. She speaks at natural speed and uses real slang, so I'm
-> practising the café, not the textbook.
->
-> *(`P`)* Now a real learner. That's Maya, in Spain. I see her avatar and she sees mine. Neither
-> of us is on camera.
->
-> *(`G`)* Watch what happens if she asks for my Instagram. Duo Guardian mutes it before I ever
-> hear it.
->
-> *(`Esc`)* And the recap: time, turns, new phrases, XP. Remember the barista? This is how you
-> learn to say "Me pones un café, porfa."
-
-**→ Annabella** **[CLICK]** *(arrow keys still turn the page while the phone has focus)*
+**[CLICK]** *(Ansu keeps the clicker)*
 
 ---
 
-## Growth · Annabella, then Elisa
+## Features · Ansu, then Elisa, then Ansu (1:20)
+
+*Each feature slide has a "Live in the demo" tag. Name the feature, say what to watch for in
+the demo, and move on.*
+
+### 13 · Warm up with Lily · Ansu (0:20)
+**On the slide:** "Features · 1 of 3." "Warm up with *Lily*," "Our AI partner. Nobody is
+listening yet." Always available; Real slang, at natural speed; Topic chips when you're stuck.
+The Lily call on a phone.
+
+> Feature one is Lily. She's always on, she speaks at natural speed with real slang, and if
+> you blank, topic chips like "Order like a local" give you something to say. In the demo,
+> you'll hear her.
+
+**→ Elisa** **[CLICK]**
+
+### 14 · A real call, in character · Elisa (0:35)
+**On the slide:** "Features · 2 of 3." "A real call, in *character*," "Duos matches you with a
+real learner. Voice only." Three phones, one per click: "Pick a character," "Talk; only the
+character's voice is sent," "Earn XP, keep a phrase."
+
+> Feature two is the heart of it: Duos, a live voice call with a real person. First, you pick
+> a character: Lily or Zari.
+
+**[CLICK]**
+
+> Then you're matched. Your voice runs through a character filter on your own phone, so your
+> partner hears Lily, not you. You each get a scenario, like making weekend plans, with hints
+> if you need them.
+
+**[CLICK]**
+
+> Three minutes later, you get XP and a casual phrase to keep. In the demo, we'll make this
+> call live, between two phones.
+
+**→ Ansu** **[CLICK]**
+
+### 15 · Rooms · Ansu (0:25)
+**On the slide:** "Features · 3 of 3 · Super." "Rooms: walk into a *conversation*," "Walk up
+to someone and you're talking." One on one, or a group; Matched by language and level; Help
+others with what you know; A reason to go Super. The room setup and the living room.
+
+> Feature three is Rooms, for Super subscribers. You set your language and level, and what
+> you can help others with, then walk around a living room. Walk up to someone, and you're
+> talking: one on one or in a group. It gives people a reason to upgrade, and it's the last
+> step up, which Angelina will explain.
+
+**→ Angelina** **[CLICK]** *(new unit: Design)*
+
+---
+
+## Design · Angelina (1:45)
+
+### 16 · Safe by design · Angelina (0:30)
+**On the slide:** "Safe by design," "The biggest barrier, so it came first." In the prototype:
+Avatars, never cameras; Voice disguised on your phone; Filter fails? The call ends; No audio
+recorded. At launch (in grey): Age-verified pools; Personal info muted live; One-tap report &
+block. The Safety tab on a phone.
+
+> Talking to strangers is the biggest barrier, so we designed safety first. The prototype
+> already does four things. Avatars only, never a camera. Your voice is disguised on your own
+> phone, so your real voice never leaves it. If the filter ever fails, the call ends on the
+> spot instead of falling back to your real voice. And nothing is recorded.
+>
+> Launch adds age-verified pools for adults, teens and kids, live muting of phone numbers and
+> handles, and one-tap report and block.
+
+**[CLICK]**
+
+### 17 · A ladder, not a leap · Angelina (0:20)
+**On the slide:** "A ladder, not a *leap*," "Each step adds one new kind of pressure." Three
+lesson nodes climbing, one per click: Lily (Nobody is listening), Duos (One person, in
+character), Rooms (A crowd, when you're ready).
+
+> The biggest design choice is the order. Lily first, where nobody is listening.
+
+**[CLICK]**
+
+> Then one real person, but you're in character.
+
+**[CLICK]**
+
+> Then a whole room. Nobody goes from word tiles to a crowd of strangers in one jump.
+
+**[CLICK]**
+
+### 18 · Built to lower the stakes · Angelina (0:35)
+**On the slide:** "Built to lower the *stakes*." Four choices, one per click, each dropping a
+numbered pin on the live call screen: A character, not a camera; Half the plan each; Help
+only you can see; Three minutes, then done.
+
+> Then every screen of the call takes a little fear out. You're a character, so a mistake
+> feels like Lily's, not yours.
+
+**[CLICK]**
+
+> You each get half of the plan. One of you has to be home by eight, the other can't meet
+> until seven, so there's a real reason to talk.
+
+**[CLICK]**
+
+> "Help me say it" opens hints only on your screen. Your partner never sees you ask.
+
+**[CLICK]**
+
+> And a round is three minutes: short enough to say yes to, like a lesson.
+
+**[CLICK]**
+
+### 19 · Feels like Duolingo, because it is · Angelina (0:20)
+**On the slide:** "Feels like Duolingo, *because it is*." A tab next to Learn, not a new app;
+Duo's buttons, colours, type and sounds; Ends like a lesson: XP and a phrase; Streak, gems and
+hearts stay in view. The Connect home screen and the recap.
+
+> And we kept everything that already works. It's a tab, not a new app. It uses Duo's
+> buttons, colours and sounds. And every call ends like a lesson, with XP. That's how we keep
+> all three things Annabella started with.
+
+**→ Annabella** **[CLICK]** *(new unit: Growth)*
+
+---
+
+## Growth · Annabella (1:40)
 
 *(The growth unit follows the team's go-to-market doc, `Duolingo Product Marketing
 Overview.pdf`.)*
 
-### 16 · Who it's for · Annabella
+### 20 · Who it's for · Annabella (0:25)
 **On the slide:** "You learned the words."
 Step 2: the first line steps back; "Now *use* them." Three pillars: Speak your streak, Safety
 first, From the app to the airport.
 
-> So who is Duos for? Remember the 1,000-day streak. Our first audience is Duolingo's own
-> active learners. They have the foundation, and they've never had anyone to use it with.
-> After them come travellers, students going abroad and people travelling for work.
+> Our first audience is Duolingo's own learners. They have the words and nobody to use them
+> with. Then travellers and students going abroad.
 
 **[CLICK]**
 
-> Everything we tell them comes back to three things. Speak your streak: take what you learned
-> and use it with real people. Safety first. And from the app to the airport: practice for the
-> trip you're actually taking. HelloTalk gives you strangers with no structure, and an AI chat
-> has no human in it. Duos fits into the routine you already have.
+> Our message comes down to three things: speak your streak, safety first, and from the app to
+> the airport.
 
 **[CLICK]**
 
-### 17 · Duos booths at the airport · Annabella
+### 21 · Duos booths at the airport · Annabella (0:25)
 **On the slide:** "Duos booths at the *airport*," "Turn your layover into a conversation." "~20
 booths, all linked." The team's booth mockup.
 
-> We launch where people need a language most: international airports. Picture a green
-> Duolingo phone booth at your gate. Scan the QR code to log in, or make an account on the
-> spot. Choose the language you're flying to. Pick up the phone, and you're talking to a
-> traveller at another airport, with both of your avatars on the screen. With about twenty
-> booths, all linked, someone is always on. You hang up with bonus XP and Duos on your phone.
+> We launch where people need a language most: international airports. A green Duolingo
+> booth at your gate. Pick the language you're flying to, pick up the phone, and you're
+> talking to a traveller at another airport. Around twenty booths, all linked, so someone is
+> always on. Then creators, airlines and study-abroad programs carry it further.
 
 **[CLICK]**
 
-### 18 · Then, wherever travellers are · Annabella
-**On the slide:** four glyphs: Inside the app (Right after a lesson), Creators
-(#SpeakYourStreak), Airlines (Before you fly), Campus & culture (Study abroad, festivals).
-
-> The booths get attention. These get reach. Inside the app, a nudge right after a lesson or a
-> Lily chat, and double XP on your first three calls. Travel and language creators test their
-> Duolingo live on a Duos call, under #SpeakYourStreak. Airlines send a pre-flight email and
-> put Duos in the in-flight entertainment. And we partner with study-abroad programs,
-> language departments, tourism boards and cultural festivals.
-
-**[CLICK]**
-
-### 19 · Launch in three phases · Annabella
+### 22 · Launch in three phases · Annabella (0:25)
 **On the slide:** Duo's progress bar with three stops, filling one per click: Beta, Launch
 week, After launch.
 
-> We roll out in three phases. First, a beta: "Learn better in Duos" teasers on TikTok,
-> Instagram and X, and early access for learners on a 30-day streak or longer, who can invite
-> friends. Their feedback tunes the matching and the call quality.
+> A beta for learners on a 30-day streak, who can invite friends.
 
 **[CLICK]**
 
-> Then launch week: a countdown in the app, the airport booths open with creators
-> livestreaming them, and a push that uses your own number: "You know 1,200 words. Now use
-> them."
+> Then launch week: the booths open, and creators livestream them.
 
 **[CLICK]**
 
-> After launch, we give people a reason to keep calling: conversation streaks on top of the
-> daily one, weekly speaking quests and friend challenges.
+> After launch, conversation streaks and weekly speaking quests keep people coming back.
 
 **[CLICK]**
 
-### 20 · How we'd know it works · Annabella
+### 23 · How we'd know it works · Annabella (0:25)
 **On the slide:** one target per click. Activate: "7 days" to a first call. Retain: "3+" calls
 in the first month. Stay safe: "<1%" of calls reported.
 
-> Here's how we'd know it works. First, do people try it? We watch how many daily learners set
-> up Duos in launch month, and how many come in through invites and booth scans. Then, does the
-> first call land? We want a first call within seven days of setup, a match in under thirty
-> seconds, and calls of three to five minutes that both people rate four stars or more.
+> We'd know it works if people make a first call within seven days of setup,
 
 **[CLICK]**
 
-> Do they come back? Three or more calls in the first month, and better 30-day retention than
-> learners who don't use Duos.
+> make three or more calls in their first month,
 
 **[CLICK]**
 
-> And because safety comes first, fewer than one percent of calls get reported or blocked.
+> and fewer than one percent of calls get reported. Safety is a metric, not a promise.
 
-**→ Elisa** **[CLICK]**
-
-### 21 · One on one first, then groups · Elisa
-**On the slide:** "One on one first, then *groups*," "You earn your way into a room full of
-strangers." A three-stop path: Duos, Dynamic duo, Group rooms (locked).
-
-> Annabella mentioned friend challenges. They're the next stop on the path. We launch with
-> one-on-one calls only, because a room full of strangers is a lot on day one. Next, you can
-> challenge a friend to a duo, within their age pool. Group rooms unlock after five duos.
-
-**→ Angelina** **[CLICK]**
+**→ Elisa** **[CLICK]** *(new unit: Built with AI)*
 
 ---
 
-## Close · Angelina
+## Built with AI · Elisa (0:55)
 
-### 22 · The callback · Angelina
+### 24 · AI was our fifth teammate · Elisa (0:35)
+**On the slide:** "AI was our *fifth teammate*." Six cards: Research (Meetings into
+decisions), Engineering (An agent built the live call), Design (Characters on demand),
+Marketing (A booth before a budget), Testing (Robots test every call), Story (This deck).
+
+> Lily is AI in the product. But AI was also on our team, in every part of this case. ⚠
+> AI meeting notes turned our team calls into a brief. A coding agent, Codex, built the live
+> call: the voice filter and the matching. Image models drew Lily and Zari, and the airport
+> booth you just saw is an AI mockup. Before every rehearsal, a robot test runs a real call
+> between two browsers with fake microphones and measures the pitch of the voice filter. And
+> Claude Code built this deck, in Duolingo's own style.
+
+**[CLICK]**
+
+### 25 · This deck updates itself · Elisa (0:20)
+**On the slide:** "This deck *updates itself*," "Every phone you saw today came from the
+latest push." Duo's progress bar with four stops, one per click: Push, Build, Call, Shoot.
+Under it, the prototype commit the screens were shot from.
+
+> And our favourite: when we push a change to the prototype,
+
+**[CLICK]**
+
+> the deck pulls it and builds it,
+
+**[CLICK]**
+
+> two robot browsers make a real Duos call,
+
+**[CLICK]**
+
+> and fresh screens land on these slides. *(Point at the commit line.)* That's the commit you're
+> looking at.
+
+**→ Angelina** **[CLICK]** *(new unit: Close)*
+
+---
+
+## Close · Angelina (0:15)
+
+### 26 · The callback · Angelina (0:10)
 **On the slide:** the hook again, in its own Helvetica: "Language learning f\*cking sucks."
 Step 2: a line strikes through "f\*cking sucks.", and Duo's green answers: "talks back."
 
@@ -348,47 +434,80 @@ Step 2: a line strikes through "f\*cking sucks.", and Duo's green answers: "talk
 
 **[CLICK]**
 
-> It doesn't have to. With Duos, language learning finally talks back.
+> With Duos, it finally talks back.
 
 **[CLICK]**
 
-### 23 · Thank you · Angelina, then everyone *(shared slide, `ending`)*
-> Thank you. We'd love your questions.
+### 27 · Thank you · Angelina (0:05)
+**On the slide:** the owl, "¡Gracias!", "Thank you!", "Next: Duos, live."
 
-*(For Q&A, questions go to the part each of us presented: design and safety to Angelina,
-growth to Annabella, the problem and roadmap to Elisa, the product to Ansu, and the prototype to Elisa and Ansu, who built it together.)*
+> Thank you. Now let's make a real call.
+
+*(Hand over to the demo. For Q&A, questions go to the part each of us presented: design and
+safety to Angelina, growth to Annabella, the problem, the live call and AI to Elisa, Lily and
+Rooms to Ansu. Elisa and Ansu take anything about how the prototype was built.)*
+
+---
+
+## For the demo section (after the talk)
+
+The demo is separate, but it should pay off what the slides promised. In order:
+
+1. **Lily** (slide 13): call her from the Connect tab, and tap a topic chip.
+2. **Duos** (slides 14 and 18): two phones on the hosted build. Pick Lily on one and Zari on
+   the other. Show the private roles, open "Help me say it" on one phone only, tap "Say it
+   again", and let the partner hear the character voice. End on the recap's XP and phrase.
+3. **Rooms** (slide 15): unlock Super, set a level, and walk up to someone.
+4. **Safety tab** (slide 16), if there's time.
+
+## The screens update themselves
+
+Every phone on the slides is a photograph of the prototype's latest push to
+`codex/duos-render`. `npm run dev` checks GitHub first. If there's a newer commit, it pulls it,
+builds it, makes a real call between two headless browsers, and reshoots all nine screens
+before the deck opens (about a minute). Commit the new PNGs once they look right. Slide 25
+shows the commit they came from. `npm run connect` does the same thing by hand, and
+`PROTOTYPE_CHECK=0 npm run dev` skips the check.
 
 ---
 
 ## ⚠ Check before presenting
 
+- **The AI claims on slide 24.** Each one should be true, and the person saying it should be able
+  to back it up:
+  - **Research:** the Nov 19 meeting was recorded with Granola, and its AI notes became the
+    decisions in BRIEF.md.
+  - **Engineering:** the live call lives on `codex/` branches. Elisa, confirm Codex wrote the voice
+    filter and matching.
+  - **Design:** Lily and Zari's portraits came from an image model, per the prototype's README.
+  - **Marketing:** the booth mockup is AI-generated.
+  - **Testing:** the robot test is `verification/browser-check.mjs` in the prototype.
+  - **Story:** this deck was built with Claude Code.
+
+  If the team used AI elsewhere (research synthesis, user interviews, the GTM doc, copy), add
+  it here. Judges score this, so concrete examples help.
+- **Lily the AI vs. Lily the character.** In the live call, "Lily" is a character voice a
+  *person* picks. In the Lily feature, she's the AI. If a judge asks, the character set is
+  Lily and Zari, and the AI partner is Lily.
+- **"At launch" on slide 16** is a plan. The prototype's Safety tab describes all seven
+  protections, but only the first four are built into the live call. Say "at launch" out loud.
+- **Rooms' gate.** The prototype gates Rooms behind Super. The Nov 19 meeting also said rooms
+  unlock after five one-on-one calls. If a judge asks, both apply.
 - **The swear on slide 2.** Judges may include Duolingo staff. "f\*cking" on screen and unsaid out
   loud is the safer version. A clean fallback with the same rhythm: "Language learning kind of
   sucks." That's two strings in `src/slides/duo/story.tsx` (`Hook` and `TalksBack`). Decide as a
   team.
-- **"Adults can follow kids' accounts"** comes from the team's pain-point list. Confirm it still
-  happens on current Duolingo, with a screenshot, before saying it on stage.
-- **The 1,000-day streak** is a figure of speech, not a real user's data. If anyone asks, say so.
-  If a teammate has a real long streak, use theirs. It lands harder.
-- **"18–24-year-olds are 31% of users"** (Ansu's framing) isn't in the deck because it has no
-  source. It would fit on slide 9 once it's sourced.
-- **The demo lines on slide 15** follow the prototype's shortcuts (`L`, `P`, `G`, `Esc`). Elisa and
-  Ansu: check that Maya's Instagram line is what the `G` filter actually shows, and that the recap
-  lists a slang phrase before calling back to the barista.
-- **The airport booth** on slide 17 is the team's AI-generated mockup, and it shows Duolingo's
+- **"It can be unsafe"** on slide 9 originally named adults following kids' accounts. It's cut
+  to the general line until someone confirms it with a screenshot.
+- **The 1,000-day streak** is a figure of speech, not a real user's data. If a teammate has a
+  real long streak, use theirs.
+- **The airport booth** on slide 21 is the team's AI-generated mockup, and it shows Duolingo's
   real logo and owl. Say it's a concept if anyone asks.
-- **"You know 1,200 words"** on slide 19 is an example. The real push would use each learner's
-  own count.
-- **The early-user badge.** The GTM doc calls it the "DuoConnect" badge, the product's old name.
-  It's left off the slides; if it comes up, call it the Duos badge.
-- **The targets on slide 20** (7 days, 30 seconds, 3–5 minutes, 4 stars, 3 calls, 1%) are the
-  team's goals, not Duolingo's data. Say so if asked.
+- **The targets on slide 23** are the team's goals, not Duolingo's data.
+- **The phone screens say "Duolingo Connect"** (the home header) and "Character Chat" (the live
+  call's header), the prototype's names, not "Duos". Once Elisa and Ansu rename them in the
+  prototype and push, the next `npm run dev` reshoots the screens.
 - **The Duolingo Café.** Hannah says Duolingo ran a real-life language café about ten years ago
   and shut it down. Find out why before the booths go on stage; a judge may know.
-- **The phone screens** still say "Duolingo Connect" (the home screen's header and the tab bar),
-  on the Solution slide and in the live demo, until Elisa and Ansu's prototype is renamed. Rerun
-  `npm run connect` after it is.
-- **The freeze plays for about 2.5 seconds** after the page lands. Wait for the last dot before
-  speaking.
-- **Time a full run** with the run sheet (`E`) against the slot. Annabella's growth run (16–20)
-  is the longest stretch with one speaker. If the talk is over, cut with the eye (top right).
+- **Time a full run** with the run sheet (`E`). The budget is 9:30. If you run over, cut slide 7
+  (game) or 22 (launch) with the eye (top right).
