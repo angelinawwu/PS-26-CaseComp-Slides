@@ -468,7 +468,7 @@ Banana).
 
 **[CLICK]**
 
-> Granola turned our planning call into decisions: the name, one-on-one first, rooms later.
+> Granola took notes on every team call, so each one ended in decisions we could build from.
 
 **[CLICK]**
 

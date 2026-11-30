@@ -262,7 +262,7 @@ const AI_WORK: { area: string; tool: string; body: string; shot: string; alt: st
   {
     area: 'Research',
     tool: 'Granola',
-    body: 'Our Nov 19 call became the decisions: the name, 1:1 first, rooms later.',
+    body: 'Every team call became notes and decisions we could build from.',
     shot: '/assets/ai/granola.jpg',
     alt: 'Granola’s AI notes from the Nov 19 meeting on Duos feature design and go-to-market',
   },
