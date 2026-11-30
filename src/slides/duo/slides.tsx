@@ -218,7 +218,7 @@ export function Why() {
   const step = useSteps('why', 2)
   return (
     <Field className="why">
-      <p className="t-kicker why-kicker" style={hue('macaw')}>
+      <p className="t-kicker say-kicker" style={hue('macaw')}>
         Solution · Why a real person
       </p>
       <div className={cx('why-row why-lily', step > 0 && 'is-past')}>
