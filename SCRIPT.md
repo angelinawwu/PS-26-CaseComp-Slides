@@ -110,7 +110,8 @@ Step 2: "Still can't order a coffee."
 
 ### 6 · What Duolingo gets right · Annabella (0:15)
 **On the slide:** "What Duolingo gets right," "Whatever we add has to keep all three." Three
-glyphs: Instant rewards, A reason to come back, The owl.
+drawings: Instant rewards (friends and chests), A reason to come back (the torchbearer),
+The owl (Duo).
 
 > The owl isn't the problem. Duolingo made people *want* to practice: XP right away, a
 > streak to protect, a mascot people love. Whatever we add has to keep all three.
@@ -560,7 +561,7 @@ switches to the video and when (if the call hasn't connected in 20 seconds).
 ## The screens update themselves
 
 Every phone on the slides is a photograph of the prototype's latest push to the branch in
-`public/assets/connect/source.json` (now `codex/duos-render`). `npm run dev` checks GitHub
+`src/assets/connect/source.json` (now `codex/duos-render`). `npm run dev` checks GitHub
 first. If there's a newer commit, it pulls it, builds it, makes a real call between two
 headless browsers, and reshoots the screens before the deck opens (about a minute). Commit the
 new PNGs once they look right, and check the pins on slide 19 still sit on the right parts of
