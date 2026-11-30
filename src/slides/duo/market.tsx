@@ -110,7 +110,7 @@ export function Edge() {
 const ASK: { area: string; title: string; body: string; glyph: GlyphName }[] = [
   { area: 'Who', title: '30+ day streaks', body: 'Each brings a friend', glyph: 'flame' },
   { area: 'What we need', title: 'Lily’s AI and age pools', body: 'Both exist at Duolingo', glyph: 'shield' },
-  { area: 'Success', title: 'Our three targets', body: 'Or we rethink it', glyph: 'flag' },
+  { area: 'Success', title: 'Our four targets', body: 'Or we rethink it', glyph: 'flag' },
 ]
 
 export function Ask() {

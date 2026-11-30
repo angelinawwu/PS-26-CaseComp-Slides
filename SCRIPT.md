@@ -508,7 +508,7 @@ Under it, the prototype commit the screens were shot from.
 ### 30 · The ask · Angelina (0:20)
 **On the slide:** "The ask." "A six-week *beta*," "Spanish and Mandarin first, the way the
 prototype runs." Who: 30+ day streaks, each brings a friend. What we need: Lily's AI and age
-pools, both exist at Duolingo. Success: our three targets, or we rethink it.
+pools, both exist at Duolingo. Success: our four targets, or we rethink it.
 
 > So here's our ask: a six-week beta. Learners on a 30-day streak, each bringing a friend.
 > We need two things Duolingo already has: Lily's AI and age-verified pools. And if we don't
