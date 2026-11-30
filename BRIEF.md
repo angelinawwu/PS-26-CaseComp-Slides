@@ -11,10 +11,35 @@ This is the team's research, gathered in one place so the slides can follow it.
 The slide version (the "problem" slide) is: *Real speaking skill — natural conversation, slang,
 confidence — is hard to build without losing what makes Duolingo fun.*
 
-## Solution: Duolingo Duos (Ansu's MVP, first built as "Duolingo Connect")
+## Solution: Duolingo Duos (first built as "Duolingo Connect")
 
-*Real speaking practice, without the fear of talking to strangers.* The MVP is
-`Duolingo-PS-2026-CaseComp/Ansu's MVP`, which runs live in the deck.
+*Real speaking practice, without the fear of talking to strangers.* The current prototype is
+Elisa and Ansu's `codex/duos-render` branch of `Duolingo-PS-2026-CaseComp`. It joins Ansu's
+Connect app to the live Character Chat call. The slides photograph its latest push
+(README, "The prototype").
+
+**What the current build does** (Nov 29), three ways in from the Connect tab:
+
+- **Call Lily** (AI): a scripted call with topic chips ("Order like a local", "Weekend
+  plans").
+- **Duos** (a real person): a live, voice-only WebRTC call between two phones. You pick a
+  character, Lily or Zari. Your voice is pitch-shifted on your own device, and only the
+  filtered audio is sent. If the filter stops, the call ends and the mic is released. Each
+  person gets a private role in a shared Mandarin scenario ("Make weekend plans": one has to
+  be home by 8, the other can only meet after 7). "Help me say it" shows hints on your screen
+  only, and "Say it again" asks your partner to repeat. The round is three minutes and ends
+  with XP and a casual phrase to save. The server records no audio. A passcode page guards
+  the hosted demo.
+- **Rooms** (Super): a paywall and a profile (language, level, what you can help with), then a
+  walkable living room where you join one-on-one or group conversations with simulated
+  learners.
+
+Age-verified pools, live personal-info muting and report/block are in the Safety tab's
+description, and the earlier simulated peer call demoed the muting. The live call doesn't have
+them yet, so the deck labels them "at launch".
+
+The rest of this section describes the earlier simulated build (`Ansu's MVP`), which the
+Original deck still shows:
 
 - **Open Duos** and pick **Lily (AI)**, who is always available and offers low-pressure practice
   with real slang at natural speed. Or pick **a real learner**, matched with a learner or native
