@@ -2,6 +2,7 @@ import { LilyAvatar, PeerAvatar, TeamAvatar, type TeamMember } from './avatars'
 import { LiveConnect, Phone, type Screen } from './connect'
 import { Appear, Bubble, Card, Chip, cx, Field, Glyph, Head, hue, Owl, type Hue } from './primitives'
 import { useSteps } from './useSteps'
+import { DECK_NAME } from '../../deck/whichDeck'
 import './slides.css'
 
 /*
@@ -199,7 +200,7 @@ export function Solution() {
   return (
     <Field>
       <Head kicker="Solution" color="macaw" title={<>Talk with Lily or a <em>real learner</em></>} y={330} width={860}>
-        <p>Your avatar does the talking.</p>
+        <p>Your avatar does the talking. Then, when you’re ready, a whole room.</p>
       </Head>
       <Phone screen="lily" width={330} className="solution-back" />
       <Phone screen="home" width={390} className="solution-front" />
@@ -526,7 +527,8 @@ export function Ending() {
         <Bubble toward="down">¡Gracias!</Bubble>
       </Appear>
       <Head title="Thank you!" y={720} x={0} width={1920} size="large">
-        <p>Questions?</p>
+        {/* The story deck hands over to the live demo; the pitch had its demo already. */}
+        <p>{DECK_NAME === 'story' ? 'Next: Duos, live.' : 'Questions?'}</p>
       </Head>
     </Field>
   )

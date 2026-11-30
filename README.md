@@ -1,8 +1,10 @@
 # Duolingo Duos deck
 
 The web slideshow for our Duolingo case competition pitch. **Duolingo Duos** (first built as Duolingo Connect) lets learners talk
-with Lily (AI) or a real learner, and their avatar does the talking. The MVP is Ansu's prototype in
-`Duolingo-PS-2026-CaseComp/Ansu's MVP`, and it runs live inside the deck. The team's research and
+with Lily (AI), a real learner (a live call, in character), or a whole room. The prototype is
+Elisa and Ansu's, on the `codex/duos-render` branch of
+[Duolingo-PS-2026-CaseComp](https://github.com/ansulee1216/Duolingo-PS-2026-CaseComp), and every
+phone on the slides is a photograph of its latest push. The team's research and
 problem statement are in [BRIEF.md](BRIEF.md),
 and the visual rules are in [ART-DIRECTION.md](ART-DIRECTION.md). Duolingo is the client, so the deck
 uses Duolingo's look.
@@ -34,9 +36,11 @@ stepped slide already finished.
 The repo holds two running orders over one set of slides, both in `src/slides/registry.ts`:
 
 - **Original** (`pitch`): the deck as first built, team and agenda up front.
-- **Story** (`story`): the cut in [SCRIPT.md](SCRIPT.md). It opens on the hook ("Language learning
-  f\*cking sucks."), earns the problem statement through short statement slides, and closes on a
-  callback to the first line. Its own slides live in `src/slides/duo/story.tsx`.
+- **Story** (`story`): the cut in [SCRIPT.md](SCRIPT.md), about 9:30. It opens on the hook
+  ("Language learning f\*cking sucks."), earns the problem statement through short statement
+  slides, then goes Features (one slide each), Design, Growth and Built with AI, and closes on a
+  callback to the first line that hands over to the live demo. Its own slides live in
+  `src/slides/duo/story.tsx` and `src/slides/duo/product.tsx`.
 
 `D` switches, staying on the same slide when both decks have it (or the nearest one before it that
 they share). The browser remembers the choice, and `?deck=story` or `?deck=pitch` in the address
@@ -60,21 +64,31 @@ teammates get the same run sheet on `git pull`.
 
 ## The prototype
 
-The demo slide runs Ansu's Duolingo Duos prototype live. Click into the phone and drive it:
-`L` calls Lily, `P` starts a real-person call, `G` fires the safety filter, `N` skips to the next
-partner, `Esc` ends the call, and `1`–`3` switch language. The arrow keys still move the deck while
-the phone has focus. Keep a mouse handy to click back into it.
+The phone screens on the slides are photographs of the prototype's latest push to
+`codex/duos-render`, so the deck follows whatever the team last pushed:
 
-The other phone screens on the slides (home, before-you-connect, the call, Duo Guardian, the recap)
-are photographs of the same prototype. They're also what the cut panel and `npm run export` show for
-the demo slide. To refresh both the live copy and the photographs after the prototype changes, run:
+- **`npm run dev` checks GitHub first** (`tools/prototype-check.mjs`). If the prototype has a
+  commit the screens weren't shot from, it reshoots them before the deck opens (about a
+  minute). Commit the new PNGs once they look right. Offline, it skips the check.
+  `PROTOTYPE_CHECK=0 npm run dev` skips it on purpose.
+- **`npm run connect`** reshoots by hand (`tools/connect.mjs`). It clones the prototype into
+  `.prototype/` (gitignored), checks out the newest commit, builds it, runs its server, and
+  drives every feature in headless Chromium. The live Duos call is a real one: two browsers
+  with fake microphones, matched by the prototype's own server. `PROTOTYPE_REF=<branch>` shoots
+  another branch.
+- `public/assets/connect/source.json` records the commit the screens came from. The "This deck
+  updates itself" slide prints it.
 
-    npm run connect
+The screens are `home`, `lily`, `duos-lobby`, `duos-call`, `duos-recap`, `paywall`,
+`room-setup`, `room` and `safety` (the `Screen` type in `src/slides/duo/connect.tsx`).
+`precall`, `matching`, `call`, `guardian` and `recap` are from the earlier, simulated build;
+only the Original deck uses them.
 
-That copies `Ansu's MVP/demo/duolingo-connect-demo.html` into `public/assets/connect/` and
-photographs the phone through a scripted call (`tools/connect.mjs`). If the prototype's source
-changed, rebuild it first (`npx vite build` in Ansu's MVP). The characters on the cover (Lily and
-Maya) are Ansu's drawings, ported to `src/slides/duo/avatars.tsx`.
+**The live demo is its own section, after the talk**, on the hosted prototype with two phones,
+so the Story deck shows each feature on its own slide instead of driving the prototype. The
+Original deck's demo slide still runs the older single-file build
+(`public/assets/connect/connect.html`) live: `L` calls Lily, `P` a simulated person, `G` the
+safety filter, `Esc` ends the call.
 
 ## The cut
 
