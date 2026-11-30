@@ -2,55 +2,105 @@
  * The people on Duos: Lily, the AI partner; three learners you could be put
  * through to (the first is "you" in the story deck); and the four of us.
  *
- * They started as Ansu's drawings in the Duolingo Duos prototype (first built
- * as Duolingo Connect) and are redrawn here in Duolingo's own avatar build,
- * so they no longer match the prototype line for line. Everyone is made from
- * one kit on one 280×320 grid, stacked in one order:
+ * Lily is Ansu's drawing from the Duolingo Duos prototype (first built as
+ * Duolingo Connect), copied as drawn so the slides and the live demo show the
+ * same Lily; keep her in step with the prototype.
  *
- *   back hair, torso, neck, ears, head, nose, eyes, mouth, front hair, extras
+ * Everyone else is drawn in Duolingo's own avatar build, from one kit on one
+ * 280×320 grid: a big boxy head sitting straight on the shirt (no neck), eyes
+ * set high and touching, solid pupils, a nose tucked behind the eyes, and hair
+ * as a few bold shapes. Layers always stack in one order:
  *
- * so where two shapes overlap it is because one is meant to sit on the other
- * (the nose tucks behind the eyes, a fringe lies over the forehead), never by
- * accident. Front hair stops at least 4 units short of the eyes.
+ *   back hair, shirt, ears, head, nose, eyes, cheeks, mouth, front hair, extras
+ *
+ * so where two shapes overlap it's because one is meant to sit on the other.
+ * Front hair stops short of the eyes.
  *
  * The prototype's own note stands: swap for Duolingo's official character
  * assets before anything ships.
  */
 import type { ReactNode } from 'react'
 
+/* ---------- Lily, as the prototype draws her ---------- */
+
+export function LilyAvatar({ isSpeaking = false, isEyeRolling = false, isCardIcon = false }: { isSpeaking?: boolean; isEyeRolling?: boolean; isCardIcon?: boolean }) {
+  const viewBox = isCardIcon ? '18 14 164 176' : '0 0 200 280';
+
+  return (
+    <svg className="avatar-art" viewBox={viewBox} fill="none">
+      <rect x="0" y="0" width="200" height="280" fill="#E6DEFF" />
+      <g className={isSpeaking ? 'duo-talk' : ''}>
+        <path d="M 44 82 C 44 16, 156 16, 156 82 L 172 175 L 25 175 Z" fill="#9B6DFF" />
+        <rect x="78" y="218" width="33" height="58" fill="#9B6DFF" />
+        <rect x="79" y="144" width="32" height="32" fill="#4A306D" />
+        <path d="M 79 167 L 111 167 L 138 208 Q 144 222 128 222 L 62 222 Q 46 222 52 208 Z" fill="#4A306D" />
+        <path d="M 67 204 C 71 196, 80 196, 83 200 L 76 208 C 70 208, 66 206, 67 204 Z" fill="#F9C4AC" />
+        <path d="M 103 196 C 112 193, 121 199, 120 206 C 118 210, 111 208, 108 202 Z" fill="#F9C4AC" />
+        <path d="M 55 212 Q 95 202 133 212" stroke="#3B235A" strokeWidth="5" strokeLinecap="round" fill="none" />
+        <path d="M 68 206 L 118 208" stroke="#3B235A" strokeWidth="4" strokeLinecap="round" fill="none" />
+        <circle cx="155" cy="112" r="12" fill="#F9C4AC" />
+        <path d="M 73 56 L 146 56 L 146 119 C 146 136, 134 146, 115 146 L 73 146 Z" fill="#F9C4AC" />
+        <rect x="68" y="84" width="27" height="32" rx="13.5" fill="#FFFFFF" />
+        <circle
+          cx={isEyeRolling ? '85' : '83'}
+          cy={isEyeRolling ? '97' : '101'}
+          r="7.5"
+          fill="#3D314A"
+          style={{ transition: 'all 0.25s ease' }}
+        />
+        <path d="M 68 97 C 68 86, 95 86, 95 97 L 95 101 L 68 101 Z" fill="#9B6DFF" />
+        <rect x="99" y="84" width="32" height="32" rx="16" fill="#FFFFFF" />
+        <circle
+          cx={isEyeRolling ? '116' : '113'}
+          cy={isEyeRolling ? '97' : '101'}
+          r="7.5"
+          fill="#3D314A"
+          style={{ transition: 'all 0.25s ease' }}
+        />
+        <path d="M 99 97 C 99 84, 131 84, 131 97 L 131 101 L 99 101 Z" fill="#9B6DFF" />
+        <path d="M 97 109 C 91 116, 90 125, 97 125 C 104 125, 103 116, 97 109 Z" fill="#E08A70" />
+        {isSpeaking ? (
+          <ellipse cx="115" cy="132" rx="7.5" ry="5.5" fill="#4A306D">
+            <animate attributeName="ry" values="1.8;6.5;2.2;5.8;1.8" dur="0.24s" repeatCount="indefinite" />
+          </ellipse>
+        ) : (
+          <path d="M 108 136 Q 118 125 123 130" stroke="#E08A70" strokeWidth="4.5" strokeLinecap="round" fill="none" />
+        )}
+        <path d="M 75 50 C 78 74, 112 87, 154 87 L 154 45 L 75 45 Z" fill="#9B6DFF" />
+        <path d="M 75 52 C 84 74, 114 86, 148 86" stroke="#8556E8" strokeWidth="2.5" strokeLinecap="round" fill="none" />
+        <path d="M 44 65 C 44 35, 76 35, 75 52 L 75 175 L 25 175 Z" fill="#A575FF" />
+      </g>
+    </svg>
+  );
+}
+
 /* ---------- the kit ---------- */
 
-/** The head every character shares; ears, eyes and mouths are placed on it. */
-const HEAD = { x: 80, y: 112, w: 120, h: 118, r: 38 }
-const EYE = { cx: 140, cy: 160, spread: 19, rx: 18, ry: 22 }
-const MOUTH_Y = 210
+/** The head: wide and boxy, about half the tile, its chin resting on the shirt. */
+const HEAD = { x: 65, y: 92, w: 150, h: 158, r: 30 }
+const EYE = { cx: 140, cy: 146, spread: 20, rx: 19, ry: 23 }
+const EAR_Y = 164
+const MOUTH_Y = 212
 
-/** A torso with rounded shoulders, its neckline just under the chin. */
-const TORSO = 'M66 320 L80 266 Q86 246 110 244 L170 244 Q194 246 200 266 L214 320 Z'
+/** A tee: wide rounded shoulders, its neckline hidden under the chin. */
+const TEE = 'M22 320 C22 272, 44 250, 92 246 L188 246 C236 250, 258 272, 258 320 Z'
 
-/**
- * A tile, framed tight the way Duolingo frames its avatars: the 280×320 grid
- * cropped to the hair and shoulders. The background fills it edge to edge.
- */
+/** A tile: the background fills it edge to edge, whatever its shape. */
 function Tile({ bg, isSpeaking, children }: { bg: string; isSpeaking: boolean; children: ReactNode }) {
   return (
-    <svg className="avatar-art" viewBox="25 44 230 263" preserveAspectRatio="xMidYMid slice" fill="none">
+    <svg className="avatar-art" viewBox="0 0 280 320" preserveAspectRatio="xMidYMid slice" fill="none">
       <rect width="280" height="320" fill={bg} />
       <g className={isSpeaking ? 'duo-talk' : ''}>{children}</g>
     </svg>
   )
 }
 
-/**
- * Neck, ears and head in one skin; `shade` is the neck, in the head's shadow.
- * Leave out an ear the hair covers, so it can't show through at the edge.
- */
-function Head({ skin, shade, ears = 'both' }: { skin: string; shade: string; ears?: 'both' | 'left' | 'none' }) {
+/** Ears and head. Leave out an ear the hair covers, so it can't show through at the edge. */
+function Head({ skin, ears = 'both' }: { skin: string; ears?: 'both' | 'left' | 'none' }) {
   return (
     <>
-      <rect x="121" y="212" width="38" height="40" fill={shade} />
-      {ears !== 'none' && <circle cx={HEAD.x + 2} cy="172" r="15" fill={skin} />}
-      {ears === 'both' && <circle cx={HEAD.x + HEAD.w - 2} cy="172" r="15" fill={skin} />}
+      {ears !== 'none' && <circle cx={HEAD.x} cy={EAR_Y} r="13" fill={skin} />}
+      {ears === 'both' && <circle cx={HEAD.x + HEAD.w} cy={EAR_Y} r="13" fill={skin} />}
       <rect x={HEAD.x} y={HEAD.y} width={HEAD.w} height={HEAD.h} rx={HEAD.r} fill={skin} />
     </>
   )
@@ -60,40 +110,45 @@ function Head({ skin, shade, ears = 'both' }: { skin: string; shade: string; ear
 function Nose({ fill }: { fill: string }) {
   return (
     <path
-      d="M140 166 C136 175, 129 183, 129 189 C129 196, 151 196, 151 189 C151 183, 144 175, 140 166 Z"
+      d="M140 150 C134 162, 127 171, 127 177 C127 188, 153 188, 153 177 C153 171, 146 162, 140 150 Z"
       fill={fill}
     />
   )
 }
 
 /**
- * Two big eyes nearly touching. `look` nudges both pupils; the catchlight
- * stays inside the pupil wherever it goes.
+ * Two eyes set high and touching, with big solid pupils; `look` nudges both
+ * pupils. `lid` (a skin colour) drops a straight upper lid to just above the
+ * middle of each eye, for a relaxed, unbothered look.
  */
 function Eyes({
-  iris,
-  look = [0, 2],
+  pupil,
+  look = [0, 3],
+  lid,
   spread = EYE.spread,
   rx = EYE.rx,
   ry = EYE.ry,
 }: {
-  iris: string
+  pupil: string
   look?: [number, number]
+  lid?: string
   spread?: number
   rx?: number
   ry?: number
 }) {
+  // The lid is a touch bigger than the eye, so no white antialiases round its edge.
+  const [lrx, lry] = [rx + 1.5, ry + 1.5]
+  const lidY = EYE.cy - 4
+  const lidHalf = lrx * Math.sqrt(1 - ((lidY - EYE.cy) / lry) ** 2)
   return (
     <>
       {[-1, 1].map((side) => {
         const cx = EYE.cx + side * spread
-        const px = cx + look[0]
-        const py = EYE.cy + look[1]
         return (
           <g key={side}>
             <ellipse cx={cx} cy={EYE.cy} rx={rx} ry={ry} fill="#FFFFFF" />
-            <ellipse cx={px} cy={py} rx={rx / 2} ry={ry / 2 + 0.5} fill={iris} style={{ transition: 'cx 0.25s ease, cy 0.25s ease' }} />
-            <circle cx={px - 3} cy={py - 4.5} r="3" fill="#FFFFFF" style={{ transition: 'cx 0.25s ease, cy 0.25s ease' }} />
+            <ellipse cx={cx + look[0]} cy={EYE.cy + look[1]} rx={rx * 0.5} ry={ry * 0.58} fill={pupil} />
+            {lid && <path d={`M${cx - lidHalf} ${lidY} A${lrx} ${lry} 0 0 1 ${cx + lidHalf} ${lidY} Z`} fill={lid} />}
           </g>
         )
       })}
@@ -101,11 +156,21 @@ function Eyes({
   )
 }
 
-/** The mouth while talking, in place of whatever it was doing. */
-function Talk({ fill = '#6E261E' }: { fill?: string }) {
+/** Flushed cheeks, either side of the nose. */
+function Cheeks({ fill }: { fill: string }) {
   return (
-    <ellipse cx="140" cy={MOUTH_Y} rx="10" ry="10" fill={fill}>
-      <animate attributeName="ry" values="4;11;5;10;4" dur="0.22s" repeatCount="indefinite" />
+    <>
+      <ellipse cx="96" cy="188" rx="13" ry="8" fill={fill} />
+      <ellipse cx="184" cy="188" rx="13" ry="8" fill={fill} />
+    </>
+  )
+}
+
+/** The mouth while talking, in place of whatever it was doing. */
+function Talk() {
+  return (
+    <ellipse cx="140" cy={MOUTH_Y} rx="9" ry="9" fill="#6E261E">
+      <animate attributeName="ry" values="3;10;4;9;3" dur="0.22s" repeatCount="indefinite" />
     </ellipse>
   )
 }
@@ -115,18 +180,18 @@ function Smile({ color, isSpeaking }: { color: string; isSpeaking: boolean }) {
   return isSpeaking ? (
     <Talk />
   ) : (
-    <path d={`M127 ${MOUTH_Y - 4} Q140 ${MOUTH_Y + 7} 153 ${MOUTH_Y - 4}`} stroke={color} strokeWidth="5" strokeLinecap="round" />
+    <path d={`M128 ${MOUTH_Y - 3} Q140 ${MOUTH_Y + 7} 152 ${MOUTH_Y - 3}`} stroke={color} strokeWidth="5" strokeLinecap="round" />
   )
 }
 
-/** A wide open smile with a row of teeth. */
+/** A small open smile with a row of teeth. */
 function Grin({ isSpeaking }: { isSpeaking: boolean }) {
   return isSpeaking ? (
     <Talk />
   ) : (
     <>
-      <path d="M124 201 L156 201 Q154 221 140 221 Q126 221 124 201 Z" fill="#6E261E" />
-      <path d="M126.5 201 L153.5 201 L153 207 L127 207 Z" fill="#FFFFFF" />
+      <path d={`M126 ${MOUTH_Y - 6} L154 ${MOUTH_Y - 6} Q152 ${MOUTH_Y + 12} 140 ${MOUTH_Y + 12} Q128 ${MOUTH_Y + 12} 126 ${MOUTH_Y - 6} Z`} fill="#6E261E" />
+      <path d={`M129 ${MOUTH_Y - 6} L151 ${MOUTH_Y - 6} L150.5 ${MOUTH_Y - 1} L129.5 ${MOUTH_Y - 1} Z`} fill="#FFFFFF" />
     </>
   )
 }
@@ -149,11 +214,7 @@ function Ombre({ id, paths, root, ends, from }: { id: string; paths: string[]; r
       {paths.map((d) => (
         <path key={d} d={d} fill={root} />
       ))}
-      <path
-        d={`M0 ${from} Q140 ${from + 130} 280 ${from} L280 320 L0 320 Z`}
-        fill={ends}
-        clipPath={`url(#${id})`}
-      />
+      <path d={`M0 ${from} Q140 ${from + 130} 280 ${from} L280 320 L0 320 Z`} fill={ends} clipPath={`url(#${id})`} />
     </>
   )
 }
@@ -162,84 +223,44 @@ function Ombre({ id, paths, root, ends, from }: { id: string; paths: string[]; r
 const mirror = (d: string) =>
   d.replace(/(-?\d+(?:\.\d+)?)[ ,]+(-?\d+(?:\.\d+)?)/g, (_, x: string, y: string) => `${280 - Number(x)} ${y}`)
 
-/* ---------- Lily ---------- */
-
-const LILY = { bg: '#E6DEFF', skin: '#F9C4AC', nose: '#E08A70', hair: '#9B6DFF', hairBack: '#7F52E0', top: '#4A306D', collar: '#5C3D86' }
-
-/** Upper lids in her purple, cut straight across: she has seen it all before. */
-function LilyLids() {
-  return (
-    <>
-      {[-1, 1].map((side) => {
-        const cx = EYE.cx + side * EYE.spread
-        const y = EYE.cy + 1
-        const half = EYE.rx * Math.sqrt(1 - ((y - EYE.cy) / EYE.ry) ** 2)
-        return <path key={side} d={`M${cx - half} ${y} A${EYE.rx} ${EYE.ry} 0 1 1 ${cx + half} ${y} Z`} fill={LILY.hair} />
-      })}
-    </>
-  )
-}
-
-export function LilyAvatar({ isSpeaking = false, isEyeRolling = false }: { isSpeaking?: boolean; isEyeRolling?: boolean }) {
-  return (
-    <Tile bg={LILY.bg} isSpeaking={isSpeaking}>
-      {/* Straight lengths falling behind the shoulders. */}
-      <path d="M68 150 C68 90, 212 90, 212 150 L214 262 Q214 274 202 274 L78 274 Q66 274 66 262 Z" fill={LILY.hairBack} />
-      <path d={TORSO} fill={LILY.top} />
-      {/* A turtleneck up under the chin: it is her neck, so it sits behind the head. */}
-      <rect x="112" y="208" width="56" height="44" rx="14" fill={LILY.collar} />
-      <Head skin={LILY.skin} shade={LILY.collar} />
-      <Nose fill={LILY.nose} />
-      <Eyes iris="#3D314A" look={isEyeRolling ? [3, -7] : [-1, 6]} />
-      <LilyLids />
-      {isSpeaking ? (
-        <Talk fill="#4A306D" />
-      ) : (
-        <path d={`M130 ${MOUTH_Y} Q143 ${MOUTH_Y - 6} 153 ${MOUTH_Y - 3}`} stroke={LILY.nose} strokeWidth="4.5" strokeLinecap="round" />
-      )}
-      {/* One long swoop: across the forehead from her left, down over her right cheek. Her left ear shows. */}
-      <path
-        d="M72 150 C72 96, 208 92, 208 146 C204 136, 196 130, 186 128 C160 124, 116 126, 96 150 L92 252 Q92 266 82 266 Q70 266 70 252 Z"
-        fill={LILY.hair}
-      />
-    </Tile>
-  )
-}
-
 /* ---------- learners ---------- */
 
 export function PeerAvatar({ preset = 0, isSpeaking = false }: { preset?: 0 | 1 | 2; isSpeaking?: boolean }) {
   // You, in the story: a cloud of curls, hoops, a white tee.
   if (preset === 0) {
-    const skin = '#D5906C'
     return (
       <Tile bg="#FDF0A6" isSpeaking={isSpeaking}>
         <g fill="#333333">
-          <circle cx="140" cy="94" r="44" />
-          <circle cx="98" cy="100" r="38" />
-          <circle cx="182" cy="100" r="38" />
-          <circle cx="72" cy="136" r="34" />
-          <circle cx="208" cy="136" r="34" />
-          <circle cx="64" cy="176" r="32" />
-          <circle cx="216" cy="176" r="32" />
-          <circle cx="74" cy="212" r="28" />
-          <circle cx="206" cy="212" r="28" />
-          <rect x="72" y="100" width="136" height="120" />
+          <circle cx="140" cy="70" r="40" />
+          <circle cx="100" cy="78" r="34" />
+          <circle cx="180" cy="78" r="34" />
+          <circle cx="70" cy="108" r="30" />
+          <circle cx="210" cy="108" r="30" />
+          <circle cx="55" cy="145" r="28" />
+          <circle cx="225" cy="145" r="28" />
+          <circle cx="52" cy="182" r="26" />
+          <circle cx="228" cy="182" r="26" />
+          <circle cx="60" cy="215" r="24" />
+          <circle cx="220" cy="215" r="24" />
+          <rect x="60" y="80" width="160" height="150" />
         </g>
-        <path d={TORSO} fill="#EFEFEF" />
-        <path d="M116 244 Q140 262 164 244 Z" fill="#DADADA" />
-        <circle cx="82" cy="196" r="11" stroke="#F7EDE2" strokeWidth="5" />
-        <circle cx="198" cy="196" r="11" stroke="#F7EDE2" strokeWidth="5" />
-        <Head skin={skin} shade="#B87352" />
-        <Nose fill="#8F5136" />
-        <Eyes iris="#1E78D6" />
+        <path d={TEE} fill="#EFEFEF" />
+        <circle cx="63" cy="188" r="10" stroke="#F7EDE2" strokeWidth="4.5" />
+        <circle cx="217" cy="188" r="10" stroke="#F7EDE2" strokeWidth="4.5" />
+        <Head skin="#D5906C" />
+        <Nose fill="#B06A48" />
+        <Eyes pupil="#3A2A20" />
+        <Cheeks fill="#E27D66" />
         <Smile color="#7A3A24" isSpeaking={isSpeaking} />
-        {/* Curls along the hairline, clear of the eyes. */}
+        {/* Curls along the hairline and down the temples, clear of the eyes. */}
         <g fill="#333333">
-          <circle cx="100" cy="118" r="16" />
-          <circle cx="124" cy="108" r="18" />
-          <circle cx="156" cy="108" r="18" />
-          <circle cx="180" cy="118" r="16" />
+          <circle cx="72" cy="122" r="13" />
+          <circle cx="92" cy="102" r="16" />
+          <circle cx="115" cy="93" r="18" />
+          <circle cx="140" cy="90" r="18" />
+          <circle cx="165" cy="93" r="18" />
+          <circle cx="188" cy="102" r="16" />
+          <circle cx="208" cy="122" r="13" />
         </g>
       </Tile>
     )
@@ -247,43 +268,47 @@ export function PeerAvatar({ preset = 0, isSpeaking = false }: { preset?: 0 | 1 
 
   // The barista in the story, and the real learner beside Lily: a red beanie and round glasses.
   if (preset === 1) {
+    const sideburn = 'M66 110 L88 110 Q86 126 72 140 Q66 132 66 122 Z'
     return (
       <Tile bg="#D7FFB8" isSpeaking={isSpeaking}>
-        <path d={TORSO} fill="#1CB0F6" />
-        <path d="M114 244 Q140 266 166 244 Z" fill="#1899D6" />
-        <Head skin="#F3C19D" shade="#DCA47F" />
-        {/* Sideburns, under the cuff. */}
-        <path d="M80 130 L96 130 L96 150 Q88 156 80 150 Z" fill="#8A5A3C" />
-        <path d={mirror('M80 130 L96 130 L96 150 Q88 156 80 150 Z')} fill="#8A5A3C" />
-        <Nose fill="#C68B63" />
-        <Eyes iris="#58CC02" spread={23} rx={15} ry={19} />
+        <path d={TEE} fill="#1CB0F6" />
+        <path d="M104 246 Q140 270 176 246 Z" fill="#1899D6" />
+        <Head skin="#F3C19D" />
+        <path d={sideburn} fill="#8A5A3C" />
+        <path d={mirror(sideburn)} fill="#8A5A3C" />
+        <Nose fill="#D99A73" />
+        <Eyes pupil="#3C3C3C" spread={27} rx={16} ry={19} />
         <Grin isSpeaking={isSpeaking} />
-        {/* Glasses: two rims that stop short of each other, a bridge between, arms to the ears. */}
-        <g stroke="#333333" strokeWidth="5" strokeLinecap="round">
-          <rect x="98" y="137" width="38" height="46" rx="19" />
-          <rect x="144" y="137" width="38" height="46" rx="19" />
-          <path d="M136 156 Q140 152 144 156" />
-          <path d="M98 154 L84 150" />
-          <path d="M182 154 L196 150" />
+        {/* Glasses: two rims that stop short of each other, a bridge between, arms back to the ears. */}
+        <g stroke="#3C3C3C" strokeWidth="5" strokeLinecap="round">
+          <circle cx="113" cy="146" r="23" />
+          <circle cx="167" cy="146" r="23" />
+          <path d="M136 146 Q140 141 144 146" />
+          <path d="M90 142 L66 150" />
+          <path d="M190 142 L214 150" />
         </g>
-        {/* The beanie: crown, a ribbed cuff over the forehead, and a pom-pom sewn on top. */}
-        <path d="M82 122 C82 60, 198 60, 198 122 Z" fill="#FF4B4B" />
-        <circle cx="140" cy="66" r="15" fill="#FF4B4B" />
-        <rect x="74" y="108" width="132" height="24" rx="12" fill="#EA2B2B" />
+        {/* The beanie: a crown, a cuff that covers its edge, a pom-pom sewn on top. */}
+        <path d="M62 100 C62 30, 218 30, 218 100 Z" fill="#FF4B4B" />
+        <circle cx="140" cy="42" r="16" fill="#FF4B4B" />
+        <rect x="54" y="86" width="172" height="28" rx="14" fill="#EA2B2B" />
       </Tile>
     )
   }
 
-  // A third learner: a neat high-top, a yellow tee.
+  // A third learner: a flat-top, a yellow tee, a half smile.
   return (
     <Tile bg="#DDF4FF" isSpeaking={isSpeaking}>
-      <path d={TORSO} fill="#FFC800" />
-      <path d="M114 244 Q140 266 166 244 Z" fill="#E5A400" />
-      <Head skin="#B9764F" shade="#9A5D3C" />
-      <Nose fill="#7A4528" />
-      <Eyes iris="#3B2314" look={[2, 2]} />
-      <Grin isSpeaking={isSpeaking} />
-      <path d="M78 150 L78 100 Q78 72 106 72 L174 72 Q202 72 202 100 L202 150 Q198 128 178 124 L102 124 Q82 128 78 150 Z" fill="#222222" />
+      <path d={TEE} fill="#FFC800" />
+      <path d="M104 246 Q140 270 176 246 Z" fill="#E5A400" />
+      <Head skin="#B9764F" />
+      <Nose fill="#94583A" />
+      <Eyes pupil="#2B1A10" look={[3, 5]} lid="#B9764F" />
+      {isSpeaking ? (
+        <Talk />
+      ) : (
+        <path d={`M128 ${MOUTH_Y} Q142 ${MOUTH_Y + 6} 153 ${MOUTH_Y - 6}`} stroke="#6E3A22" strokeWidth="5" strokeLinecap="round" />
+      )}
+      <path d="M62 132 L62 62 Q62 38 86 38 L194 38 Q218 38 218 62 L218 132 Q214 116 198 114 L82 114 Q66 116 62 132 Z" fill="#222222" />
     </Tile>
   )
 }
@@ -301,46 +326,45 @@ export type TeamMember = 'angelina' | 'annabella' | 'elisa' | 'ansu'
 function Blazer({ top }: { top: string }) {
   return (
     <>
-      <path d={TORSO} fill="#222027" />
-      <path d="M112 244 L140 304 L168 244 Z" fill={top} />
-      <path d="M112 244 L140 304 L126 262 Z M168 244 L140 304 L154 262 Z" fill="#2E2B34" />
+      <path d={TEE} fill="#232129" />
+      <path d="M110 246 L140 304 L170 246 Z" fill={top} />
+      <path d="M110 246 L140 304 L124 264 Z M170 246 L140 304 L156 264 Z" fill="#33303A" />
     </>
   )
 }
 
-// Annabella's waves: a centre part, each side a curtain down past the shoulder.
+// Annabella's waves: a centre part, a lobe over each side of the forehead, lengths over the shoulders.
 const ANNABELLA_BACK =
-  'M140 84 C92 84, 66 110, 66 156 C66 180, 58 196, 62 216 C66 236, 54 252, 60 272 C64 290, 56 302, 62 318 L218 318 C224 302, 216 290, 220 272 C226 252, 214 236, 218 216 C222 196, 214 180, 214 156 C214 110, 188 84, 140 84 Z'
-const ANNABELLA_CURTAIN =
-  'M140 96 C108 94, 82 112, 78 150 C74 176, 78 196, 76 216 C74 236, 84 256, 78 276 C76 290, 82 298, 92 300 C104 292, 98 278, 102 262 C106 246, 96 232, 100 216 C104 200, 92 182, 94 162 C96 134, 116 114, 140 108 Z'
+  'M140 56 C86 56, 52 86, 50 138 C48 170, 40 190, 44 214 C48 238, 36 256, 42 280 C46 300, 38 312, 42 320 L238 320 C242 312, 234 300, 238 280 C244 256, 232 238, 236 214 C240 190, 232 170, 230 138 C228 86, 194 56, 140 56 Z'
+const ANNABELLA_FRONT =
+  'M140 64 C104 62, 64 80, 56 130 L52 196 C50 230, 40 250, 46 276 C50 298, 44 310, 48 320 L86 320 C84 300, 90 286, 86 268 C82 250, 84 236, 78 218 L72 160 C76 128, 104 102, 140 98 Z'
 
-// Elisa's waves: a deep side part, a swoop over to her left, the other side tucked behind the ear.
+// Elisa's waves: a side part, a swoop over to her left, the other side tucked behind her ear.
 const ELISA_BACK =
-  'M132 80 C86 80, 64 108, 64 152 L66 236 Q66 256 90 258 L196 258 L196 304 C214 304, 222 292, 220 274 C218 256, 230 240, 222 216 C216 196, 228 178, 222 150 C216 104, 184 80, 132 80 Z'
+  'M132 56 C80 56, 50 86, 50 140 L52 236 Q54 262 80 262 L200 262 L200 320 L236 320 C240 300, 232 284, 236 262 C242 238, 230 222, 236 198 C242 172, 232 156, 232 136 C230 86, 190 56, 132 56 Z'
 const ELISA_FRONT =
-  'M116 88 C164 82, 212 104, 212 150 C212 176, 204 192, 210 214 C216 236, 204 254, 210 274 C214 290, 206 300, 194 302 C182 294, 188 280, 184 266 C180 248, 192 234, 186 216 C180 198, 192 178, 190 156 C188 136, 166 124, 128 128 C112 130, 94 138, 86 150 Q80 156 74 150 C74 116, 92 96, 116 88 Z'
+  'M112 62 C170 58, 226 84, 228 140 C230 168, 222 186, 228 210 C234 236, 222 256, 228 280 C232 300, 226 312, 228 320 L192 320 C196 300, 190 286, 196 266 C200 250, 202 236, 204 220 L208 160 C204 128, 170 108, 128 112 C118 113, 96 116, 84 120 C74 123, 68 126, 64 128 C54 104, 72 70, 112 62 Z'
 
 export function TeamAvatar({ who, isSpeaking = false }: { who: TeamMember; isSpeaking?: boolean }) {
-  // Angelina: long straight black hair, blunt bangs, a black top and a pendant on a cord.
+  // Angelina: long straight black hair, blunt bangs down to the eyes, a black top and a pendant on a chain.
   if (who === 'angelina') {
     const hair = '#26211F'
     return (
       <Tile bg="#D7FFB8" isSpeaking={isSpeaking}>
-        <path d="M66 150 C66 86, 214 86, 214 150 L218 320 L62 320 Z" fill={hair} />
-        <path d={TORSO} fill="#3E3A43" />
-        <Head skin="#F6C9A6" shade="#E2AD88" ears="none" />
-        <path d="M122 246 Q140 286 158 246" stroke="#1A1A1A" strokeWidth="2.5" />
-        <circle cx="140" cy="273" r="6" fill="#C9CED6" />
-        <circle cx="138" cy="271" r="2" fill="#FFFFFF" />
-        <Nose fill="#D9926E" />
-        <Eyes iris="#3B2314" />
+        <path d="M140 60 C88 60, 58 86, 58 130 L44 320 L236 320 L222 130 C222 86, 192 60, 140 60 Z" fill={hair} />
+        <path d={TEE} fill="#3E3A43" />
+        <path d="M104 246 Q140 276 176 246 Z" fill="#F6C9A6" />
+        <path d="M110 250 Q140 296 170 250" stroke="#B8BCC4" strokeWidth="2.5" />
+        <circle cx="140" cy="273" r="6" fill="#DADDE2" />
+        <Head skin="#F6C9A6" ears="none" />
+        <Nose fill="#E0A07C" />
+        <Eyes pupil="#2B1D14" />
         <Grin isSpeaking={isSpeaking} />
-        {/* Crown, a blunt fringe just above the eyes, and a length down each side of the face. */}
+        {/* Crown, a blunt fringe just clear of the eyes, and a length down each side of the face to the shoulders. */}
         <path
-          d="M140 86 C96 86, 72 108, 72 150 L72 300 Q72 306 78 306 L92 306 Q98 306 97 300 L92 186 L90 134 L190 134 L188 186 L183 300 Q182 306 188 306 L202 306 Q208 306 208 300 L208 150 C208 108, 184 86, 140 86 Z"
+          d="M140 60 C88 60, 58 86, 58 130 L56 320 L84 320 L80 250 L76 118 L204 118 L200 250 L196 320 L224 320 L222 130 C222 86, 192 60, 140 60 Z"
           fill={hair}
         />
-        <path d="M110 100 Q140 92 170 100" stroke="#3C3532" strokeWidth="4" strokeLinecap="round" />
       </Tile>
     )
   }
@@ -349,51 +373,48 @@ export function TeamAvatar({ who, isSpeaking = false }: { who: TeamMember; isSpe
   if (who === 'annabella') {
     return (
       <Tile bg="#DDF4FF" isSpeaking={isSpeaking}>
-        <Ombre id="annabella-back" paths={[ANNABELLA_BACK]} root="#5A3A28" ends="#B97A45" from={176} />
+        <Ombre id="annabella-back" paths={[ANNABELLA_BACK]} root="#5A3A28" ends="#B97A45" from={190} />
         <Blazer top="#F4EBDD" />
-        <Head skin="#F3C5A0" shade="#DFA982" ears="none" />
-        <path d="M122 246 Q140 272 158 246" stroke="#D8AE5A" strokeWidth="2.5" />
+        <path d="M118 250 Q140 278 162 250" stroke="#D8AE5A" strokeWidth="2.5" />
         <g fill="#C8202F">
-          <circle cx="136" cy="264" r="4" />
-          <circle cx="144" cy="264" r="4" />
-          <circle cx="136" cy="272" r="4" />
-          <circle cx="144" cy="272" r="4" />
+          <circle cx="136.4" cy="266.4" r="3.8" />
+          <circle cx="143.6" cy="266.4" r="3.8" />
+          <circle cx="136.4" cy="273.6" r="3.8" />
+          <circle cx="143.6" cy="273.6" r="3.8" />
         </g>
-        <circle cx="140" cy="268" r="1.8" fill="#D8AE5A" />
-        <Nose fill="#D58C68" />
-        {/* Lashes flick out from the outer corner of each eye. */}
-        <g stroke="#2A1A12" strokeWidth="3.5" strokeLinecap="round">
-          <path d="M106 152 L97 147 M110 145 L103 137" />
-          <path d={mirror('M106 152 L97 147 M110 145 L103 137')} />
-        </g>
-        <Eyes iris="#4A2E1F" />
+        <circle cx="140" cy="270" r="1.6" fill="#D8AE5A" />
+        <Head skin="#F3C5A0" ears="none" />
+        <Nose fill="#DB9C76" />
+        <Eyes pupil="#3A2418" />
+        <Cheeks fill="#F29C8A" />
         <Grin isSpeaking={isSpeaking} />
-        <Ombre id="annabella-front" paths={[ANNABELLA_CURTAIN, mirror(ANNABELLA_CURTAIN)]} root="#5A3A28" ends="#B97A45" from={176} />
+        <Ombre id="annabella-front" paths={[ANNABELLA_FRONT, mirror(ANNABELLA_FRONT)]} root="#5A3A28" ends="#B97A45" from={190} />
       </Tile>
     )
   }
 
   // Ansu: short dark hair with a heavy fringe, a dark jacket with a fleece collar, headphones round the neck.
   if (who === 'ansu') {
+    const collar = 'M58 264 Q72 244 104 244 L112 270 Q84 280 58 264 Z'
     return (
       <Tile bg="#F3E3FF" isSpeaking={isSpeaking}>
-        <path d={TORSO} fill="#1F2633" />
-        <path d="M118 244 L162 244 L156 320 L124 320 Z" fill="#F4F4F4" />
-        <path d="M82 262 Q92 240 118 242 L126 264 Q104 274 82 262 Z" fill="#E9E4DA" />
-        <path d={mirror('M82 262 Q92 240 118 242 L126 264 Q104 274 82 262 Z')} fill="#E9E4DA" />
-        {/* The band runs behind the neck; only its ends show. */}
-        <path d="M106 256 Q112 236 130 230 M174 256 Q168 236 150 230" stroke="#C9CCD1" strokeWidth="8" strokeLinecap="round" />
-        <Head skin="#EFC3A0" shade="#DAA57F" />
-        <rect x="92" y="250" width="28" height="36" rx="13" fill="#E3E5E8" />
-        <rect x="160" y="250" width="28" height="36" rx="13" fill="#E3E5E8" />
-        <rect x="99" y="258" width="14" height="20" rx="7" fill="#C3C6CB" />
-        <rect x="167" y="258" width="14" height="20" rx="7" fill="#C3C6CB" />
-        <Nose fill="#D08C68" />
-        <Eyes iris="#2A1C14" />
+        <path d={TEE} fill="#1F2633" />
+        <path d="M108 246 L172 246 L166 320 L114 320 Z" fill="#F4F4F4" />
+        <path d={collar} fill="#E9E4DA" />
+        <path d={mirror(collar)} fill="#E9E4DA" />
+        {/* The cups rest on the collarbones either side of the jaw; the band runs up behind the head. */}
+        <path d="M78 256 Q72 232 92 226 M202 256 Q208 232 188 226" stroke="#C9CCD1" strokeWidth="9" strokeLinecap="round" />
+        <rect x="60" y="248" width="34" height="42" rx="15" fill="#E3E5E8" />
+        <rect x="186" y="248" width="34" height="42" rx="15" fill="#E3E5E8" />
+        <rect x="69" y="259" width="16" height="20" rx="8" fill="#C3C6CB" />
+        <rect x="195" y="259" width="16" height="20" rx="8" fill="#C3C6CB" />
+        <Head skin="#EFC3A0" />
+        <Nose fill="#D89A74" />
+        <Eyes pupil="#2A1C14" />
         <Smile color="#B5664F" isSpeaking={isSpeaking} />
-        {/* A helmet of hair down to the ears, the fringe cut in soft points. */}
+        {/* A cap of hair with height on top, a fringe cut in soft points, sideburns down to the ears. */}
         <path
-          d="M78 152 C72 96, 104 74, 140 74 C176 74, 208 96, 202 152 L196 152 C194 142, 192 134, 186 128 C180 134, 170 134, 163 126 C156 134, 147 134, 140 126 C133 134, 124 134, 117 126 C110 134, 100 134, 94 128 C88 134, 86 142, 84 152 Z"
+          d="M62 146 C54 76, 96 48, 140 48 C184 48, 226 76, 218 146 L208 146 C208 128, 204 116, 198 106 C190 116, 178 116, 172 106 C164 116, 150 116, 140 106 C130 116, 116 116, 108 106 C102 116, 90 116, 82 106 C76 116, 72 128, 72 146 Z"
           fill="#1E1B1D"
         />
       </Tile>
@@ -403,18 +424,24 @@ export function TeamAvatar({ who, isSpeaking = false }: { who: TeamMember; isSpe
   // Elisa: long dark waves warming to auburn, a black blazer over a white blouse, small hoops, red lips.
   return (
     <Tile bg="#FFEBCC" isSpeaking={isSpeaking}>
-      <Ombre id="elisa-back" paths={[ELISA_BACK]} root="#3B241A" ends="#7C3F26" from={186} />
+      <Ombre id="elisa-back" paths={[ELISA_BACK]} root="#3B241A" ends="#7C3F26" from={196} />
       <Blazer top="#FFFFFF" />
-      <Head skin="#ECBC98" shade="#D8A27C" ears="left" />
-      <circle cx="80" cy="194" r="10" stroke="#E2C27A" strokeWidth="4" />
-      <Nose fill="#CF8664" />
-      <Eyes iris="#3B2314" />
+      <circle cx="63" cy="187" r="9" stroke="#E2C27A" strokeWidth="4" />
+      <Head skin="#ECBC98" ears="left" />
+      <Nose fill="#D49470" />
+      <Eyes pupil="#2B1D14" />
       {isSpeaking ? (
         <Talk />
       ) : (
-        <path d={`M125 ${MOUTH_Y - 6} Q140 ${MOUTH_Y + 10} 155 ${MOUTH_Y - 6} Q140 ${MOUTH_Y} 125 ${MOUTH_Y - 6} Z`} fill="#B8343C" stroke="#B8343C" strokeWidth="3" strokeLinejoin="round" />
+        <path
+          d={`M127 ${MOUTH_Y - 4} Q140 ${MOUTH_Y + 9} 153 ${MOUTH_Y - 4} Q140 ${MOUTH_Y + 1} 127 ${MOUTH_Y - 4} Z`}
+          fill="#C0393F"
+          stroke="#C0393F"
+          strokeWidth="3"
+          strokeLinejoin="round"
+        />
       )}
-      <Ombre id="elisa-front" paths={[ELISA_FRONT]} root="#3B241A" ends="#7C3F26" from={186} />
+      <Ombre id="elisa-front" paths={[ELISA_FRONT]} root="#3B241A" ends="#7C3F26" from={196} />
     </Tile>
   )
 }
