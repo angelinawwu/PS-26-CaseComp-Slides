@@ -12,7 +12,8 @@ not a deck about them.
 - **Palette:** use Duolingo's colour names, from `src/index.css`. Feather `#58cc02`, Macaw
   `#1cb0f6`, Beetle `#ce82ff`, Fox `#ff9600`, Bee `#ffc800`, Cardinal `#ff4b4b`. Swan `#e5e5e5`
   is for borders. Each unit has one colour: Intro feather, Problem beetle, Solution macaw, Demo
-  cardinal, Growth fox, Close feather.
+  and Features cardinal, Design humpback `#2b70c9`, Growth fox, Built with AI beetle (the
+  prototype marks Lily, its AI, in beetle), Close feather.
 - **Depth comes from the lip, not shadows:** cards, chips and nodes sit on a darker band of their
   own colour (`--x-lip`), like Duo's buttons. White cards get a 3px Swan border with a 7px Swan
   bottom. A card that's picked out (`<Card color>`) looks like Duo's selected answer: a pale wash
@@ -24,7 +25,9 @@ not a deck about them.
   Duolingo Duos prototype (`avatars.tsx`), so the slides and the demo show the same people.
   Characters speak in `<Bubble>`s, as they do in lessons.
 - **The product:** always show it as the real prototype in its phone, either a photographed
-  `<Phone>` or the live `<LiveConnect>`, never a redrawn mock. The phone is the one thing on a slide
+  `<Phone>` or the live `<LiveConnect>`, never a redrawn mock. To point at part of a screen
+  (the design slides), drop a numbered unit-colour pin on the phone, ringed in white, rather
+  than redrawing the screen. The phone is the one thing on a slide
   that gets a soft drop shadow, because it's an object in the room and not a piece of the page.
   The one photo in the deck is the team's booth mockup on the growth slide, framed like a card
   (Swan border on its lip), with no shadow.
