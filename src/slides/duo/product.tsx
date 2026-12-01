@@ -1,5 +1,5 @@
 import { Phone, type Screen } from './connect'
-import { Appear, Card, Chip, cx, Field, Glyph, Head, hue } from './primitives'
+import { Appear, Card, cx, Field, Glyph, Head, hue } from './primitives'
 import { useSteps } from './useSteps'
 import source from '../../../public/assets/connect/source.json'
 import './product.css'
@@ -29,17 +29,6 @@ function Points({ items, className, top = 470 }: { items: Point[]; className?: s
   )
 }
 
-/** Every feature slide says where to see it for real. */
-function InTheDemo() {
-  return (
-    <Appear delay={300} className="in-demo">
-      <Chip color="cardinal" outline>
-        Live in the demo
-      </Chip>
-    </Appear>
-  )
-}
-
 // ---------------------------------------------------------------- Features
 
 export function FeatureLily() {
@@ -56,7 +45,6 @@ export function FeatureLily() {
           { title: 'At launch: Max’s Video Call AI', glyph: 'spark' },
         ]}
       />
-      <InTheDemo />
       <Phone screen="lily" width={380} className="feature-phone" />
     </Field>
   )
@@ -76,7 +64,6 @@ export function FeatureDuos() {
       <Head kicker="Features · 2 of 3" color="cardinal" title={<>A real call, behind an <em>avatar</em></>} width={520}>
         <p>Duos matches you with a real learner. Voice only.</p>
       </Head>
-      <InTheDemo />
       {DUOS.map((item, i) => (
         <Appear key={item.screen} on={step >= i} className={`call-step call-step-${i}`}>
           <Phone screen={item.screen} width={300} />
@@ -104,7 +91,6 @@ export function FeatureRooms() {
           { title: 'A reason to go Super', glyph: 'gem' },
         ]}
       />
-      <InTheDemo />
       <Phone screen="room-setup" width={340} className="rooms-back" />
       <Phone screen="room" width={360} className="rooms-front" />
     </Field>

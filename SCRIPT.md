@@ -21,7 +21,7 @@ answers unsafe and unstructured. Then Growth answers empty: Duolingo already has
 built it, make the **ask**, and close on the callback before the live demo.
 
 **The demo is its own section, after this talk.** The slides don't drive the prototype. Each
-feature gets one slide with a "Live in the demo" tag, and the talk names what to watch for.
+feature gets one slide, and the talk names what to watch for in the demo.
 The phones on the slides are photographs of the prototype's latest push (see "The screens
 update themselves" below).
 
@@ -219,8 +219,7 @@ Step 2: Duolingo Duos, all four ticked.
 
 ## Product · Ansu, then Angelina (2:05)
 
-*Each feature slide has a "Live in the demo" tag. Name the feature, say what to watch for in
-the demo, and move on.*
+*One slide per feature. Name the feature, say what to watch for in the demo, and move on.*
 
 ### 15 · Warm up with Lily · Ansu (0:15)
 **On the slide:** "Features · 1 of 3." "Warm up with *Lily*," "Nobody is listening yet." Always
