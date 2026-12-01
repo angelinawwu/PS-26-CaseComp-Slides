@@ -420,20 +420,23 @@ Festivals (While you're there).
 They come back: "3+" calls in the first month. They improve: "50%" fewer hints by the fifth
 call. It's safe: "<1%" of calls reported.
 
-> Here's how we'd know it works. If people try it making their first call within seven days of signing up—
+> So how would we know it works? First, people need to try it, so we want new users making
+> their first call within seven days of signing up.
 
 **[CLICK]**
 
-> They come back: three or more calls in the first month.
+> Second, they need to come back. We're aiming for three or more calls in each learner's first
+> month.
 
 **[CLICK]**
 
-> They improve: half as many hints by their fifth call, so they're speaking on their own.
+> Third, they need to improve. By their fifth call, learners should be using half as many
+> hints, which means they're speaking on their own.
 
 **[CLICK]**
 
-> And it's safe: fewer than one percent of calls reported. Safety is a number we track, not
-> a promise.
+> And finally, it has to be safe. We want fewer than one percent of calls reported, because
+> safety should be a number we track, not just a promise.
 
 **→ Elisa** **[CLICK]** *(new unit: Built with AI)*
 
