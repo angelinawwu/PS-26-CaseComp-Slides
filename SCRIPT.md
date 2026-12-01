@@ -113,8 +113,8 @@ Step 2: "Still can't order a coffee."
 drawings: Instant rewards (friends and chests), A reason to come back (the torchbearer),
 The owl (Duo).
 
-> The owl isn't the problem. Duolingo made people *want* to practice: XP right away, a
-> streak to protect, a mascot people love. Whatever we add has to keep all three.
+> The owl isn't the problem. Duolingo made people *want* to practice: it gave you instant gratification with XP, a
+> streak to protect and keep you coming back, and a mascot people love. Whatever we add has to keep all three.
 
 **[CLICK]**
 
@@ -180,8 +180,8 @@ part." Duo and a friend, singing a duet with roses.
 when you're ready, a whole room." Two phones: the Duo Talk home screen, and a call with Lily.
 
 > It's a new Duo Talk tab, right next to your lessons, and it's a
-> ladder with three rungs: Lily, our AI, where nobody is listening; Duos, one real learner,
-> behind an avatar; and Rooms, a whole group, when you're ready. You never show your face.
+> three-step process: first, Lily, our AI, available anytime; then, Duos, with one real learner
+> behind an avatar; and finally, Rooms, chatting with a whole group, when you're ready. You never show your face.
 
 **[CLICK]**
 
@@ -211,7 +211,7 @@ Step 2: Duolingo Duos, all four ticked.
 
 **[CLICK]**
 
-> Every option is unsafe, unstructured, or empty. Duos is the first with all four, inside the
+> Every option is unsafe, unstructured, or empty. Duos is the first with all four criteria, inside the
 > app people already open every day.
 
 **[CLICK]** *(Ansu keeps the clicker)*
@@ -227,7 +227,7 @@ Step 2: Duolingo Duos, all four ticked.
 available; Replies to pick when you're stuck; A branching script in the prototype; At launch:
 Max's Video Call AI. The Lily call on a phone.
 
-> Rung one is Lily. She's always on, and if you blank, you pick from replies she'd understand,
+> Step one is Lily. She's always on, and if you blank, you pick from replies she'd understand,
 > in characters, pinyin and English. In our prototype she follows a branching script. At
 > launch she runs on the Video Call AI Duolingo already ships in Max.
 
@@ -238,9 +238,9 @@ Max's Video Call AI. The Lily call on a phone.
 with a real learner. Voice only." Three phones, one per click: "Your avatar, one shared goal,"
 "Talk; only your changed voice is sent," "Earn XP, keep the phrases."
 
-> Rung two is the heart of it: Duos, a live voice call with a real person. It unlocks after
+> Step two is the heart of it: Duos, a live voice call with a real person. It unlocks after
 > your first call with Lily. You show up as your avatar, in a voice you pick, and you both get
-> one goal: make plans for Saturday.
+> one goal. For example, "make plans for Saturday."
 
 **[CLICK]**
 
@@ -259,8 +259,8 @@ with a real learner. Voice only." Three phones, one per click: "Your avatar, one
 to someone and you're talking." One on one, or a group; Matched by language and level; Help
 others with what you know; A reason to go Super. The room setup and the living room.
 
-> Rung three is Rooms, for Super. Set your language and level, walk around a living room, and
-> walk up to someone. It's the last rung, and a reason to upgrade.
+> Step three is Rooms, for Super Plan users. Set your language and level, walk around a living room, and
+> walk up to someone. It's the last step, and a reason to upgrade.
 
 **→ Angelina** **[CLICK]**
 
@@ -270,7 +270,7 @@ first." In the prototype: Avatars, never cameras; Voice disguised on your phone;
 The call ends; No audio recorded. At launch (in grey): Age-verified pools; Personal info muted
 live; One-tap report & block. The Safety screen on a phone.
 
-> Ansu named three gaps. The first was unsafe, so we built safety first. Four protections
+> Ansu named three gaps within existing apps: unsafe, unstructured, and empty. To address the first, we built safety first. Four protections
 > already work: avatars only, a voice disguised on your own phone, a call that ends if the
 > disguise fails, and no recording. Launch adds age-verified pools, live muting of personal
 > info, and one-tap report and block.
@@ -283,23 +283,26 @@ click, each with the fear it answers and a numbered pin on the live call screen:
 not a camera ("They'll see me."); Half the plan each ("I won't know what to say."); Help only
 you can see ("I'll sound stupid."); Three minutes, then done ("I don't have time.").
 
-> The second gap was structure. Every screen of the call answers a fear. "They'll see me":
-> you're an avatar.
+> The second gap was structure. Every screen of the call answers a fear. Scared of showing your face?
+> You only speak through an avatar.
 
 **[CLICK]**
 
-> "I won't know what to say": you each hold half the plan, so you have to talk.
+> Scared of not knowing what to say?
+> Each speaker holds details of half of the conversation, so you have to talk.
 
 **[CLICK]**
 
-> "I'll sound stupid": hints open only on your screen.
+> Scared of sounding stupid?
+> Hints are shown, only visible on your screen.
 
 **[CLICK]**
 
-> "I don't have time": three minutes, like a lesson. And it ends like one, with XP, so we keep
-> all three things Annabella started with.
+> Scared of not having time?
+> Each call is three minutes, like a lesson. And it ends like one, with XP, so it keeps
+> the interactive, learning feel.
 >
-> That's the product. Annabella, how does it reach people?
+> So that's the product. Annabella, how does it reach people?
 
 **→ Annabella** **[CLICK]** *(new unit: Growth)*
 
@@ -324,7 +327,7 @@ Q3 2026 shareholder letter.
 
 **[CLICK]**
 
-> Thirteen million already pay for it, and Rooms gives them one more reason to.
+> Thirteen million already pay for it, and the Rooms feature gives them one more reason to keep paying.
 
 **[CLICK]**
 
@@ -338,16 +341,16 @@ they need to speak." Duo's progress bar with three stops, filling one per click:
 (Duo invites you after a lesson), At the airport (Call booths, filmed and shared), Through
 partners (Schools, airlines, cities).
 
-> Here's how people find Duos, in three steps. One: inside the app, starting with a beta for
+> Here's how people find Duos, in three steps. First: inside the app, starting with a beta for
 > people on a 30-day streak.
 
 **[CLICK]**
 
-> Two: launch week, at the airport, with call booths that people film and share.
+> Second: launch week, at the airport, we'll execute guerilla marketing with call booths that people can film and share.
 
 **[CLICK]**
 
-> Three: after launch, partners who already reach people right before they travel.
+> Third: after launch, we connect with our partners, who will reach people before, during, and after their travels.
 
 **[CLICK]**
 
@@ -357,8 +360,8 @@ while the words are fresh." Two perks: A badge (For your first call), Double XP 
 three calls). Duo says "Now say it out loud!"
 
 > Step one. When you finish a lesson, Duo invites you to a real call, while the words are still
-> fresh. These are people already in the app, so reaching them is free. And to get that first
-> yes: a badge for your first call, and double XP on your first three.
+> fresh. These are people already in the app, so reaching them is easy. To get over that initial anxiety,
+> we offer a badge for your first call, and double XP on your first three.
 
 **[CLICK]**
 
@@ -367,9 +370,10 @@ three calls). Duo says "Now say it out loud!"
 phone, talk to a learner at another airport." "~20 booths, all linked." The team's booth
 mockup.
 
-> Step two: airports. Each booth is a phone. You scan in, pick up, and you're talking to a
-> learner in a booth at another airport. About twenty booths, all linked, so someone's always
-> on the other end. Travellers have time to kill, and they're about to need the language.
+> Step two. We'll set up bright green phone booths in airports in high-traffic areas.
+> You scan in, pick up, and you're talking to a
+> learner in a booth at another airport. About fifty booths all over the world, all linked, so someone's always
+> on the other end. Why airports? Travellers have time to kill, and they're about to need the language.
 
 **[CLICK]**
 
@@ -378,7 +382,7 @@ mockup.
 their own." A creator's split screen: two learners, live. On the click: #SpeakYourStreak.
 
 > A bright green phone booth in an airport is something people film. So at launch, we partner with
-> travel and language creators to film their first call: after years of Duolingo, can they
+> travel vloggers and language creators to film their first Duos call: after years of Duolingo, can they
 > actually talk?
 
 **[CLICK]**
@@ -394,7 +398,7 @@ reaches people right before they need to speak." Duo's progress bar with four st
 click: Study abroad (Before you go), Airlines (On the way), Tourism boards (When you land),
 Festivals (While you're there).
 
-> Step three: partners, in the order a trip meets you. Before you go: study abroad offices.
+> Step three of the rollout: our partners, throughout your travels. Before you go: we partnered with study abroad offices to promote Duos calls before departure.
 
 **[CLICK]**
 
@@ -416,7 +420,7 @@ Festivals (While you're there).
 They come back: "3+" calls in the first month. They improve: "50%" fewer hints by the fifth
 call. It's safe: "<1%" of calls reported.
 
-> How we'd know it works. People try it: a first call within seven days of signing up.
+> Here's how we'd know it works. If people try it making their first call within seven days of signing up—
 
 **[CLICK]**
 
