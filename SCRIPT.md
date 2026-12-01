@@ -372,7 +372,7 @@ mockup.
 
 > Step two. We'll set up bright green phone booths in airports in high-traffic areas.
 > You scan in, pick up, and you're talking to a
-> learner in a booth at another airport. About fifty booths all over the world, all linked, so someone's always
+> learner in a booth at another airport. About twenty booths all over the world, all linked, so someone's always
 > on the other end. Why airports? Travellers have time to kill, and they're about to need the language.
 
 **[CLICK]**
