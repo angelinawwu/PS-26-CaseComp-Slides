@@ -229,7 +229,7 @@ Max's Video Call AI. The Lily call on a phone.
 
 > Step one is Lily. She's always on, and if you blank, you pick from replies she'd understand,
 > in characters, pinyin and English. In our prototype she follows a branching script. At
-> launch she runs on the Video Call AI Duolingo already ships in Max.
+> launch she runs on the Video Call AI Duolingo already ships in Duolingo Super.
 
 **[CLICK]**
 
