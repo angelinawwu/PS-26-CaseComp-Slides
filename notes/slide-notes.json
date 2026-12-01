@@ -51,11 +51,11 @@
       "notes": "\"Before we show you anything, we want to say something about language learning.\" Click: hard cut."
     },
     "team": {
-      "narrator": "Everyone",
+      "narrator": "Angelina",
       "time": "0:15",
       "footage": [],
       "prototype": [],
-      "notes": "Name and role only, in card order. Ansu: \"Elisa and I built the prototype.\""
+      "notes": "The four of us as Duolingo avatars, each with a role. We have all tried to learn a language, most of us on Duolingo, and none of us can hold a real conversation."
     },
     "keep": {
       "narrator": "Annabella",
@@ -73,10 +73,10 @@
     },
     "solution": {
       "narrator": "Ansu",
-      "time": "0:25",
+      "time": "0:20",
       "footage": [],
       "prototype": [],
-      "notes": "A Connect tab next to your lessons; three ways to talk: Lily (AI), Duos (a real learner), Rooms (a group). Never show your face."
+      "notes": "A new Duo Talk tab next to your lessons, in three steps: Lily (AI, anytime), Duos (one real learner behind an avatar), Rooms (a whole group, when you are ready). You never show your face."
     },
     "why": {
       "narrator": "Ansu",
@@ -259,6 +259,13 @@
       "footage": [],
       "prototype": [],
       "notes": "Four clicks, in trip order: campus (study abroad, language departments), airlines (pre-flight emails, in-flight), tourism boards (city challenges), festivals. Why: each reaches people right before they need to speak."
+    },
+    "enter": {
+      "narrator": "Ansu",
+      "time": "0:05",
+      "footage": [],
+      "prototype": [],
+      "notes": "\"Enter Duolingo Duos: real speaking practice, inside the app you already open every day.\""
     }
   }
 }
