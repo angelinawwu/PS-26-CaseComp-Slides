@@ -142,12 +142,14 @@ type GlyphName = Parameters<typeof Glyph>[0]['name']
  * A row of big glyphs, each with a word or two under it and no card around
  * it: the content slides' answer to the story deck's statement slides.
  */
-export function Marks({ items, on = true, className }: { items: { title: string; body?: string; glyph: GlyphName }[]; on?: boolean; className?: string }) {
+type Mark = { title: string; body?: string } & ({ glyph: GlyphName } | { art: string })
+
+export function Marks({ items, on = true, className }: { items: Mark[]; on?: boolean; className?: string }) {
   return (
     <div className={cx('marks', className)} style={{ gridTemplateColumns: `repeat(${items.length}, 1fr)` }}>
       {items.map((item, i) => (
         <Appear key={item.title} on={on} delay={80 * i} className="mark">
-          <Glyph name={item.glyph} size={128} />
+          {'art' in item ? <img className="mark-art" src={item.art} alt="" /> : <Glyph name={item.glyph} size={128} />}
           <h3>{item.title}</h3>
           {item.body ? <p>{item.body}</p> : null}
         </Appear>
@@ -156,10 +158,10 @@ export function Marks({ items, on = true, className }: { items: { title: string;
   )
 }
 
-const KEEP: { title: string; glyph: GlyphName }[] = [
-  { title: 'Instant rewards', glyph: 'bolt' },
-  { title: 'A reason to come back', glyph: 'flame' },
-  { title: 'The owl', glyph: 'heart' },
+const KEEP: Mark[] = [
+  { title: 'Instant rewards', art: '/assets/art/rewards.png' },
+  { title: 'A reason to come back', art: '/assets/art/torchbearer.png' },
+  { title: 'The owl', art: '/assets/art/owl.png' },
 ]
 
 export function Keep() {

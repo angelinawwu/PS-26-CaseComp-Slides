@@ -172,6 +172,16 @@
   margin-bottom: 28px;
 }
 
+/* Art in place of a glyph: a shared height so the three drawings line up. */
+.mark-art {
+  display: block;
+  height: 300px;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: left bottom;
+  margin-bottom: 28px;
+}
+
 .mark h3 {
   margin: 0;
   font-size: 34px;

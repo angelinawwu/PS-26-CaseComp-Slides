@@ -69,7 +69,7 @@ The phone screens on the slides are photographs of the prototype's latest push t
   drives every feature in headless Chromium. The live Duos call is a real one: two browsers
   with fake microphones, matched by the prototype's own server. `PROTOTYPE_REF=<branch>` shoots
   another branch.
-- `public/assets/connect/source.json` records the commit the screens came from. The "This deck
+- `src/assets/connect/source.json` records the commit the screens came from. The "This deck
   updates itself" slide prints it.
 
 The screens are `home`, `lily`, `duos-lobby`, `duos-call`, `duos-recap`, `paywall`,

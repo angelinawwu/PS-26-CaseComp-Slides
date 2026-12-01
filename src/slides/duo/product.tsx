@@ -1,7 +1,7 @@
 import { Phone, type Screen } from './connect'
 import { Appear, Card, cx, Field, Glyph, Head, hue } from './primitives'
 import { useSteps } from './useSteps'
-import source from '../../../public/assets/connect/source.json'
+import source from '../../assets/connect/source.json'
 import './product.css'
 
 /*
