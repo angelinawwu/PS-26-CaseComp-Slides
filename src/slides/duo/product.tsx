@@ -42,7 +42,7 @@ export function FeatureLily() {
           { title: 'Always available', glyph: 'clock' },
           { title: 'Replies to pick when you’re stuck', glyph: 'bolt' },
           { title: 'A branching script in the prototype', glyph: 'chat' },
-          { title: 'At launch: Max’s Video Call AI', glyph: 'spark' },
+          { title: 'At launch: Super’s Video Call AI', glyph: 'spark' },
         ]}
       />
       <Phone screen="lily" width={380} className="feature-phone" />

@@ -225,7 +225,7 @@ Step 2: Duolingo Duos, all four ticked.
 ### 15 · Warm up with Lily · Ansu (0:15)
 **On the slide:** "Features · 1 of 3." "Warm up with *Lily*," "Nobody is listening yet." Always
 available; Replies to pick when you're stuck; A branching script in the prototype; At launch:
-Max's Video Call AI. The Lily call on a phone.
+Super's Video Call AI. The Lily call on a phone.
 
 > Step one is Lily. She's always on, and if you blank, you pick from replies she'd understand,
 > in characters, pinyin and English. In our prototype she follows a branching script. At
