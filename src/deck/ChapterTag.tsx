@@ -8,7 +8,7 @@ import { chapterOf } from './chapters'
  */
 export function ChapterTag({ slide }: { slide: SlideDef }) {
   const chapter = slide.bare ? null : chapterOf(slide.id)
-  if (!chapter) return null
+  if (!chapter || chapter.untagged) return null
   return (
     <p key={chapter.label} className="chapter-tag" style={{ color: `var(--${chapter.color})` }}>
       {chapter.label}

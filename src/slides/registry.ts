@@ -46,9 +46,9 @@ export const slides: SlideDef[] = [
   { id: 'team', title: 'Who we are', Component: Team },
 
   { id: 'keep', title: 'What Duolingo gets right', Component: Keep },
-  { id: 'game', bare: true, title: 'A great game, for a different skill', Component: Game },
-  { id: 'freeze', bare: true, title: 'Uh…', Component: Freeze },
-  { id: 'fear', bare: true, title: 'Talking to strangers is scary', Component: Fear },
+  { id: 'game', title: 'A great game, for a different skill', Component: Game },
+  { id: 'freeze', title: 'Uh…', Component: Freeze },
+  { id: 'fear', title: 'Talking to strangers is scary', Component: Fear },
   { id: 'problem', bare: true, title: 'The problem', serious: true, Component: Problem },
 
   { id: 'enter', bare: true, title: 'Enter: Duolingo Duos', Component: Enter },
