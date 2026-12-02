@@ -71,8 +71,29 @@ function slideNotes(): Plugin {
   }
 }
 
+/**
+ * The clean build, for reposting: `CLEAN=1 npm run build`.
+ *
+ * Swaps the hook's swear for "kind of" in every module at build time (the
+ * slides and the SCRIPT.md the phone reads), so the word is in neither the
+ * page nor its source. Without CLEAN the deck builds exactly as written.
+ */
+function cleanCopy(): Plugin {
+  const swear = new RegExp(String.raw`f\\?\*c` + 'king', 'gi')
+  return {
+    name: 'clean-copy',
+    enforce: 'pre',
+    transform(code, id) {
+      if (!/\.(tsx?|md)(\?|$)/.test(id) || id.includes('node_modules')) return
+      if (!swear.test(code)) return
+      swear.lastIndex = 0
+      return { code: code.replace(swear, 'kind of'), map: null }
+    },
+  }
+}
+
 export default defineConfig({
-  plugins: [react(), slideNotes()],
+  plugins: [react(), slideNotes(), ...(process.env.CLEAN ? [cleanCopy()] : [])],
   server: {
     // Vite's default binds IPv6 only, so `127.0.0.1:5196` refuses the
     // connection and any browser that resolves localhost to IPv4 first sees
